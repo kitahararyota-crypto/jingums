@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>JINGU.MS 練習出欠・集金管理</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap)" rel="stylesheet">
-  <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -301,8 +301,8 @@
 
   <!-- Firebase SDK & アプリロジック -->
   <script type="module">
-    import { initializeApp } from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js)";
-    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc, getDocs } from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js)";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBfpQ6UP43VBef-Tpjh9IbBBh",
@@ -329,70 +329,6 @@
     let isAdmin = localStorage.getItem("jingums_admin") === "true";
     let unsubscribeRegs = null;
 
-    // 保存済み入力値の復元
     if (localStorage.getItem("jingums_invite") === INVITE_CODE) {
       document.getElementById("inviteCodeInput").value = INVITE_CODE;
     }
-    if (localStorage.getItem("jingums_name")) {
-      document.getElementById("regName").value = localStorage.getItem("jingums_name");
-    }
-
-    function updateAdminUI() {
-      const bar = document.getElementById("adminBar");
-      const icon = document.getElementById("adminLockIcon");
-      const paidBadge = document.getElementById("paidSummaryBadge");
-      if (isAdmin) {
-        bar.classList.remove("hidden");
-        paidBadge.classList.remove("hidden");
-        icon.setAttribute("data-lucide", "unlock");
-      } else {
-        bar.classList.add("hidden");
-        paidBadge.classList.add("hidden");
-        icon.setAttribute("data-lucide", "lock");
-      }
-      lucide.createIcons();
-    }
-
-    // 初期日程の自動投入（初回のみ）
-    async function ensureInitialDates() {
-      const colRef = collection(db, "practices");
-      const snap = await getDocs(colRef);
-      if (snap.empty) {
-        const defaults = [
-          { date: "2027-01-16", time: "22:45〜24:15", place: "明治神宮外苑アイススケート場" },
-          { date: "2027-01-30", time: "22:45〜24:15", place: "明治神宮外苑アイススケート場" },
-          { date: "2027-02-06", time: "22:45〜24:15", place: "明治神宮外苑アイススケート場" }
-        ];
-        for (const d of defaults) {
-          await setDoc(doc(db, "practices", d.date), d);
-        }
-      }
-    }
-
-    // 日程リアルタイム監視
-    async function init() {
-      updateAdminUI();
-      try {
-        await ensureInitialDates();
-        onSnapshot(collection(db, "practices"), (snapshot) => {
-          practices = [];
-          snapshot.forEach((doc) => practices.push({ id: doc.id, ...doc.data() }));
-          practices.sort((a, b) => a.date.localeCompare(b.date));
-          document.getElementById("syncStatus").textContent = "● リアルタイム同期中";
-          renderDateTabs();
-          renderManageDates();
-          if (!selectedPracticeId && practices.length > 0) {
-            selectPractice(practices[0].id);
-          } else if (selectedPracticeId) {
-            renderPracticeDetail();
-          }
-        });
-      } catch (e) {
-        console.error(e);
-        document.getElementById("syncStatus").textContent = "接続エラー（再読込してください）";
-        document.getElementById("syncStatus").className = "text-[11px] font-bold text-red-600";
-      }
-    }
-
-    function formatJapaneseDate(dateStr) {
-      const [y, m, d] =
