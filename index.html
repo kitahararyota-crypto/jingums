@@ -8,9 +8,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f3f4f6; color: #1f2937; padding-bottom: 80px; line-height: 1.5; }
     header { background: linear-gradient(90deg, #047857, #059669); color: #fff; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
-    .header-in { max-width: 520px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .header-in { max-width: 520px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
     .logo-box { display: flex; align-items: center; gap: 10px; }
-    .logo-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; }
+    .logo-wrap { width: 42px; height: 42px; border-radius: 10px; background: #064e3b; border: 1.5px solid rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .header-btns { display: flex; align-items: center; gap: 8px; }
     .btn-help { background: #fff; color: #065f46; border: none; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
     .btn-lock { width: 32px; height: 32px; border-radius: 999px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -39,12 +40,14 @@
     .btn-primary:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; }
     .btn-dark { width: 100%; background: #334155; color: #fff; border: none; border-radius: 12px; padding: 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-sm-red { background: #fff; color: #dc2626; border: 1px solid #fecaca; border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .btn-sm-paid { border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-sm-paid { border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .list-item { padding: 10px 0; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .list-item:last-child { border-bottom: none; }
     .admin-box { background: #1e293b; color: #fff; border-radius: 14px; padding: 12px; }
     .admin-tab { padding: 7px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; background: #334155; color: #e2e8f0; }
     .admin-tab.active { background: #059669; color: #fff; }
+    .money-panel { background: #0f172a; color: #fff; border-radius: 14px; padding: 14px; border: 1px solid #334155; }
+    .money-stat-box { background: #1e293b; border-radius: 10px; padding: 10px; }
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 20px; max-height: 85vh; overflow-y: auto; }
   </style>
@@ -54,9 +57,18 @@
   <header>
     <div class="header-in">
       <div class="logo-box">
-        <div class="logo-icon">MS</div>
+        <div class="logo-wrap" id="teamLogoWrap">
+          <img src="logo.png" alt="JINGU.MS" onerror="this.style.display='none';document.getElementById('defaultSvgLogo').style.display='block';">
+          <svg id="defaultSvgLogo" style="display:none;width:36px;height:36px;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L56 14V32C56 46.5 45.5 56.5 32 60C18.5 56.5 8 46.5 8 32V14L32 4Z" fill="#064e3b" stroke="#facc15" stroke-width="3"/>
+            <path d="M18 46L44 18M46 46L20 18" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+            <ellipse cx="32" cy="47" rx="9" ry="3.5" fill="#111827" stroke="#facc15" stroke-width="1.5"/>
+            <rect x="13" y="24" width="38" height="15" rx="4" fill="#047857" stroke="#facc15" stroke-width="1.5"/>
+            <text x="32" y="35" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="12" letter-spacing="0.5">MS</text>
+          </svg>
+        </div>
         <div>
-          <div style="font-weight:900;font-size:16px;line-height:1.2;">JINGU.MS</div>
+          <div style="font-weight:900;font-size:16px;line-height:1.2;letter-spacing:0.03em;">JINGU.MS</div>
           <div style="font-size:11px;color:#d1fae5;">練習出欠・集金管理</div>
         </div>
       </div>
@@ -191,13 +203,13 @@
 
       <div id="inviteCodeBox" style="background:#ecfdf5;padding:10px;border-radius:10px;border:1px solid #a7f3d0;">
         <label class="lbl" style="color:#065f46;">神宮MS 招待コード（初回のみ入力）</label>
-        <input type="text" id="inviteCodeInput" placeholder="例：MSjingu">
+        <input type="text" id="inviteCodeInput" placeholder="例：abc">
       </div>
 
       <div class="grid-2">
         <div>
-          <label class="lbl">お名前（ニックネーム可）</label>
-          <input type="text" id="regName" placeholder="例：北原">
+          <label class="lbl">お名前</label>
+          <input type="text" id="regName" placeholder="例：神宮たろう">
         </div>
         <div id="positionBox">
           <label class="lbl">ポジション</label>
@@ -224,10 +236,29 @@
       <button type="button" id="submitRegBtn" onclick="submitRegistration()" class="btn-primary">この内容で参加登録する</button>
     </section>
 
+    <!-- 管理者専用：集金管理サマリー -->
+    <section id="moneySummaryPanel" class="money-panel hidden">
+      <div class="row-between" style="margin-bottom:10px;">
+        <span style="font-size:13px;font-weight:900;color:#34d399;">💴 ビジター集金チェック状況</span>
+        <span id="paidCountStatusBadge" style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#334155;color:#f8fafc;">集金済 0 / 0名</span>
+      </div>
+      <div class="grid-2">
+        <div class="money-stat-box">
+          <div style="font-size:10px;color:#94a3b8;font-weight:700;">本日の集金済額</div>
+          <div id="dayPaidAmount" style="font-size:20px;font-weight:900;color:#34d399;margin-top:2px;">0円</div>
+          <div id="dayUnpaidInfo" style="font-size:10px;color:#fbbf24;font-weight:700;margin-top:2px;">未集金：0名（0円）</div>
+        </div>
+        <div class="money-stat-box">
+          <div id="monthLabelText" style="font-size:10px;color:#94a3b8;font-weight:700;">今月の累計集金額</div>
+          <div id="monthPaidAmount" style="font-size:20px;font-weight:900;color:#38bdf8;margin-top:2px;">0円</div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:2px;">※同月全日程の合計</div>
+        </div>
+      </div>
+    </section>
+
     <section class="card">
       <div class="row-between" style="margin-bottom:8px;">
         <h3 style="font-size:14px;font-weight:900;">参加者・キャンセル待ち一覧</h3>
-        <span id="paidSummaryBadge" class="badge hidden" style="background:#1e293b;color:#fff;">集金済: 0円</span>
       </div>
       <div id="attendeeList">
         <p style="font-size:12px;color:#9ca3af;text-align:center;padding:16px 0;">まだ登録はありません</p>
@@ -299,14 +330,15 @@
     function updateAdminUI() {
       const bar = document.getElementById("adminBar");
       const lockBtn = document.getElementById("adminLockBtn");
-      const paidBadge = document.getElementById("paidSummaryBadge");
+      const moneyPanel = document.getElementById("moneySummaryPanel");
       if (isAdmin) {
         bar.classList.remove("hidden");
-        paidBadge.classList.remove("hidden");
+        moneyPanel.classList.remove("hidden");
         lockBtn.textContent = "🔓";
+        calculateMonthlyPaid();
       } else {
         bar.classList.add("hidden");
-        paidBadge.classList.add("hidden");
+        moneyPanel.classList.add("hidden");
         lockBtn.textContent = "🔒";
       }
     }
@@ -314,7 +346,7 @@
     function withTimeout(promise, ms) {
       return Promise.race([
         promise,
-        new Promise((_, reject) => setTimeout(() => reject(new Error("通信タイムアウト（Firestore設定またはルールを確認してください）")), ms))
+        new Promise((_, reject) => setTimeout(() => reject(new Error("通信タイムアウト")), ms))
       ]);
     }
 
@@ -352,88 +384,28 @@
             selectPractice(practices[0].id);
           } else if (selectedPracticeId) {
             renderPracticeDetail();
+            if (isAdmin) calculateMonthlyPaid();
           }
         }, (err) => {
           st.textContent = "エラー: " + err.code;
           st.style.color = "#dc2626";
         });
       } catch (e) {
-        st.textContent = e.code ? `エラー(${e.code})` : e.message;
-        st.style.color = "#dc2626";
-      }
+        st.textContent = e.code ? `エラー(${e.code})` : e.message; st.style.color = "#dc2626"; } }  async function calculateMonthlyPaid() { if (!isAdmin \vert{}\vert{} !db \vert{}\vert{} !selectedPracticeId) return; const p = practices.find((x) => x.id === selectedPracticeId); if (!p) return; const monthPrefix = p.date.slice(0, 7); const [y, m] = monthPrefix.split("-").map(Number); document.getElementById("monthLabelText").textContent = `${y}年${m}月 累計集金額`;  const sameMonthPractices = practices.filter((x) => x.date.startsWith(monthPrefix)); let monthTotal = 0; for (const mp of sameMonthPractices) { const snap = await getDocs(collection(db, "practices", mp.id, "registrations")); snap.forEach((d) => { const r = d.data(); if (r.paid && r.category === "visitor") { monthTotal += r.feeType === "student" ? 1500 : 2500; } }); } document.getElementById("monthPaidAmount").textContent = `${monthTotal.toLocaleString()}円`;
     }
 
     function formatJapaneseDate(dateStr) {
       const [y, m, d] = dateStr.split("-").map(Number);
       const dt = new Date(y, m - 1, d);
       const days = ["日", "月", "火", "水", "木", "金", "土"];
-      return `${m}月${d}日（${days[dt.getDay()]}）`;
-    }
-
-    function getDaysUntil(dateStr) {
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const [y, m, d] = dateStr.split("-").map(Number);
-      const target = new Date(y, m - 1, d);
-      return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-    }
-
-    function renderDateTabs() {
-      const container = document.getElementById("dateTabs");
-      container.innerHTML = "";
-      practices.forEach((p) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "date-tab" + (p.id === selectedPracticeId ? " active" : "");
-        btn.textContent = formatJapaneseDate(p.date);
-        btn.onclick = () => selectPractice(p.id);
-        container.appendChild(btn);
-      });
-    }
-
-    window.selectPractice = (id) => {
-      selectedPracticeId = id;
-      renderDateTabs();
-      renderPracticeDetail();
-      if (unsubscribeRegs) unsubscribeRegs();
-      unsubscribeRegs = onSnapshot(collection(db, "practices", id, "registrations"), (snap) => {
-        registrations = [];
-        snap.forEach((d) => registrations.push({ id: d.id, ...d.data() }));
-        registrations.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        renderStatsAndList();
-      });
-    };
-
-    function renderPracticeDetail() {
-      const p = practices.find((x) => x.id === selectedPracticeId);
-      if (!p) return;
-      const daysLeft = getDaysUntil(p.date);
-      document.getElementById("currentDateTitle").textContent = formatJapaneseDate(p.date);
-      document.getElementById("currentTime").textContent = p.time;
-      document.getElementById("currentPlace").textContent = p.place;
-      document.getElementById("daysLeftBadge").textContent = daysLeft > 0 ? `開催まであと${daysLeft}日` : (daysLeft === 0 ? "本日開催" : "終了");
+      return `${m}月${d}日（${days[dt.getDay()]}）`; }  function getDaysUntil(dateStr) { const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); const [y, m, d] = dateStr.split("-").map(Number); const target = new Date(y, m - 1, d); return Math.ceil((target - today) / (1000 * 60 * 60 * 24)); }  function renderDateTabs() { const container = document.getElementById("dateTabs"); container.innerHTML = ""; practices.forEach((p) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "date-tab" + (p.id === selectedPracticeId ? " active" : ""); btn.textContent = formatJapaneseDate(p.date); btn.onclick = () => selectPractice(p.id); container.appendChild(btn); }); }  window.selectPractice = (id) => { selectedPracticeId = id; renderDateTabs(); renderPracticeDetail(); if (isAdmin) calculateMonthlyPaid(); if (unsubscribeRegs) unsubscribeRegs(); unsubscribeRegs = onSnapshot(collection(db, "practices", id, "registrations"), (snap) => { registrations = []; snap.forEach((d) => registrations.push({ id: d.id, ...d.data() })); registrations.sort((a, b) => (a.createdAt \vert{}\vert{} 0) - (b.createdAt \vert{}\vert{} 0)); renderStatsAndList(); if (isAdmin) calculateMonthlyPaid(); }); };  function renderPracticeDetail() { const p = practices.find((x) => x.id === selectedPracticeId); if (!p) return; const daysLeft = getDaysUntil(p.date); document.getElementById("currentDateTitle").textContent = formatJapaneseDate(p.date); document.getElementById("currentTime").textContent = p.time; document.getElementById("currentPlace").textContent = p.place; document.getElementById("daysLeftBadge").textContent = daysLeft > 0 ? `開催まであと${daysLeft}日` : (daysLeft === 0 ? "本日開催" : "終了");
 
       const visBadge = document.getElementById("visitorStatusBadge");
       if (daysLeft <= 7) {
         visBadge.textContent = "ビジター：受付中";
         visBadge.className = "badge bg-green";
       } else {
-        visBadge.textContent = `ビジター：あと${daysLeft - 7}日で開放`;
-        visBadge.className = "badge bg-gray";
-      }
-      visBadge.style.textAlign = "center";
-      visBadge.style.borderRadius = "8px";
-      visBadge.style.padding = "6px";
-
-      const gkBadge = document.getElementById("gkStatusBadge");
-      if (daysLeft <= 2) {
-        gkBadge.textContent = "ビジターGK：確定枠判定済";
-        gkBadge.className = "badge bg-green";
-      } else if (daysLeft <= 14) {
-        gkBadge.textContent = "ビジターGK：仮予約受付中";
-        gkBadge.className = "badge bg-blue";
-      } else {
-        gkBadge.textContent = `ビジターGK：あと${daysLeft - 14}日で仮予約開始`;
+        visBadge.textContent = `ビジター：あと${daysLeft - 7}日で開放`; visBadge.className = "badge bg-gray"; } visBadge.style.textAlign = "center"; visBadge.style.borderRadius = "8px"; visBadge.style.padding = "6px";  const gkBadge = document.getElementById("gkStatusBadge"); if (daysLeft <= 2) { gkBadge.textContent = "ビジターGK：確定枠判定済"; gkBadge.className = "badge bg-green"; } else if (daysLeft <= 14) { gkBadge.textContent = "ビジターGK：仮予約受付中"; gkBadge.className = "badge bg-blue"; } else { gkBadge.textContent = `ビジターGK：あと${daysLeft - 14}日で仮予約開始`;
         gkBadge.className = "badge bg-gray";
       }
       gkBadge.style.textAlign = "center";
@@ -457,47 +429,30 @@
       const remainP = Math.max(0, MAX_PLAYERS - confirmedPlayers.length);
       document.getElementById("playerRemainNum").textContent = remainP;
       document.getElementById("playerTotalCount").textContent = confirmedPlayers.length;
-      document.getElementById("playerWaitCountText").textContent = waitlistedPlayers.length > 0 ? `(待ち${waitlistedPlayers.length}名)` : "";
-      document.getElementById("msPlayerCount").textContent = confirmedPlayers.filter((x) => x.category === "ms").length;
-      document.getElementById("visPlayerCount").textContent = confirmedPlayers.filter((x) => x.category === "visitor").length;
-
-      const pBadge = document.getElementById("playerFullBadge");
-      pBadge.textContent = remainP === 0 ? "満員（待ち受付）" : "空きあり";
-      pBadge.className = "badge " + (remainP === 0 ? "bg-amber" : "bg-green");
-
-      const rawGks = registrations.filter((r) => r.position === "gk");
-      const msGks = rawGks.filter((r) => r.category === "ms");
-      const visGks = rawGks.filter((r) => r.category === "visitor_gk");
-
-      let confirmedGks = [];
-      let tentativeGks = [];
-      let waitlistedGks = [];
-
-      if (daysLeft <= 2) {
-        const allGks = [...msGks, ...visGks];
-        confirmedGks = allGks.slice(0, MAX_GKS);
-        waitlistedGks = allGks.slice(MAX_GKS);
-      } else {
-        confirmedGks = msGks.slice(0, MAX_GKS);
-        const freeSlots = Math.max(0, MAX_GKS - confirmedGks.length);
-        tentativeGks = visGks.slice(0, freeSlots);
-        waitlistedGks = [...msGks.slice(MAX_GKS), ...visGks.slice(freeSlots)];
-      }
-
-      const remainG = Math.max(0, MAX_GKS - confirmedGks.length);
-      document.getElementById("gkRemainNum").textContent = remainG;
-      document.getElementById("gkTotalCount").textContent = confirmedGks.length;
-      document.getElementById("gkTentativeText").textContent = tentativeGks.length > 0 ? `(仮${tentativeGks.length}名)` : "";
+      document.getElementById("playerWaitCountText").textContent = waitlistedPlayers.length > 0 ? `(待ち${waitlistedPlayers.length}名)` : ""; document.getElementById("msPlayerCount").textContent = confirmedPlayers.filter((x) => x.category === "ms").length; document.getElementById("visPlayerCount").textContent = confirmedPlayers.filter((x) => x.category === "visitor").length;  const pBadge = document.getElementById("playerFullBadge"); pBadge.textContent = remainP === 0 ? "満員（待ち受付）" : "空きあり"; pBadge.className = "badge " + (remainP === 0 ? "bg-amber" : "bg-green");  const rawGks = registrations.filter((r) => r.position === "gk"); const msGks = rawGks.filter((r) => r.category === "ms"); const visGks = rawGks.filter((r) => r.category === "visitor_gk");  let confirmedGks = []; let tentativeGks = []; let waitlistedGks = [];  if (daysLeft <= 2) { const allGks = [...msGks, ...visGks]; confirmedGks = allGks.slice(0, MAX_GKS); waitlistedGks = allGks.slice(MAX_GKS); } else { confirmedGks = msGks.slice(0, MAX_GKS); const freeSlots = Math.max(0, MAX_GKS - confirmedGks.length); tentativeGks = visGks.slice(0, freeSlots); waitlistedGks = [...msGks.slice(MAX_GKS), ...visGks.slice(freeSlots)]; }  const remainG = Math.max(0, MAX_GKS - confirmedGks.length); document.getElementById("gkRemainNum").textContent = remainG; document.getElementById("gkTotalCount").textContent = confirmedGks.length; document.getElementById("gkTentativeText").textContent = tentativeGks.length > 0 ? `(仮${tentativeGks.length}名)` : "";
       document.getElementById("msGkCount").textContent = confirmedGks.filter((x) => x.category === "ms").length;
       document.getElementById("visGkCount").textContent = confirmedGks.filter((x) => x.category === "visitor_gk").length + tentativeGks.length;
 
-      let totalPaid = 0;
-      registrations.forEach((r) => {
-        if (r.paid && r.category === "visitor") {
-          totalPaid += r.feeType === "student" ? 1500 : 2500;
+      let dayPaid = 0;
+      let dayUnpaid = 0;
+      let paidCount = 0;
+      let unpaidCount = 0;
+      const confirmedVisitors = confirmedPlayers.filter((r) => r.category === "visitor");
+      confirmedVisitors.forEach((r) => {
+        const fee = r.feeType === "student" ? 1500 : 2500;
+        if (r.paid) {
+          dayPaid += fee;
+          paidCount++;
+        } else {
+          dayUnpaid += fee;
+          unpaidCount++;
         }
       });
-      document.getElementById("paidSummaryBadge").textContent = `集金済: ${totalPaid.toLocaleString()}円`;
+
+      document.getElementById("dayPaidAmount").textContent = `${dayPaid.toLocaleString()}円`; document.getElementById("dayUnpaidInfo").textContent = `未集金：${unpaidCount}名（${dayUnpaid.toLocaleString()}円）`; const countBadge = document.getElementById("paidCountStatusBadge"); countBadge.textContent = `集金済 ${paidCount} / ${confirmedVisitors.length}名`; if (confirmedVisitors.length > 0 && unpaidCount === 0) { countBadge.style.background = "#059669"; countBadge.textContent = `✓ 全員集金完了（${paidCount}名）`;
+      } else {
+        countBadge.style.background = "#334155";
+      }
 
       const listEl = document.getElementById("attendeeList");
       if (registrations.length === 0) {
@@ -510,14 +465,7 @@
       waitlistedPlayers.forEach((r, i) => statusMap.set(r.id, { label: `キャンセル待ち #${i + 1}`, cls: "bg-amber" }));
       confirmedGks.forEach((r) => statusMap.set(r.id, { label: "GK確定", cls: "bg-green" }));
       tentativeGks.forEach((r) => statusMap.set(r.id, { label: "GK仮予約", cls: "bg-blue" }));
-      waitlistedGks.forEach((r, i) => statusMap.set(r.id, { label: `GK待ち #${i + 1}`, cls: "bg-amber" }));
-
-      const displayOrder = [...confirmedGks, ...tentativeGks, ...confirmedPlayers, ...waitlistedGks, ...waitlistedPlayers];
-      listEl.innerHTML = "";
-
-      displayOrder.forEach((r) => {
-        const st = statusMap.get(r.id) || { label: "登録済", cls: "bg-gray" };
-        const catLabel = r.category === "ms" ? "神宮MS" : (r.category === "visitor_gk" ? "ビジターGK(無料)" : `ビジター(${r.feeType === "student" ? "学生1,500円" : "社会人2,500円"})`);
+      waitlistedGks.forEach((r, i) => statusMap.set(r.id, { label: `GK待ち #${i + 1}`, cls: "bg-amber" }));  const displayOrder = [...confirmedGks, ...tentativeGks, ...confirmedPlayers, ...waitlistedGks, ...waitlistedPlayers]; listEl.innerHTML = "";  displayOrder.forEach((r) => { const st = statusMap.get(r.id) \vert{}\vert{} { label: "登録済", cls: "bg-gray" }; const catLabel = r.category === "ms" ? "神宮MS" : (r.category === "visitor_gk" ? "ビジターGK(無料)" : `ビジター(${r.feeType === "student" ? "学生1,500円" : "社会人2,500円"})`);
         const posLabel = r.position === "gk" ? "GK" : "PL";
 
         const row = document.createElement("div");
@@ -533,8 +481,8 @@
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
             ${isAdmin && r.category === "visitor" ? `
-              <button type="button" onclick="togglePaid('${r.id}', ${!r.paid})" class="btn-sm-paid" style="background:${r.paid ? '#059669' : '#e5e7eb'};color:${r.paid ? '#fff' : '#374151'};">
-                ${r.paid ? "集金済" : "未集金"}
+              <button type="button" onclick="togglePaid('${r.id}', ${!r.paid})" class="btn-sm-paid" style="background:${r.paid ? '#059669' : '#fef3c7'};color:${r.paid ? '#fff' : '#92400e'};border:1px solid ${r.paid ? '#059669' : '#fcd34d'};">
+                ${r.paid ? "✓ 集金済" : "未集金"}
               </button>
             ` : ""}
             <button type="button" onclick="cancelRegistration('${r.id}', '${escapeHtml(r.name)}')" class="btn-sm-red">取消</button>
@@ -551,30 +499,7 @@
     window.selectCategory = (cat) => {
       currentCategory = cat;
       ["ms", "visitor", "visitor_gk"].forEach((c) => {
-        document.getElementById(`catBtn-${c}`).className = "cat-btn" + (c === cat ? " active" : "");
-      });
-      document.getElementById("inviteCodeBox").classList.toggle("hidden", cat !== "ms");
-      document.getElementById("visitorFeeBox").classList.toggle("hidden", cat !== "visitor");
-      document.getElementById("positionBox").classList.toggle("hidden", cat !== "ms");
-      updateFormAvailability();
-    };
-
-    function updateFormAvailability() {
-      const p = practices.find((x) => x.id === selectedPracticeId);
-      const btn = document.getElementById("submitRegBtn");
-      const notice = document.getElementById("formNoticeText");
-      if (!p) return;
-
-      const daysLeft = getDaysUntil(p.date);
-      btn.disabled = false;
-
-      if (currentCategory === "ms") {
-        notice.textContent = "※神宮MSメンバーはいつでも優先登録できます。";
-        btn.textContent = "神宮MSメンバーとして登録する";
-      } else if (currentCategory === "visitor") {
-        if (daysLeft > 7) {
-          btn.disabled = true;
-          btn.textContent = `ビジター受付開始前（あと${daysLeft - 7}日）`;
+        document.getElementById(`catBtn-${c}`).className = "cat-btn" + (c === cat ? " active" : ""); }); document.getElementById("inviteCodeBox").classList.toggle("hidden", cat !== "ms"); document.getElementById("visitorFeeBox").classList.toggle("hidden", cat !== "visitor"); document.getElementById("positionBox").classList.toggle("hidden", cat !== "ms"); updateFormAvailability(); };  function updateFormAvailability() { const p = practices.find((x) => x.id === selectedPracticeId); const btn = document.getElementById("submitRegBtn"); const notice = document.getElementById("formNoticeText"); if (!p) return;  const daysLeft = getDaysUntil(p.date); btn.disabled = false;  if (currentCategory === "ms") { notice.textContent = "※神宮MSメンバーはいつでも優先登録できます。"; btn.textContent = "神宮MSメンバーとして登録する"; } else if (currentCategory === "visitor") { if (daysLeft > 7) { btn.disabled = true; btn.textContent = `ビジター受付開始前（あと${daysLeft - 7}日）`;
           notice.textContent = "※ビジターは練習日の1週間前（7日前）から自動開放されます。";
         } else {
           notice.textContent = "※定員30名に達している場合は自動で「キャンセル待ち」として登録されます。";
@@ -583,84 +508,11 @@
       } else if (currentCategory === "visitor_gk") {
         if (daysLeft > 14) {
           btn.disabled = true;
-          btn.textContent = `ビジターGK仮予約開始前（あと${daysLeft - 14}日）`;
-          notice.textContent = "※ビジターGKは練習日の2週間前（14日前）から仮予約できます（参加費無料）。";
-        } else if (daysLeft <= 2) {
-          notice.textContent = "※練習2日前以降のため、枠に空きがあれば即「GK確定」となります（参加費無料）。";
-          btn.textContent = "ビジターGK（確定枠）を申し込む";
-        } else {
-          notice.textContent = "※現在は「仮予約」となり、練習2日前に本体GKに空きがあれば自動で確定します（参加費無料）。";
-          btn.textContent = "ビジターGK（仮予約）を申し込む";
-        }
-      }
-    }
-
-    window.submitRegistration = async () => {
-      if (!selectedPracticeId || !db) return alert("データベース接続完了までお待ちください。");
-      const name = document.getElementById("regName").value.trim();
-      if (!name) return alert("お名前を入力してください。");
-
-      if (currentCategory === "ms") {
-        const code = document.getElementById("inviteCodeInput").value.trim();
-        if (code !== INVITE_CODE) {
-          return alert("招待コードが正しくありません（神宮MSメンバーは「MSjingu」を入力してください）。");
-        }
-        localStorage.setItem("jingums_invite", code);
-      }
-
-      localStorage.setItem("jingums_name", name);
-      const position = currentCategory === "visitor_gk" ? "gk" : (currentCategory === "visitor" ? "player" : document.getElementById("regPosition").value);
-      const feeType = currentCategory === "visitor" ? document.querySelector('input[name="feeType"]:checked').value : "free";
-
-      await addDoc(collection(db, "practices", selectedPracticeId, "registrations"), {
-        name,
-        category: currentCategory,
-        position,
-        feeType,
-        paid: false,
-        createdAt: Date.now()
-      });
-
-      alert(`${name}さんの登録が完了しました！`);
+          btn.textContent = `ビジターGK仮予約開始前（あと${daysLeft - 14}日）`; notice.textContent = "※ビジターGKは練習日の2週間前（14日前）から仮予約できます（参加費無料）。"; } else if (daysLeft <= 2) { notice.textContent = "※練習2日前以降のため、枠に空きがあれば即「GK確定」となります（参加費無料）。"; btn.textContent = "ビジターGK（確定枠）を申し込む"; } else { notice.textContent = "※現在は「仮予約」となり、練習2日前に本体GKに空きがあれば自動で確定します（参加費無料）。"; btn.textContent = "ビジターGK（仮予約）を申し込む"; } } }  window.submitRegistration = async () => { if (!selectedPracticeId \vert{}\vert{} !db) return alert("データベース接続完了までお待ちください。"); const name = document.getElementById("regName").value.trim(); if (!name) return alert("お名前を入力してください。");  if (currentCategory === "ms") { const code = document.getElementById("inviteCodeInput").value.trim(); if (code !== INVITE_CODE) { return alert("招待コードが正しくありません（神宮MSメンバーは「MSjingu」を入力してください）。"); } localStorage.setItem("jingums_invite", code); }  localStorage.setItem("jingums_name", name); const position = currentCategory === "visitor_gk" ? "gk" : (currentCategory === "visitor" ? "player" : document.getElementById("regPosition").value); const feeType = currentCategory === "visitor" ? document.querySelector('input[name="feeType"]:checked').value : "free";  await addDoc(collection(db, "practices", selectedPracticeId, "registrations"), { name, category: currentCategory, position, feeType, paid: false, createdAt: Date.now() });  alert(`${name}さんの登録が完了しました！`);
     };
 
     window.cancelRegistration = async (regId, name) => {
-      if (!confirm(`${name}さんの登録を取り消しますか？`)) return;
-      await deleteDoc(doc(db, "practices", selectedPracticeId, "registrations", regId));
-    };
-
-    window.togglePaid = async (regId, nextState) => {
-      await updateDoc(doc(db, "practices", selectedPracticeId, "registrations", regId), { paid: nextState });
-    };
-
-    window.openAdminModal = () => {
-      if (isAdmin) return;
-      document.getElementById("adminModal").classList.remove("hidden");
-    };
-    window.closeAdminModal = () => document.getElementById("adminModal").classList.add("hidden");
-    window.verifyAdmin = () => {
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass === ADMIN_PASS) {
-        isAdmin = true;
-        localStorage.setItem("jingums_admin", "true");
-        closeAdminModal();
-        updateAdminUI();
-        renderStatsAndList();
-      } else {
-        alert("パスワードが違います");
-      }
-    };
-    window.logoutAdmin = () => {
-      isAdmin = false;
-      localStorage.removeItem("jingums_admin");
-      updateAdminUI();
-      renderStatsAndList();
-      switchAdminTab("main");
-    };
-
-    window.switchAdminTab = (tab) => {
-      ["main", "dates", "share"].forEach((t) => {
-        document.getElementById(`tabBtn-${t}`).className = "admin-tab" + (t === tab ? " active" : "");
+      if (!confirm(`${name}さんの登録を取り消しますか？`)) return; await deleteDoc(doc(db, "practices", selectedPracticeId, "registrations", regId)); };  window.togglePaid = async (regId, nextState) => { await updateDoc(doc(db, "practices", selectedPracticeId, "registrations", regId), { paid: nextState }); };  window.openAdminModal = () => { if (isAdmin) return; document.getElementById("adminModal").classList.remove("hidden"); }; window.closeAdminModal = () => document.getElementById("adminModal").classList.add("hidden"); window.verifyAdmin = () => { const pass = document.getElementById("adminPassInput").value; if (pass === ADMIN_PASS) { isAdmin = true; localStorage.setItem("jingums_admin", "true"); closeAdminModal(); updateAdminUI(); renderStatsAndList(); } else { alert("パスワードが違います"); } }; window.logoutAdmin = () => { isAdmin = false; localStorage.removeItem("jingums_admin"); updateAdminUI(); renderStatsAndList(); switchAdminTab("main"); };  window.switchAdminTab = (tab) => { ["main", "dates", "share"].forEach((t) => { document.getElementById(`tabBtn-${t}`).className = "admin-tab" + (t === tab ? " active" : "");
       });
       document.getElementById("adminPanel-dates").classList.toggle("hidden", tab !== "dates");
       document.getElementById("adminPanel-share").classList.toggle("hidden", tab !== "share");
@@ -699,14 +551,4 @@
       const url = "https://kitahararyota-crypto.github.io/jingums/";
       const text = type === "member"
         ? `【JINGU.MS 練習出欠アプリ】\n今後の練習の出欠登録・キャンセルはこちらからお願いします！\n\n▼出欠管理アプリURL\n${url}\n\n■ 神宮MSメンバー招待コード\nMSjingu\n\n※初回のみ「神宮MS（本体）」を選んで上記の招待コードを入力してください（2回目以降は自動ログインされます）。`
-        : `【JINGU.MS 練習参加・出欠登録アプリ】\n練習への参加予約・キャンセル待ち・キャンセル手続きは下記URLからお願いします！\n\n▼参加登録URL\n${url}\n\n■ 参加費（当日受付にてお支払い）\n・ビジター（社会人）：2,500円\n・ビジター（学生）：1,500円\n・ビジターGK：無料\n\n※招待コードは不要です。「ビジター」または「ビジターGK」を選択して登録してください。`;
-      navigator.clipboard.writeText(text).then(() => alert("LINE共有用の文章をコピーしました！"));
-    };
-
-    window.openHelpModal = () => document.getElementById("helpModal").classList.remove("hidden");
-    window.closeHelpModal = () => document.getElementById("helpModal").classList.add("hidden");
-
-    init();
-  </script>
-</body>
-</html>
+        : `【JINGU.MS 練習参加・出
