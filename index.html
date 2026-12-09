@@ -1247,6 +1247,7 @@
 
     let db = null;
     let practices = [];
+    let hasLoadedPractices = false;
     let selectedPracticeId = null;
     let registrations = [];
     let regsByPractice = {};
@@ -1261,6 +1262,29 @@
       t.classList.add("show");
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
     }
 
     function escapeHtml(str) {
@@ -1280,6 +1304,7 @@
     }
 
     function formatJapaneseDate(dateStr) {
+      if (!dateStr || typeof dateStr !== "string" || !dateStr.includes("-")) return String(dateStr || "");
       const [y, m, d] = dateStr.split("-").map(Number);
       const dt = new Date(y, m - 1, d);
       const days = ["日", "月", "火", "水", "木", "金", "土"];
@@ -1287,11 +1312,13 @@
     }
 
     function formatMonthLabel(ym) {
+      if (!ym || typeof ym !== "string" || !ym.includes("-")) return "";
       const [, m] = ym.split("-").map(Number);
       return `${m}月`;
     }
 
     function getDaysUntil(dateStr) {
+      if (!dateStr || typeof dateStr !== "string" || !dateStr.includes("-")) return 999;
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const [y, m, d] = dateStr.split("-").map(Number);
@@ -1322,7 +1349,7 @@
     }
 
     function getUpcomingPractices() {
-      return practices.filter((p) => getDaysUntil(p.date) >= 0);
+      return practices.filter((p) => p && p.date && getDaysUntil(p.date) >= 0);
     }
 
     function isFirstPracticeOfMonth(dateStr) {
@@ -1399,6 +1426,8 @@
               registrations = list;
             }
             renderAllData();
+          }, (err) => {
+            console.error("registrations sync error:", err);
           });
         }
       });
@@ -1438,7 +1467,7 @@
       } else {
         syncStrip.classList.remove("hidden");
 
-        if (upcoming.length === 0 && practices.length > 0) {
+        if (hasLoadedPractices && upcoming.length === 0) {
           $("headerLogoWrap").innerHTML = MS_LOGO_HTML;
           $("headerTitle").textContent = "JINGU.MS";
           $("headerSub").textContent = "練習出欠・集金管理";
@@ -1468,11 +1497,11 @@
           lockBtn.classList.remove("hidden");
           lockBtn.textContent = isAdmin ? "🔓" : "🔒";
         } else if (portalMode === "sparks") {
-          const currentMonthList = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
+          const currentMonthList = selectedMonthKey ? upcoming.filter((p) => p.date.startsWith(selectedMonthKey)) : [];
           const hasAnySparks = upcoming.some((p) => p.isSparksWeek);
           const hasMonthSparks = currentMonthList.some((p) => p.isSparksWeek);
 
-          if (!hasAnySparks || (currentMonthList.length > 0 && !hasMonthSparks && !window._sparksStayManual)) {
+          if (hasLoadedPractices && upcoming.length > 0 && (!hasAnySparks || (currentMonthList.length > 0 && !hasMonthSparks && !window._sparksStayManual))) {
             cameFromSparks = true;
             portalMode = "visitor";
             renderScreens();
@@ -1627,8 +1656,20 @@
 
     function renderVisitorVerticalList() {
       if (!visitorProfile) return;
+      const listEl = $("visScheduleList");
       const upcoming = getUpcomingPractices();
       renderMonthTabs($("visMonthTabs"), "", "visitor");
+
+      if (!hasLoadedPractices) {
+        $("visMonthHeading").textContent = "📅 練習日程を読み込み中...";
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;font-size:12px;">練習日程を読み込んでいます...</div>`;
+        return;
+      }
+      if (!selectedMonthKey || upcoming.length === 0) {
+        $("visMonthHeading").textContent = "📅 練習日程一覧";
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;font-size:12px;">予定されている練習日程はありません</div>`;
+        return;
+      }
 
       const myNorm = normalizeName(visitorProfile.name);
       const pen = findPenaltyRecord(visitorProfile.name, myDeviceId);
@@ -1660,7 +1701,6 @@
       const monthPractices = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
       $("visMonthHeading").textContent = `📅 ${formatMonthLabel(selectedMonthKey)}の練習日程`;
 
-      const listEl = $("visScheduleList");
       listEl.innerHTML = "";
 
       monthPractices.forEach((p) => {
@@ -1852,6 +1892,7 @@
     }
 
     function renderMsVerticalList() {
+      const listEl = $("msScheduleList");
       const upcoming = getUpcomingPractices();
       renderMonthTabs($("msMonthTabs"), "ms-theme", "ms");
 
@@ -1863,10 +1904,20 @@
         : 0;
       $("msMyCountBadge").textContent = `参加予定：${myCount}日`;
 
+      if (!hasLoadedPractices) {
+        $("msMonthHeading").textContent = "📅 練習日程を読み込み中...";
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;font-size:12px;">練習日程を読み込んでいます...</div>`;
+        return;
+      }
+      if (!selectedMonthKey || upcoming.length === 0) {
+        $("msMonthHeading").textContent = "📅 練習日程一覧（本体優先枠）";
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;font-size:12px;">予定されている練習日程はありません</div>`;
+        return;
+      }
+
       const monthPractices = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
       $("msMonthHeading").textContent = `📅 ${formatMonthLabel(selectedMonthKey)}の練習日程（本体優先枠）`;
 
-      const listEl = $("msScheduleList");
       listEl.innerHTML = "";
 
       monthPractices.forEach((p) => {
@@ -1968,8 +2019,20 @@
     }
 
     function renderSparksVerticalList() {
+      const listEl = $("sparksScheduleList");
       const upcoming = getUpcomingPractices();
       renderMonthTabs($("sparksMonthTabs"), "sparks-theme", "sparks");
+
+      if (!hasLoadedPractices) {
+        $("sparksMonthHeading").textContent = "📅 練習日程を読み込み中...";
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;font-size:12px;">練習日程を読み込んでいます...</div>`;
+        return;
+      }
+      if (!selectedMonthKey || upcoming.length === 0) {
+        $("sparksMonthHeading").textContent = "📅 練習日程一覧";
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;font-size:12px;">予定されている練習日程はありません</div>`;
+        return;
+      }
 
       const myName = $("sparksRegName").value.trim();
       const myNorm = normalizeName(myName);
@@ -1977,7 +2040,6 @@
       const monthPractices = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
       $("sparksMonthHeading").textContent = `📅 ${formatMonthLabel(selectedMonthKey)}の練習日程`;
 
-      const listEl = $("sparksScheduleList");
       listEl.innerHTML = "";
 
       monthPractices.forEach((p) => {
@@ -2262,7 +2324,7 @@
           copyBtn.textContent = "📋 繰り上げ連絡";
           copyBtn.onclick = () => {
             const msg = `@${r.name} さん\nキャンセルが出ましたため、${formatJapaneseDate(p.date)}（${p.time}）の練習へのご参加が確定いたしました！\n当日受付にて参加費（${feeText}）のお支払いをお願いいたします。よろしくお願いいたします！`;
-            navigator.clipboard.writeText(msg).then(() => showToast(`${r.name}さん宛の繰り上げ連絡文をコピーしました！`));
+            copyTextSafe(msg).then(() => showToast(`${r.name}さん宛の繰り上げ連絡文をコピーしました！`));
           };
           act.appendChild(copyBtn);
         }
@@ -2765,17 +2827,17 @@
 
     $("btnCopyOpenChat").onclick = () => {
       const msg = `【JINGU.MS 練習参加・出欠登録】\nビジター（PL・GK）の参加申込・キャンセルは下記専用URLからお願いします（先着順）。\n\n▼ビジター専用認証URL\n${APP_PUBLIC_URL}?auth=openchat\n\n■ 募集枠の解放\n・2週間前〜：PL10名 / GK2名 先行解放\n・1週間前〜：残り空き枠をすべて解放\n■ 参加費（当日現地払い：現金・PayPay可）\n・社会人 2,500円 ／ 学生 1,500円\n■ キャンセル規定・制限解除\n・練習開始3時間前までアプリから取消可能（それ以降はオープンチャットまたはMS管理者へご連絡ください）。\n・2週間前の先行枠でのキャンセルが累計2回に達すると、次回以降の先行予約が制限されます。制限後に1週間前からの通常枠でご参加いただくと、その次の練習日から制限が解除されます。\n※オープンチャットと同じお名前でご本人様がご登録ください。`;
-      navigator.clipboard.writeText(msg).then(() => showToast("オープンチャット用の募集文＋認証URLをコピーしました！"));
+      copyTextSafe(msg).then(() => showToast("オープンチャット用の募集文＋認証URLをコピーしました！"));
     };
 
     $("btnCopyMs").onclick = () => {
       const msg = `【JINGU.MS 本体メンバー出欠登録】\n今後の練習の出欠登録はこちらからお願いします！\n\n▼出欠管理アプリURL\n${APP_PUBLIC_URL}\n\n■ 神宮MS招待コード\n${INVITE_CODE_MS}\n\n※最初の画面で「神宮MS（本体メンバー）」を選んで入力してください（2回目以降は自動ログインします）。`;
-      navigator.clipboard.writeText(msg).then(() => showToast("神宮MS本体用の案内文をコピーしました！"));
+      copyTextSafe(msg).then(() => showToast("神宮MS本体用の案内文をコピーしました！"));
     };
 
     $("btnCopySparks").onclick = () => {
       const msg = `【月1回目 スパークス合同練習 出欠登録】\n月1回目の合同練習（イレギュラー日程含む）への参加登録は下記URLよりお願いします（練習2週間前より受付・参加費なし）。\n\n▼出欠管理アプリURL\n${APP_PUBLIC_URL}\n\n※最初の画面で「スパークス（合同練習枠）」を選択してご登録ください（認証コードは別途お伝えいたします）。\n※合同練習日以外はビジター画面へ移動してご登録いただけます。`;
-      navigator.clipboard.writeText(msg).then(() => showToast("スパークス合同枠用の案内文をコピーしました！"));
+      copyTextSafe(msg).then(() => showToast("スパークス合同枠用の案内文をコピーしました！"));
     };
 
     function initFirebase() {
@@ -2808,8 +2870,12 @@
             return;
           }
           practices = [];
-          snapshot.forEach((d) => practices.push({ id: d.id, ...d.data() }));
-          practices.sort((a, b) => a.date.localeCompare(b.date));
+          snapshot.forEach((d) => {
+            const data = d.data() || {};
+            practices.push({ id: d.id, ...data, date: data.date || d.id });
+          });
+          practices.sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+          hasLoadedPractices = true;
           st.textContent = "● リアルタイム同期中";
           st.style.color = "#059669";
 
@@ -2832,6 +2898,7 @@
 
     renderScreens();
     initFirebase();
+    renderScreens();
   </script>
 </body>
 </html>
