@@ -1,15 +1,3 @@
-JINGU.MS 本番用 index.html（コピー用）
-
-GitHubへの貼り付け手順
-
-下のコード枠右上の コピーボタン をタップ（クリック）します。
-
-GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）して削除し、コピーしたコードを貼り付け（Ctrl + V）ます。
-
-最後が </html> で終わっていることを確認し、「Commit changes...」 で保存してください。
-
-同じ場所にスパークスロゴ画像を sparks_logo.png としてアップロードすると、本物のロゴが表示されます。
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -410,7 +398,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       gap: 4px;
     }
 
-    /* モーダル・トースト */
+    /* モーダル・確認ダイアログ・トースト */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -473,7 +461,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </div>
   </header>
 
-  <!-- 共通：日程選択バー（一般画面は今後の日程のみ、管理者画面は過去含む全日程表示） -->
+  <!-- 共通：日程選択バー -->
   <main id="commonDateBar" style="padding-bottom:0;">
     <section>
       <div class="row-between" style="margin-bottom:6px;">
@@ -484,7 +472,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </section>
   </main>
 
-  <!-- 予定なし表示（今後の日程がない場合） -->
+  <!-- 予定なし表示 -->
   <main id="view-empty" class="hidden">
     <section class="card" style="text-align:center;padding:28px 16px;">
       <p style="font-size:14px;font-weight:900;color:#374151;">現在予定されている練習日程はありません</p>
@@ -492,16 +480,13 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </section>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- 画面⓪：入り口ゲート（月1回目・合同枠設定日のみスパークス出現）-->
-  <!-- ========================================================= -->
+  <!-- 画面⓪：入り口ゲート -->
   <main id="view-gate" class="hidden">
     <section class="card" style="text-align:center;padding:18px 16px;">
       <h2 style="font-size:17px;font-weight:900;color:#111827;">参加区分を選んでください</h2>
       <p id="gateDesc" style="font-size:12px;color:#6b7280;margin-top:3px;">一度ログインすると次回からは自動で専用画面が開きます。</p>
     </section>
 
-    <!-- カード1：神宮MS本体 -->
     <div id="btnChooseMsGate" class="gate-card ms-card">
       <div class="row-between">
         <span style="font-size:15px;font-weight:900;color:#065f46;">🏒 神宮MS（本体メンバー）</span>
@@ -517,7 +502,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       </div>
     </div>
 
-    <!-- カード2：スパークス（月1回目の合同練習・イレギュラー含む対象日のみ表示） -->
     <div id="gateSparksWrapper" class="hidden">
       <div id="btnChooseSparksGate" class="gate-card sparks-card">
         <div class="row-between">
@@ -538,12 +522,10 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       </div>
     </div>
 
-    <!-- 合同枠対象外の日の補足（混同防止） -->
     <div id="gateNonSparksNote" class="hidden" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#1e40af;font-weight:700;">
       ⓘ この練習日はスパークス合同枠の対象外（月2回目以降など）です。スパークスの方も下の「ビジター / ビジターGK」よりご登録ください。
     </div>
 
-    <!-- カード3：ビジター / ビジターGK -->
     <div id="btnChooseVisitorGate" class="gate-card visitor-card">
       <div class="row-between">
         <span style="font-size:15px;font-weight:900;color:#0369a1;">⛸ ビジター / ビジターGK</span>
@@ -553,9 +535,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </div>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- 画面①A：外部直リンク（未認証時のオープンチャット誘導画面）   -->
-  <!-- ========================================================= -->
+  <!-- 画面①A：外部直リンク（未認証時のオープンチャット誘導画面） -->
   <main id="view-visitor-ext" class="hidden">
     <section class="card" style="text-align:center;padding:24px 18px;display:flex;flex-direction:column;gap:14px;align-items:center;">
       <div style="width:60px;height:60px;border-radius:999px;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:28px;">💬</div>
@@ -575,9 +555,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </section>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- 画面①B：ビジター / ビジターGK 専用画面（OpenChat認証済）    -->
-  <!-- ========================================================= -->
+  <!-- 画面①B：ビジター / ビジターGK 専用画面 -->
   <main id="view-visitor" class="hidden">
     <section class="card">
       <div class="row-between">
@@ -590,7 +568,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       </div>
     </section>
 
-    <!-- 空き枠表示（満員時は0表記・キャンセル待ち発生時のみ表示・内部表記なし） -->
     <section class="grid-2">
       <div class="card">
         <div class="row-between">
@@ -619,7 +596,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       </div>
     </section>
 
-    <!-- ステップA：初回プロフィール登録フォーム -->
     <section id="visProfileForm" class="card" style="display:flex;flex-direction:column;gap:12px;">
       <div class="row-between">
         <div>
@@ -667,7 +643,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       <button type="button" id="btnSaveVisProfile" class="btn-primary btn-blue">確認してプロフィールを登録する</button>
     </section>
 
-    <!-- ステップB：登録済みビジターのワンタップ申込・変更・取消 -->
     <section id="visActionCard" class="card hidden" style="display:flex;flex-direction:column;gap:12px;">
       <div style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:12px;padding:12px;">
         <div class="row-between" style="margin-bottom:4px;">
@@ -692,9 +667,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </section>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- 画面②：神宮MS（本体）専用画面                              -->
-  <!-- ========================================================= -->
+  <!-- 画面②：神宮MS（本体）専用画面 -->
   <main id="view-ms" class="hidden">
     <section class="card">
       <div class="row-between">
@@ -748,9 +721,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </section>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- 画面③：スパークス専用画面（月1回目・合同枠対象日限定）      -->
-  <!-- ========================================================= -->
+  <!-- 画面③：スパークス専用画面 -->
   <main id="view-sparks" class="hidden">
     <div id="sparksActiveArea" style="display:flex;flex-direction:column;gap:14px;">
       <section class="sparks-hero">
@@ -795,7 +766,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       </section>
     </div>
 
-    <!-- 合同枠対象外を選択したときの混同防止画面 -->
     <div id="sparksInactiveArea" class="hidden">
       <section class="card" style="border:2px solid #fca5a5;text-align:center;padding:22px 16px;display:flex;flex-direction:column;gap:12px;align-items:center;">
         <div class="sj-box" style="width:54px;height:54px;" id="sparksWarnLogo"></div>
@@ -812,9 +782,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </div>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- 画面④：管理者専用ページ                                    -->
-  <!-- ========================================================= -->
+  <!-- 画面④：管理者専用ページ -->
   <main id="view-admin" class="hidden">
     <div class="admin-nav-card">
       <div class="row-between" style="margin-bottom:10px;">
@@ -828,7 +796,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       </div>
     </div>
 
-    <!-- サブタブ1：日程・手動解放 -->
     <div id="admPage-dates" style="display:flex;flex-direction:column;gap:14px;">
       <section class="card">
         <h3 style="font-size:14px;font-weight:900;margin-bottom:4px;">📢 選択中の練習日の枠・スパークス設定</h3>
@@ -881,7 +848,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       </section>
     </div>
 
-    <!-- サブタブ2：集金・累計収益・月別収益・LINE共有URL -->
     <div id="admPage-money" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <section class="card" style="display:flex;flex-direction:column;gap:10px;">
         <h3 style="font-size:14px;font-weight:900;">🔗 オープンチャットURL設定 ＆ 案内文コピー</h3>
@@ -903,7 +869,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         </div>
       </section>
 
-      <!-- 累計・本日・今月 収益サマリー -->
       <section class="dark-panel">
         <div class="row-between" style="margin-bottom:10px;">
           <span style="font-size:13px;font-weight:900;color:#34d399;">💴 ビジター集金・収益サマリー</span>
@@ -933,7 +898,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         </div>
       </section>
 
-      <!-- 選択日の集金チェック（未集金→現金済→PayPay済→振込済） -->
       <section class="card">
         <div class="row-between" style="margin-bottom:4px;">
           <h3 style="font-size:14px;font-weight:900;">✅ ビジター集金チェック</h3>
@@ -945,7 +909,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         </div>
       </section>
 
-      <!-- 各月の収益金額一覧 -->
       <section class="card">
         <div class="row-between" style="margin-bottom:4px;">
           <h3 style="font-size:14px;font-weight:900;">📅 各月の収益金額一覧</h3>
@@ -957,7 +920,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       </section>
     </div>
 
-    <!-- サブタブ3：人数・参加者一覧・ペナルティ管理 -->
     <div id="admPage-roster" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <section class="dark-panel">
         <div style="font-size:13px;font-weight:900;color:#38bdf8;margin-bottom:10px;">📊 区分別 登録人数状況</div>
@@ -1028,6 +990,18 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     </div>
   </div>
 
+  <!-- カスタム確認・通知モーダル -->
+  <div id="dialogModal" class="modal-bg hidden">
+    <div class="modal-card" style="max-width:360px;">
+      <h3 id="dialogTitle" style="font-size:15px;font-weight:900;color:#111827;margin-bottom:8px;">確認</h3>
+      <p id="dialogMessage" style="font-size:12.5px;color:#374151;white-space:pre-line;line-height:1.6;margin-bottom:14px;"></p>
+      <div id="dialogBtns" class="grid-2">
+        <button type="button" id="btnDialogCancel" style="padding:10px;border-radius:10px;border:none;background:#f3f4f6;font-size:12px;font-weight:800;cursor:pointer;">やめる</button>
+        <button type="button" id="btnDialogOk" class="btn-primary" style="padding:10px;font-size:12px;">実行する</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script type="module">
@@ -1056,7 +1030,35 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
 
     const $ = (id) => document.getElementById(id);
 
-    // SVGロゴ（画像ファイル読み込み失敗時のフォールバック兼用）
+    // カスタム確認・通知ダイアログ（ブラウザ標準ダイアログ不使用）
+    function openConfirmDialog(title, message, okLabel = "OK", isNoticeOnly = false) {
+      return new Promise((resolve) => {
+        $("dialogTitle").textContent = title;
+        $("dialogMessage").textContent = message;
+        const cancelBtn = $("btnDialogCancel");
+        const okBtn = $("btnDialogOk");
+        const btnWrap = $("dialogBtns");
+        okBtn.textContent = okLabel;
+        if (isNoticeOnly) {
+          cancelBtn.classList.add("hidden");
+          btnWrap.className = "";
+        } else {
+          cancelBtn.classList.remove("hidden");
+          btnWrap.className = "grid-2";
+        }
+        $("dialogModal").classList.remove("hidden");
+
+        const cleanup = (val) => {
+          $("dialogModal").classList.add("hidden");
+          cancelBtn.onclick = null;
+          okBtn.onclick = null;
+          resolve(val);
+        };
+        cancelBtn.onclick = () => cleanup(false);
+        okBtn.onclick = () => cleanup(true);
+      });
+    }
+
     const MS_LOGO_HTML = `
       <img src="logo.png" alt="JINGU.MS" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
       <svg style="display:none;width:36px;height:36px;" viewBox="0 0 64 64" fill="none">
@@ -1083,23 +1085,20 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       `;
     }
 
-    // 端末固有ID（ペナルティと登録者紐付け用）
     let myDeviceId = localStorage.getItem("jingums_device_id");
     if (!myDeviceId) {
       myDeviceId = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
       localStorage.setItem("jingums_device_id", myDeviceId);
     }
 
-    // URLパラメータ ?auth=openchat の判定（オープンチャット認証）
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("auth") === "openchat") {
       localStorage.setItem("jingums_openchat_auth", "true");
       localStorage.setItem("jingums_portal_mode", "visitor");
     }
 
-    // ローカル状態
     let isOpenChatAuthed = localStorage.getItem("jingums_openchat_auth") === "true";
-    let portalMode = localStorage.getItem("jingums_portal_mode") || null; // null | "ms" | "sparks" | "visitor"
+    let portalMode = localStorage.getItem("jingums_portal_mode") || null;
     let isAdmin = localStorage.getItem("jingums_admin") === "true";
     let isAdminView = false;
     let isEditingVisProfile = false;
@@ -1117,17 +1116,15 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     if (localStorage.getItem("jingums_ms_name")) $("msRegName").value = localStorage.getItem("jingums_ms_name");
     if (localStorage.getItem("jingums_sparks_name")) $("sparksRegName").value = localStorage.getItem("jingums_sparks_name");
 
-    // Firestore 同期データ
     let db = null;
     let practices = [];
     let selectedPracticeId = null;
     let registrations = [];
     let unsubscribeRegs = null;
-    let penalties = []; // visitorPenalties コレクション
+    let penalties = [];
     let appSettings = { openChatUrl: "" };
-    let allRegsByPractice = {}; // 累計・月別収益用キャッシュ
+    let allRegsByPractice = {};
 
-    // ユーティリティ
     function showToast(msg) {
       const t = $("toast");
       t.textContent = msg;
@@ -1137,9 +1134,15 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     }
 
     function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+      const amp = String.fromCharCode(38);
+      const map = {
+        [amp]: amp + "amp;",
+        "<": amp + "lt;",
+        ">": amp + "gt;",
+        '"': amp + "quot;",
+        "'": amp + "#39;"
+      };
+      return String(str || "").replace(/[&<>"']/g, (m) => map[m] || m);
     }
 
     function normalizeName(str) {
@@ -1188,7 +1191,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       return practices.filter((p) => getDaysUntil(p.date) >= 0);
     }
 
-    // 指定された日付が「その月で1回目の練習日」かどうかを判定（第1週以外でも月内最初ならtrue）
     function isFirstPracticeOfMonth(dateStr) {
       if (!dateStr) return false;
       const ym = dateStr.slice(0, 7);
@@ -1231,7 +1233,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       return { plOpen, plCap, gkOpen, gkCap, daysLeft };
     }
 
-    // 静的ロゴ初期化
     $("gateSjMiniLogo").innerHTML = getSparksLogoHtml(30);
     $("sparksHeroLogo").innerHTML = getSparksLogoHtml(50);
     $("sparksWarnLogo").innerHTML = getSparksLogoHtml(46);
@@ -1243,7 +1244,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       $("vpFeeStudent").className = "cat-btn" + (draftVpFee === "student" ? " active" : "");
     }
 
-    // 画面遷移・ヘッダー制御
     function renderScreens() {
       const header = $("appHeader");
       const btnPortal = $("btnSwitchPortal");
@@ -1255,7 +1255,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         $(id).classList.add("hidden");
       });
 
-      // 表示対象の日程チェック（一般画面は過去日程を自動非表示）
       const visPractices = getVisiblePractices();
       if (visPractices.length > 0 && !visPractices.some((p) => p.id === selectedPracticeId)) {
         selectPractice(visPractices[0].id);
@@ -1342,6 +1341,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       const note = $("openChatNotSetNote");
       if (appSettings.openChatUrl) {
         link.href = appSettings.openChatUrl;
+        link.onclick = null;
         link.classList.remove("hidden");
         note.classList.add("hidden");
       } else {
@@ -1417,7 +1417,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       });
     }
 
-    // メイン描画
     function renderAllData() {
       const p = practices.find((x) => x.id === selectedPracticeId);
       if (!p) return;
@@ -1426,14 +1425,12 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       const daysLeft = getDaysUntil(p.date);
       const daysLabel = daysLeft > 0 ? `開催まであと${daysLeft}日` : (daysLeft === 0 ? "本日開催" : "終了");
 
-      // --- 入り口ゲートのスパークス合同枠表示切替 ---
       $("gateSparksWrapper").classList.toggle("hidden", !p.isSparksWeek);
       $("gateNonSparksNote").classList.toggle("hidden", !!p.isSparksWeek);
       $("gateDesc").textContent = p.isSparksWeek
         ? `${dateTitle}はスパークス合同練習日です。所属区分を選んでください。`
         : `${dateTitle}の参加区分を選んでください（スパークスの方もビジターよりご登録ください）。`;
 
-      // --- 先着順集計 ---
       const msPl = registrations.filter((r) => r.category === "ms" && r.position === "player");
       const spPl = p.isSparksWeek ? registrations.filter((r) => r.category === "sparks" && r.position === "player") : [];
       const visPl = registrations.filter((r) => r.category === "visitor");
@@ -1449,7 +1446,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       const confirmedVisGk = visGk.slice(0, caps.gkCap);
       const waitVisGk = visGk.slice(caps.gkCap);
 
-      // --- 画面①B：ビジター画面 ---
       $("visDateTitle").textContent = dateTitle;
       $("visDaysBadge").textContent = daysLabel;
       $("visTime").textContent = p.time;
@@ -1497,7 +1493,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
 
       renderVisitorBookingZone(p, caps, confirmedVisPl, waitVisPl, confirmedVisGk, waitVisGk);
 
-      // --- 画面②：神宮MS画面 ---
       $("msDateTitle").textContent = dateTitle;
       $("msDaysBadge").textContent = daysLabel;
       $("msTime").textContent = p.time;
@@ -1514,7 +1509,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         : `MS:${msGk.length} / ﾋﾞｼﾞﾀｰ:${confirmedVisGk.length}`;
       renderTeamMemberList($("msMemberListWrap"), $("msMemberList"), [...msPl, ...msGk], "bg-green", p);
 
-      // --- 画面③：スパークス画面 ---
       $("sparksActiveArea").classList.toggle("hidden", !p.isSparksWeek);
       $("sparksInactiveArea").classList.toggle("hidden", !!p.isSparksWeek);
       $("sparksDateTitle").textContent = dateTitle;
@@ -1531,7 +1525,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       }
       renderTeamMemberList($("sparksMemberListWrap"), $("sparksMemberList"), [...spPl, ...spGk], "bg-red", p);
 
-      // --- 画面④：管理者画面 ---
       $("admTargetDateLabel").textContent = `対象練習日：${dateTitle}（${p.time}）`;
       const spToggle = $("btnToggleSparksWeek");
       spToggle.textContent = p.isSparksWeek ? "現在 ON（合同枠あり）" : "現在 OFF（ビジター扱い）";
@@ -1539,7 +1532,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
 
       updateManualControlUI(p, daysLeft);
 
-      // 区分別人数カード
       $("admStatMs").innerHTML = `${msPl.length + msGk.length}名 <span style="font-size:11px;color:#cbd5e1;">(PL:${msPl.length}/GK:${msGk.length})</span>`;
       $("admStatSparks").innerHTML = p.isSparksWeek
         ? `${spPl.length + spGk.length}名 <span style="font-size:11px;color:#fecaca;">(PL:${spPl.length}/GK:${spGk.length})</span>`
@@ -1547,7 +1539,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       $("admStatVisPl").innerHTML = `${confirmedVisPl.length} / ${caps.plCap}名 <span style="font-size:11px;color:#fde68a;">(待ち:${waitVisPl.length})</span>`;
       $("admStatVisGk").innerHTML = `${confirmedVisGk.length} / ${caps.gkCap}名 <span style="font-size:11px;color:#bfdbfe;">(待ち:${waitVisGk.length})</span>`;
 
-      // ステータスMap
       const statusMap = new Map();
       msPl.forEach((r) => statusMap.set(r.id, { label: "MS確定(PL)", cls: "bg-green", isWait: false }));
       msGk.forEach((r) => statusMap.set(r.id, { label: "MS確定(GK)", cls: "bg-green", isWait: false }));
@@ -1611,12 +1602,11 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         return;
       }
 
-      // 未申込の場合：ペナルティ制限チェック
       const isGk = visitorProfile.category === "visitor_gk";
       const isOpen = isGk ? caps.gkOpen : caps.plOpen;
       const rem = isGk ? Math.max(0, caps.gkCap - confGk.length) : Math.max(0, caps.plCap - confPl.length);
       const daysLeft = getDaysUntil(p.date);
-      const isAdvanceWindow = daysLeft > 7; // 1週間前より前は「2週間前先行枠」扱い
+      const isAdvanceWindow = daysLeft > 7;
 
       const pen = findPenaltyRecord(visitorProfile.name, myDeviceId);
       const isRestricted = !!(pen && pen.restricted);
@@ -1678,7 +1668,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       zone.appendChild(btn);
     }
 
-    // ビジターキャンセル処理（2週間前先行枠のキャンセル回数をFirestoreに記録）
     async function handleVisitorCancel(p, myReg) {
       if (isPastCancelDeadline(p)) {
         return showToast("練習開始3時間前を過ぎているため取消できません。");
@@ -1686,7 +1675,12 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       const advNote = myReg.isAdvanceSlot
         ? "\n（※2週間前先行枠のキャンセルとして記録されます。累計2回で次回以降の先行予約が制限されます）"
         : "";
-      if (!confirm(`${formatJapaneseDate(p.date)}の参加申込をキャンセルしますか？${advNote}`)) return;
+      const ok = await openConfirmDialog(
+        "参加キャンセルの確認",
+        `${formatJapaneseDate(p.date)}の参加申込をキャンセルしますか？${advNote}`,
+        "キャンセルする"
+      );
+      if (!ok) return;
 
       await deleteDoc(doc(db, "practices", p.id, "registrations", myReg.id));
 
@@ -1708,7 +1702,12 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         }, { merge: true });
 
         if (nowRestricted) {
-          alert("キャンセルが完了しました。\n先行枠でのキャンセルが累計2回に達したため、次回以降の練習は1週間前（7日前）からの通常枠にてお申し込みください。\n通常枠でご参加（集金確認）いただくと、その次の練習日から制限が解除されます。");
+          await openConfirmDialog(
+            "先行予約制限のご案内",
+            "キャンセルが完了しました。\n先行枠でのキャンセルが累計2回に達したため、次回以降の練習は1週間前（7日前）からの通常枠にてお申し込みください。\n通常枠でご参加（集金確認）いただくと、その次の練習日から制限が解除されます。",
+            "確認しました",
+            true
+          );
         } else {
           showToast(`キャンセルしました（先行枠キャンセル累計：${nextCount}回目）`);
         }
@@ -1733,7 +1732,8 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         btn.className = "btn-sm-red";
         btn.textContent = "取消";
         btn.onclick = async () => {
-          if (confirm(`${r.name}さんの登録を取り消しますか？`)) {
+          const ok = await openConfirmDialog("登録の取り消し", `${r.name}さんの登録を取り消しますか？`, "取り消す");
+          if (ok) {
             await deleteDoc(doc(db, "practices", p.id, "registrations", r.id));
             showToast("登録を取り消しました");
           }
@@ -1773,7 +1773,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       }
     }
 
-    // 管理者リスト（現金 / PayPay / 振込 切替 ＆ 集金時ペナルティ自動解除 ＆ オープンチャット繰り上げ連絡文コピー）
     function renderAdminRoster(container, items, statusMap, p, showWaitCopy) {
       if (items.length === 0) {
         container.innerHTML = `<p style="font-size:12px;color:#9ca3af;text-align:center;padding:16px 0;">登録はありません</p>`;
@@ -1806,7 +1805,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         `;
         const act = row.querySelector(".act-area");
 
-        // オープンチャット用 繰り上げ連絡文コピーボタン
         if (showWaitCopy && st.isWait && isVisitorCategory(r.category)) {
           const copyBtn = document.createElement("button");
           copyBtn.type = "button";
@@ -1819,7 +1817,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
           act.appendChild(copyBtn);
         }
 
-        // 集金ボタン（未集金 → 現金済 → PayPay済 → 振込済 → 未集金）
         if (isVisitorCategory(r.category)) {
           const method = getPaymentMethod(r);
           const styleMap = {
@@ -1845,7 +1842,8 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         cBtn.className = "btn-sm-red";
         cBtn.textContent = "取消";
         cBtn.onclick = async () => {
-          if (confirm(`${r.name}さんの登録を取り消しますか？`)) {
+          const ok = await openConfirmDialog("登録の取り消し", `${r.name}さんの登録を取り消しますか？`, "取り消す");
+          if (ok) {
             await deleteDoc(doc(db, "practices", p.id, "registrations", r.id));
             showToast("登録を取り消しました");
           }
@@ -1866,7 +1864,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         paid: isNowPaid
       });
 
-      // 集金確認時（未集金 → 集金済になった瞬間）に先行予約制限を自動解除！
       if (current === "unpaid" && isNowPaid) {
         const pen = findPenaltyRecord(r.name, r.deviceId);
         if (pen && pen.restricted) {
@@ -1884,7 +1881,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       showToast(`${r.name}さんを「${labels[next]}」に変更しました`);
     }
 
-    // 累計合計金額 ＆ 各月の収益金額一覧を計算・描画
     async function loadAllPracticesForFinance() {
       if (!db || !isAdmin) return;
       await Promise.all(practices.map(async (p) => {
@@ -2082,7 +2078,8 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         resetBtn.className = "btn-outline";
         resetBtn.textContent = pen.restricted ? "制限を解除" : "回数をリセット";
         resetBtn.onclick = async () => {
-          if (confirm(`${pen.name}さんの先行予約ペナルティをリセットしますか？`)) {
+          const ok = await openConfirmDialog("ペナルティのリセット", `${pen.name}さんの先行予約ペナルティをリセットしますか？`, "リセットする");
+          if (ok) {
             await updateDoc(doc(db, "visitorPenalties", pen.id), {
               restricted: false,
               advanceCancelCount: 0,
@@ -2115,7 +2112,8 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
         dBtn.className = "btn-sm-red";
         dBtn.textContent = "削除";
         dBtn.onclick = async () => {
-          if (confirm(`${formatJapaneseDate(p.date)}の日程を削除しますか？`)) {
+          const ok = await openConfirmDialog("練習日程の削除", `${formatJapaneseDate(p.date)}の日程を削除しますか？`, "削除する");
+          if (ok) {
             await deleteDoc(doc(db, "practices", p.id));
             if (selectedPracticeId === p.id) selectedPracticeId = null;
             showToast("日程を削除しました");
@@ -2126,8 +2124,7 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       });
     }
 
-    // ==================== イベント登録 ====================
-    // 入り口ゲート
+    // イベント登録
     $("btnChooseMsGate").onclick = () => {
       if (localStorage.getItem("jingums_invite_ms") === INVITE_CODE_MS) {
         portalMode = "ms";
@@ -2188,7 +2185,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       renderScreens();
     };
 
-    // ビジタープロフィール
     $("vpPosPl").onclick = () => { draftVpPos = "visitor"; syncDraftButtons(); };
     $("vpPosGk").onclick = () => { draftVpPos = "visitor_gk"; syncDraftButtons(); };
     $("vpFeeAdult").onclick = () => { draftVpFee = "adult"; syncDraftButtons(); };
@@ -2225,7 +2221,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       showToast("プロフィールを保存しました！");
     };
 
-    // MS・スパークス登録
     $("btnSubmitMs").onclick = async () => {
       if (!db || !selectedPracticeId) return;
       const name = $("msRegName").value.trim();
@@ -2262,7 +2257,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       showToast(`${name}さんをスパークス枠で登録しました！`);
     };
 
-    // ヘルプ・管理者ログイン
     $("btnHelpOpen").onclick = () => $("helpModal").classList.remove("hidden");
     $("btnHelpClose").onclick = () => $("helpModal").classList.add("hidden");
     $("btnHelpCloseX").onclick = () => $("helpModal").classList.add("hidden");
@@ -2292,7 +2286,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       renderScreens();
     };
 
-    // 管理者サブタブ
     function switchAdminTab(tab) {
       ["dates", "money", "roster"].forEach((t) => {
         $("admTab-" + t).className = "admin-tab" + (t === tab ? " active" : "");
@@ -2306,7 +2299,6 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
     $("admTab-money").onclick = () => switchAdminTab("money");
     $("admTab-roster").onclick = () => switchAdminTab("roster");
 
-    // 管理者操作：日付選択時に「その月で最初の練習日」なら第1週以外でも自動でスパークス合同枠ON
     $("newPracticeDate").onchange = () => {
       const val = $("newPracticeDate").value;
       if (val) {
@@ -2366,14 +2358,12 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
       navigator.clipboard.writeText(msg).then(() => showToast("スパークス合同枠用の案内文をコピーしました！"));
     };
 
-    // ==================== Firebase 初期化 ====================
     function initFirebase() {
       const st = $("syncStatus");
       try {
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
 
-        // 設定ドキュメント（オープンチャットURL）
         onSnapshot(doc(db, "settings", "app"), (snap) => {
           if (snap.exists()) {
             appSettings = { ...appSettings, ...snap.data() };
@@ -2382,14 +2372,12 @@ GitHubの index.html 編集画面を開き、中身を全選択（Ctrl + A）し
           }
         });
 
-        // ペナルティ情報リアルタイム同期
         onSnapshot(collection(db, "visitorPenalties"), (snap) => {
           penalties = [];
           snap.forEach((d) => penalties.push({ id: d.id, ...d.data() }));
           renderAllData();
         });
 
-        // 練習日程リアルタイム同期
         onSnapshot(collection(db, "practices"), async (snapshot) => {
           if (snapshot.empty) {
             const defaults = [
