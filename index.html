@@ -1218,7 +1218,18 @@
     }
 
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("auth") === "openchat") {
+    if (urlParams.get("reset") === "1") {
+      localStorage.removeItem("jingums_portal_mode");
+      localStorage.removeItem("jingums_openchat_auth");
+      localStorage.removeItem("jingums_invite_ms");
+      localStorage.removeItem("jingums_invite_sparks");
+    } else if (urlParams.get("mode") === "ms" || urlParams.get("auth") === "ms") {
+      localStorage.setItem("jingums_invite_ms", INVITE_CODE_MS);
+      localStorage.setItem("jingums_portal_mode", "ms");
+    } else if (urlParams.get("mode") === "sparks" || urlParams.get("auth") === "sparks") {
+      localStorage.setItem("jingums_invite_sparks", INVITE_CODE_SPARKS);
+      localStorage.setItem("jingums_portal_mode", "sparks");
+    } else if (urlParams.get("auth") === "openchat") {
       localStorage.setItem("jingums_openchat_auth", "true");
       localStorage.setItem("jingums_portal_mode", "visitor");
     }
@@ -1255,6 +1266,7 @@
     let penalties = [];
     let appSettings = { openChatUrl: "" };
     let openRosterIds = {};
+    let isSubmittingReg = false;
 
     function showToast(msg) {
       const t = $("toast");
@@ -1472,8 +1484,9 @@
           $("headerTitle").textContent = "JINGU.MS";
           $("headerSub").textContent = "練習出欠・集金管理";
           $("view-empty").classList.remove("hidden");
-          btnAdminView.classList.toggle("hidden", !isAdmin);
-          lockBtn.classList.toggle("hidden", portalMode === "visitor" && !isAdmin);
+          const hideAdminOnVisitor = portalMode === "visitor" || portalMode === "sparks";
+          btnAdminView.classList.toggle("hidden", hideAdminOnVisitor || !isAdmin);
+          lockBtn.classList.toggle("hidden", hideAdminOnVisitor);
           return;
         }
 
@@ -1514,8 +1527,8 @@
           $("headerSub").textContent = "スパークス練習受付";
           $("syncStripLeft").textContent = "⚡ 合同練習日以外はビジター画面へ移行します";
           $("view-sparks").classList.remove("hidden");
-          btnAdminView.classList.toggle("hidden", !isAdmin);
-          lockBtn.classList.toggle("hidden", !isAdmin);
+          btnAdminView.classList.add("hidden");
+          lockBtn.classList.add("hidden");
         } else if (portalMode === "visitor") {
           header.classList.add("theme-visitor");
           $("headerLogoWrap").innerHTML = MS_LOGO_HTML;
@@ -1523,15 +1536,8 @@
           $("headerSub").textContent = "ビジター専用受付";
           $("syncStripLeft").textContent = "📅 月を選んで「〇 参加する」をタップ";
 
-          if (isAdmin) {
-            btnAdminView.classList.remove("hidden");
-            btnAdminView.textContent = "管理者画面";
-            lockBtn.classList.remove("hidden");
-            lockBtn.textContent = "🔓";
-          } else {
-            btnAdminView.classList.add("hidden");
-            lockBtn.classList.add("hidden");
-          }
+          btnAdminView.classList.add("hidden");
+          lockBtn.classList.add("hidden");
 
           if (!isOpenChatAuthed && !cameFromSparks) {
             $("view-visitor-ext").classList.remove("hidden");
@@ -1689,7 +1695,16 @@
         const regs = regsByPractice[p.id] || [];
         const myReg = regs.find((r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || normalizeName(r.name) === myNorm));
         if (myReg) {
-          myBookedDates.push(formatJapaneseDate(p.date).replace(/（.）/, ""));
+          const msPlLen = regs.filter((r) => r.category === "ms" && r.position === "player").length;
+          const spPlLen = p.isSparksWeek ? regs.filter((r) => r.category === "sparks" && r.position === "player").length : 0;
+          const msGkLen = regs.filter((r) => r.category === "ms" && r.position === "gk").length;
+          const spGkLen = p.isSparksWeek ? regs.filter((r) => r.category === "sparks" && r.position === "gk").length : 0;
+          const caps = getVisitorCaps(p, msPlLen + spPlLen, msGkLen + spGkLen);
+          const sameCatRegs = regs.filter((r) => r.category === myReg.category);
+          const idx = sameCatRegs.findIndex((r) => r.id === myReg.id);
+          const cap = myReg.category === "visitor_gk" ? caps.gkCap : caps.plCap;
+          const stTag = idx >= cap ? "(待ち)" : "(確定)";
+          myBookedDates.push(formatJapaneseDate(p.date).replace(/（.）/, "") + stTag);
         }
       });
       if (myBookedDates.length === 0) {
@@ -1820,7 +1835,7 @@
     }
 
     async function handleVisitorJoin(p, isAdvanceWindow) {
-      if (!db || !visitorProfile) return;
+      if (!db || !visitorProfile || isSubmittingReg) return;
       const regs = regsByPractice[p.id] || [];
       const myNorm = normalizeName(visitorProfile.name);
       const dup = regs.some(
@@ -1828,19 +1843,27 @@
       );
       if (dup) return showToast("すでにこの練習日に登録済みです。");
 
-      const isGk = visitorProfile.category === "visitor_gk";
-      await addDoc(collection(db, "practices", p.id, "registrations"), {
-        name: visitorProfile.name,
-        deviceId: myDeviceId,
-        category: visitorProfile.category,
-        position: isGk ? "gk" : "player",
-        feeType: visitorProfile.feeType,
-        isAdvanceSlot: isAdvanceWindow,
-        paid: false,
-        paymentMethod: "unpaid",
-        createdAt: Date.now()
-      });
-      showToast(`${formatJapaneseDate(p.date)}の参加申込が完了しました！`);
+      isSubmittingReg = true;
+      try {
+        const isGk = visitorProfile.category === "visitor_gk";
+        await addDoc(collection(db, "practices", p.id, "registrations"), {
+          name: visitorProfile.name,
+          deviceId: myDeviceId,
+          category: visitorProfile.category,
+          position: isGk ? "gk" : "player",
+          feeType: visitorProfile.feeType,
+          isAdvanceSlot: isAdvanceWindow,
+          paid: false,
+          paymentMethod: "unpaid",
+          createdAt: Date.now()
+        });
+        showToast(`${formatJapaneseDate(p.date)}の参加申込が完了しました！`);
+      } catch (e) {
+        console.error(e);
+        showToast("通信エラーが発生しました。もう一度お試しください。");
+      } finally {
+        isSubmittingReg = false;
+      }
     }
 
     async function handleVisitorCancel(p, myReg) {
@@ -2691,6 +2714,10 @@
       cameFromSparks = false;
       highlightDayId = null;
       window._sparksStayManual = true;
+      const firstSp = getUpcomingPractices().find((p) => p.isSparksWeek);
+      if (firstSp) {
+        selectedMonthKey = firstSp.date.slice(0, 7);
+      }
       portalMode = "sparks";
       renderScreens();
     };
@@ -2714,19 +2741,23 @@
       isEditingVisProfile = false;
 
       if (db) {
-        for (const p of practices) {
-          const regs = regsByPractice[p.id] || [];
-          const myExisting = regs.find(
-            (r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || (oldNorm && normalizeName(r.name) === oldNorm))
-          );
-          if (myExisting) {
-            await updateDoc(doc(db, "practices", p.id, "registrations", myExisting.id), {
-              name,
-              category: draftVpPos,
-              position: draftVpPos === "visitor_gk" ? "gk" : "player",
-              feeType: draftVpFee
-            });
+        try {
+          for (const p of practices) {
+            const regs = regsByPractice[p.id] || [];
+            const myExisting = regs.find(
+              (r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || (oldNorm && normalizeName(r.name) === oldNorm))
+            );
+            if (myExisting) {
+              await updateDoc(doc(db, "practices", p.id, "registrations", myExisting.id), {
+                name,
+                category: draftVpPos,
+                position: draftVpPos === "visitor_gk" ? "gk" : "player",
+                feeType: draftVpFee
+              });
+            }
           }
+        } catch (e) {
+          console.error(e);
         }
       }
       renderVisitorProfileCard();
@@ -2738,6 +2769,24 @@
     $("msRegPos").onchange = () => renderMsVerticalList();
     $("sparksRegName").oninput = () => renderSparksVerticalList();
     $("sparksRegPos").onchange = () => renderSparksVerticalList();
+
+    // 管理者専用テスト機能（一般ビジターはスパークス・入り口へ一切移動不可）
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    $("headerLogoWrap").onclick = () => {
+      if (!isAdmin) return;
+      if (portalMode !== "visitor" && portalMode !== "sparks") return;
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        portalMode = null;
+        localStorage.removeItem("jingums_portal_mode");
+        renderScreens();
+        showToast("入り口選択画面に戻りました");
+      }
+    };
 
     $("btnHelpOpen").onclick = () => $("helpModal").classList.remove("hidden");
     $("btnHelpClose").onclick = () => $("helpModal").classList.add("hidden");
@@ -2831,8 +2880,13 @@
     };
 
     $("btnCopyMs").onclick = () => {
-      const msg = `【JINGU.MS 本体メンバー出欠登録】\n今後の練習の出欠登録はこちらからお願いします！\n\n▼出欠管理アプリURL\n${APP_PUBLIC_URL}\n\n■ 神宮MS招待コード\n${INVITE_CODE_MS}\n\n※最初の画面で「神宮MS（本体メンバー）」を選んで入力してください（2回目以降は自動ログインします）。`;
-      copyTextSafe(msg).then(() => showToast("神宮MS本体用の案内文をコピーしました！"));
+      const msg = `【JINGU.MS 本体メンバー出欠登録】\n今後の練習の出欠登録はこちらからお願いします！\n\n▼神宮MS 本体専用URL\n${APP_PUBLIC_URL}?mode=ms\n\n※専用URLからそのまま神宮MS画面が開きます（招待コードの入力は不要です）。`;
+      copyTextSafe(msg).then(() => showToast("神宮MS本体用の専用URL付き案内文をコピーしました！"));
+    };
+
+    $("btnCopySparks").onclick = () => {
+      const msg = `【月1回目 スパークス合同練習 出欠登録】\n月1回目の合同練習（イレギュラー日程含む）への参加登録は下記専用URLよりお願いします（練習2週間前より受付・参加費なし）。\n\n▼スパークス専用URL\n${APP_PUBLIC_URL}?mode=sparks\n\n※専用URLからそのままスパークス画面が開きます（認証コードの入力は不要です）。\n※合同練習日以外は自動でビジター画面へ移動してご登録いただけます。`;
+      copyTextSafe(msg).then(() => showToast("スパークス合同枠用の専用URL付き案内文をコピーしました！"));
     };
 
     $("btnCopySparks").onclick = () => {
@@ -2898,7 +2952,6 @@
 
     renderScreens();
     initFirebase();
-    renderScreens();
   </script>
 </body>
 </html>
