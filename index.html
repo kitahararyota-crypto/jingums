@@ -14,7 +14,6 @@
       line-height: 1.5;
     }
 
-    /* テーマ別ヘッダー */
     header.app-header {
       background: linear-gradient(90deg, #047857, #059669);
       color: #fff;
@@ -110,7 +109,6 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
-    /* 月切替タブ */
     .month-tabs-wrap {
       display: flex;
       gap: 7px;
@@ -160,7 +158,6 @@
     }
     .month-tab-btn.sparks-theme.active .m-sub { color: #fee2e2; }
 
-    /* 管理者用の横スクロール日程タブ */
     .date-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .date-tab {
       flex-shrink: 0;
@@ -180,7 +177,6 @@
     .date-tab.past-tab { background: #f1f5f9; color: #64748b; border-style: dashed; }
     .date-tab.past-tab.active { background: #475569; color: #fff; border-color: #475569; border-style: solid; }
 
-    /* バッジ */
     .badge {
       display: inline-block;
       font-size: 10.5px;
@@ -198,7 +194,6 @@
     .bg-teal { background: #ccfbf1; color: #115e59; }
     .bg-gray { background: #e2e8f0; color: #475569; }
 
-    /* 縦型日程リストカード */
     .schedule-list { display: flex; flex-direction: column; gap: 10px; }
     .schedule-card {
       background: #ffffff;
@@ -275,14 +270,6 @@
     .btn-join-green { background: linear-gradient(180deg, #10b981, #059669); }
     .btn-join-sparks { background: linear-gradient(180deg, #ef4444, #dc2626); border-bottom: 2px solid #1e3a44; }
     .btn-join-amber { background: linear-gradient(180deg, #f59e0b, #d97706); }
-    .btn-join-outline {
-      background: #ffffff;
-      color: #0284c7;
-      border: 1.5px solid #0284c7;
-      box-shadow: none;
-      padding: 10px 4px;
-      font-size: 11.5px;
-    }
     .btn-join-locked {
       background: #e2e8f0;
       color: #64748b;
@@ -541,7 +528,6 @@
       font-weight: 800;
     }
 
-    /* 管理者パネル */
     .admin-nav-card { background: #0f172a; color: #fff; border-radius: 16px; padding: 14px; }
     .admin-tab {
       padding: 9px 4px;
@@ -637,7 +623,6 @@
 </head>
 <body>
 
-  <!-- 共通ヘッダー -->
   <header id="appHeader" class="app-header">
     <div class="header-in">
       <div class="logo-box">
@@ -660,7 +645,6 @@
     <span id="syncStatus" style="font-size:11px;font-weight:800;color:#059669;">接続中...</span>
   </div>
 
-  <!-- 予定なし表示 -->
   <main id="view-empty" class="hidden">
     <section class="card" style="text-align:center;padding:28px 16px;">
       <p style="font-size:14px;font-weight:900;color:#334155;">現在予定されている練習日程はありません</p>
@@ -668,7 +652,6 @@
     </section>
   </main>
 
-  <!-- 画面⓪：入り口ゲート -->
   <main id="view-gate" class="hidden">
     <section class="card" style="text-align:center;padding:18px 16px;">
       <h2 style="font-size:17px;font-weight:900;color:#0f172a;">あなたの所属を選んでください</h2>
@@ -699,7 +682,7 @@
           </div>
           <span class="badge bg-red">認証コード</span>
         </div>
-        <p style="font-size:12px;color:#334155;">月1回目の合同練習日はその場で参加、それ以外の日はビジター登録画面へ移行します。</p>
+        <p style="font-size:12px;color:#334155;">合同練習は先の回もいつでも申込OK、それ以外はビジター枠（2週前先行・1週前通常）です。</p>
       </div>
       <div id="gateAuthSparks" class="card hidden" style="margin-top:10px;background:#fef2f2;border-color:#fca5a5;">
         <label class="lbl" style="color:#991b1b;">スパークス 認証コード</label>
@@ -719,7 +702,6 @@
     </div>
   </main>
 
-  <!-- 画面①A：外部直リンク -->
   <main id="view-visitor-ext" class="hidden">
     <section class="card" style="text-align:center;padding:24px 18px;display:flex;flex-direction:column;gap:14px;align-items:center;">
       <div style="width:60px;height:60px;border-radius:999px;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:28px;">💬</div>
@@ -739,7 +721,6 @@
     </section>
   </main>
 
-  <!-- 画面①B：ビジター専用画面 -->
   <main id="view-visitor" class="hidden">
     <div id="sparksRedirectBanner" class="sparks-redirect-banner hidden">
       <span>⚡ 合同練習日以外のためビジター登録画面へ移動しました</span>
@@ -826,7 +807,6 @@
     </div>
   </main>
 
-  <!-- 画面②：神宮MS（本体）専用画面 -->
   <main id="view-ms" class="hidden">
     <section class="my-profile-bar ms-bar">
       <div class="row-between">
@@ -857,14 +837,16 @@
     <div id="msScheduleList" class="schedule-list"></div>
   </main>
 
-  <!-- 画面③：スパークス専用画面 -->
   <main id="view-sparks" class="hidden">
     <section class="my-profile-bar sparks-bar">
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="sj-box" style="width:44px;height:44px;" id="sparksHeroLogo"></div>
         <div style="min-width:0;flex:1;">
-          <div style="font-size:13.5px;font-weight:900;color:#b91c1c;">スパークス あなたの情報</div>
-          <div style="font-size:11px;font-weight:700;color:#1e3a44;">月1回目の合同練習は無料 ／ それ以外はビジター画面へ移行</div>
+          <div class="row-between">
+            <div style="font-size:13.5px;font-weight:900;color:#b91c1c;">スパークス あなたの情報</div>
+            <span id="sparksMyCountBadge" class="badge bg-red">参加予定：0日</span>
+          </div>
+          <div style="font-size:11px;font-weight:700;color:#1e3a44;">合同練習は先の回もいつでも申込OK ／ それ以外はビジター枠（2週前先行・1週前通常）</div>
         </div>
       </div>
       <div class="grid-2">
@@ -886,12 +868,11 @@
 
     <div class="sec-head">
       <span class="sec-title" id="sparksMonthHeading">📅 練習日程一覧</span>
-      <span class="sec-legend">⚡＝合同枠　🔒＝受付前</span>
+      <span class="sec-legend">⚡ 合同:いつでもOK ／ 他:2週前・1週前</span>
     </div>
     <div id="sparksScheduleList" class="schedule-list"></div>
   </main>
 
-  <!-- 画面④：管理者専用ページ -->
   <main id="view-admin" class="hidden">
     <section class="card" style="padding:12px 14px;">
       <div class="row-between" style="margin-bottom:6px;">
@@ -1078,7 +1059,6 @@
     </div>
   </main>
 
-  <!-- 初心者向けかんたん「使い方」モーダル -->
   <div id="helpModal" class="modal-bg hidden">
     <div class="modal-card">
       <div class="row-between" style="border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;">
@@ -1105,7 +1085,6 @@
     </div>
   </div>
 
-  <!-- 管理者ログインモーダル -->
   <div id="adminModal" class="modal-bg hidden">
     <div class="modal-card" style="max-width:320px;">
       <h3 style="font-size:14px;font-weight:900;margin-bottom:10px;">管理者ログイン</h3>
@@ -1117,7 +1096,6 @@
     </div>
   </div>
 
-  <!-- カスタム確認・通知モーダル -->
   <div id="dialogModal" class="modal-bg hidden">
     <div class="modal-card" style="max-width:360px;">
       <h3 id="dialogTitle" style="font-size:15px;font-weight:900;color:#0f172a;margin-bottom:8px;">確認</h3>
@@ -1510,22 +1488,11 @@
           lockBtn.classList.remove("hidden");
           lockBtn.textContent = isAdmin ? "🔓" : "🔒";
         } else if (portalMode === "sparks") {
-          const currentMonthList = selectedMonthKey ? upcoming.filter((p) => p.date.startsWith(selectedMonthKey)) : [];
-          const hasAnySparks = upcoming.some((p) => p.isSparksWeek);
-          const hasMonthSparks = currentMonthList.some((p) => p.isSparksWeek);
-
-          if (hasLoadedPractices && upcoming.length > 0 && (!hasAnySparks || (currentMonthList.length > 0 && !hasMonthSparks && !window._sparksStayManual))) {
-            cameFromSparks = true;
-            portalMode = "visitor";
-            renderScreens();
-            return;
-          }
-
           header.classList.add("theme-sparks");
           $("headerLogoWrap").innerHTML = getSparksLogoHtml(34);
           $("headerTitle").textContent = "SPARKS × JINGU.MS";
           $("headerSub").textContent = "スパークス練習受付";
-          $("syncStripLeft").textContent = "⚡ 合同練習日以外はビジター画面へ移行します";
+          $("syncStripLeft").textContent = "⚡ 合同練習はいつでもOK・それ以外はビジター枠（2週前/1週前）";
           $("view-sparks").classList.remove("hidden");
           btnAdminView.classList.add("hidden");
           lockBtn.classList.add("hidden");
@@ -1627,8 +1594,13 @@
           const myBooked = myName ? list.filter((p) => (regsByPractice[p.id] || []).some((r) => r.category === "ms" && normalizeName(r.name) === myName)).length : 0;
           subText = myBooked > 0 ? `✓${myBooked}日参加予定` : `〇 ${list.length}日程`;
         } else if (roleType === "sparks") {
-          const spDays = list.filter((p) => p.isSparksWeek).length;
-          subText = spDays > 0 ? `⚡ 合同${spDays}日` : `ビジター枠`;
+          const myName = normalizeName($("sparksRegName").value);
+          const myBooked = myName ? list.filter((p) => {
+            const regs = regsByPractice[p.id] || [];
+            return regs.some((r) => (r.category === "sparks" || isVisitorCategory(r.category)) && normalizeName(r.name) === myName);
+          }).length : 0;
+          if (myBooked > 0) subText = `✓${myBooked}日参加予定`;
+          else subText = `⚡${list.filter((x) => x.isSparksWeek).length}合同 / ${list.length}日`;
         }
 
         const btn = document.createElement("button");
@@ -1637,16 +1609,6 @@
         btn.innerHTML = `${formatMonthLabel(ym)}<span class="m-sub">${subText}</span>`;
         btn.onclick = () => {
           selectedMonthKey = ym;
-          if (roleType === "sparks") {
-            const hasSp = list.some((p) => p.isSparksWeek);
-            if (!hasSp) {
-              cameFromSparks = true;
-              portalMode = "visitor";
-              showToast(`${formatMonthLabel(ym)}は合同練習日がないためビジター画面へ移動しました`);
-              renderScreens();
-              return;
-            }
-          }
           renderAllData();
         };
         containerEl.appendChild(btn);
@@ -1759,7 +1721,7 @@
 
         let slotHtml = "";
         if (!caps.plOpen && !caps.gkOpen) {
-          slotHtml = `<span class="slot-pill lock-pill">🔒 2週間前より受付（あと${daysLeft - 14}日）</span>`;
+          slotHtml = `<span class="slot-pill lock-pill">🔒 2週間前より受付（あと${Math.max(0, daysLeft - 14)}日）</span>`;
         } else {
           const plTxt = remPl === 0 ? `🏒 PL 満員(待ち${waitPl.length})` : `🏒 PL 残${remPl}`;
           const gkTxt = remGk === 0 ? `🥅 GK 満員(待ち${waitGk.length})` : `🥅 GK 残${remGk}`;
@@ -1812,14 +1774,14 @@
           b.type = "button";
           b.className = "btn-join btn-join-locked";
           b.textContent = "🔒 受付前";
-          b.onclick = () => showToast(`開催の2週間前から申込できます（あと${daysLeft - 14}日）`);
+          b.onclick = () => showToast(`開催の2週間前から申込できます（あと${Math.max(0, daysLeft - 14)}日）`);
           rightSlot.appendChild(b);
         } else if (isPenaltyBlocked) {
           const b = document.createElement("button");
           b.type = "button";
           b.className = "btn-join btn-join-locked";
           b.textContent = "🔒 1週前〜";
-          b.onclick = () => showToast(`先行予約制限中のため、練習1週間前（あと${daysLeft - 7}日）から申込できます`);
+          b.onclick = () => showToast(`先行予約制限中のため、練習1週間前（あと${Math.max(0, daysLeft - 7)}日）から申込できます`);
           rightSlot.appendChild(b);
         } else {
           const b = document.createElement("button");
@@ -2046,6 +2008,19 @@
       const upcoming = getUpcomingPractices();
       renderMonthTabs($("sparksMonthTabs"), "sparks-theme", "sparks");
 
+      const myName = $("sparksRegName").value.trim();
+      const myNorm = normalizeName(myName);
+
+      const myCount = myNorm
+        ? upcoming.filter((p) => {
+            const regs = regsByPractice[p.id] || [];
+            return regs.some((r) => (r.category === "sparks" || isVisitorCategory(r.category)) && normalizeName(r.name) === myNorm);
+          }).length
+        : 0;
+      if ($("sparksMyCountBadge")) {
+        $("sparksMyCountBadge").textContent = `参加予定：${myCount}日`;
+      }
+
       if (!hasLoadedPractices) {
         $("sparksMonthHeading").textContent = "📅 練習日程を読み込み中...";
         listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;font-size:12px;">練習日程を読み込んでいます...</div>`;
@@ -2057,75 +2032,54 @@
         return;
       }
 
-      const myName = $("sparksRegName").value.trim();
-      const myNorm = normalizeName(myName);
-
       const monthPractices = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
       $("sparksMonthHeading").textContent = `📅 ${formatMonthLabel(selectedMonthKey)}の練習日程`;
 
       listEl.innerHTML = "";
 
+      if (monthPractices.length === 0) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:#64748b;font-size:12px;padding:22px 14px;">${formatMonthLabel(selectedMonthKey)}の練習予定はまだありません。</div>`;
+        return;
+      }
+
       monthPractices.forEach((p) => {
-        if (!p.isSparksWeek) {
+        const regs = regsByPractice[p.id] || [];
+        const msPl = regs.filter((r) => r.category === "ms" && r.position === "player");
+        const msGk = regs.filter((r) => r.category === "ms" && r.position === "gk");
+        const spMembers = regs.filter((r) => r.category === "sparks");
+        const spPl = spMembers.filter((r) => r.position === "player");
+        const spGk = spMembers.filter((r) => r.position === "gk");
+        const visPl = regs.filter((r) => r.category === "visitor");
+        const visGk = regs.filter((r) => r.category === "visitor_gk");
+        const caps = getVisitorCaps(p, msPl.length + spPl.length, msGk.length + spGk.length);
+
+        const totalPl = msPl.length + spPl.length + Math.min(visPl.length, caps.plCap);
+        const totalGk = msGk.length + spGk.length + Math.min(visGk.length, caps.gkCap);
+        const remPl = Math.max(0, MAX_TOTAL_PLAYERS - totalPl);
+        const remGk = Math.max(0, MAX_TOTAL_GKS - totalGk);
+
+        if (p.isSparksWeek) {
+          const myReg = myNorm ? spMembers.find((r) => normalizeName(r.name) === myNorm) : null;
+          const drawerKey = "sp_" + p.id;
+          const isOpen = !!openRosterIds[drawerKey];
+
           const card = document.createElement("div");
-          card.className = "schedule-card is-sparks-other";
+          card.className = "schedule-card is-sparks-day" + (myReg ? " is-booked" : "");
           card.innerHTML = `
             <div class="schedule-main">
               <div class="schedule-left">
                 <div class="schedule-date-row">
                   <span class="schedule-date">${formatJapaneseDate(p.date)}</span>
-                  <span class="badge bg-blue">ビジター枠</span>
+                  <span class="badge bg-red">⚡ 合同練習</span>
                 </div>
-                <div class="schedule-meta">⏰ ${escapeHtml(p.time)} ／ 合同練習日以外</div>
+                <div class="schedule-meta">⏰ ${escapeHtml(p.time)} ／ 📍 明治神宮外苑</div>
                 <div class="slot-pills">
-                  <span class="slot-pill">⛸ ビジター登録画面から参加OK</span>
+                  <span class="slot-pill" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;">🏒 全体PL 残${remPl}/30</span>
+                  <span class="slot-pill" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;">🥅 GK 残${remGk}/3</span>
                 </div>
               </div>
-              <div class="schedule-right">
-                <button type="button" class="btn-join btn-join-outline">ビジターへ →</button>
-              </div>
+              <div class="schedule-right"></div>
             </div>
-          `;
-          card.querySelector(".btn-join").onclick = () => {
-            cameFromSparks = true;
-            highlightDayId = p.id;
-            portalMode = "visitor";
-            showToast("合同練習日以外のためビジター登録画面へ移動しました");
-            renderScreens();
-          };
-          listEl.appendChild(card);
-          return;
-        }
-
-        const daysLeft = getDaysUntil(p.date);
-        const isLocked = daysLeft > 14 && !p.manualVisitorOpen;
-        const regs = regsByPractice[p.id] || [];
-        const spMembers = regs.filter((r) => r.category === "sparks");
-        const myReg = myNorm ? spMembers.find((r) => normalizeName(r.name) === myNorm) : null;
-
-        const drawerKey = "sp_" + p.id;
-        const isOpen = !!openRosterIds[drawerKey];
-
-        const card = document.createElement("div");
-        card.className = "schedule-card is-sparks-day" + (myReg ? " is-booked" : "") + (isLocked ? " is-locked" : "");
-        card.innerHTML = `
-          <div class="schedule-main">
-            <div class="schedule-left">
-              <div class="schedule-date-row">
-                <span class="schedule-date">${formatJapaneseDate(p.date)}</span>
-                <span class="badge bg-red">⚡ 合同枠・無料</span>
-              </div>
-              <div class="schedule-meta">⏰ ${escapeHtml(p.time)} ／ 📍 明治神宮外苑</div>
-              <div class="slot-pills">
-                ${isLocked
-                  ? `<span class="slot-pill lock-pill">🔒 2週間前より受付（あと${daysLeft - 14}日）</span>`
-                  : `<span class="slot-pill" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;">〇 受付中</span>`
-                }
-              </div>
-            </div>
-            <div class="schedule-right"></div>
-          </div>
-          ${!isLocked ? `
             <div class="schedule-footer">
               <button type="button" class="schedule-footer-btn">
                 <span>👥 スパークス登録メンバー（${spMembers.length}名）</span>
@@ -2137,58 +2091,167 @@
                   : `<span style="font-size:11px;color:#94a3b8;">まだ登録者はいません</span>`
               }</div>` : ""}
             </div>
-          ` : ""}
-        `;
+          `;
 
-        if (!isLocked) {
           card.querySelector(".schedule-footer-btn").onclick = () => {
             openRosterIds[drawerKey] = !openRosterIds[drawerKey];
             renderSparksVerticalList();
           };
+
+          const rightSlot = card.querySelector(".schedule-right");
+          if (myReg) {
+            const pill = document.createElement("div");
+            pill.className = "booked-pill";
+            pill.textContent = "✓ 参加予定";
+            rightSlot.appendChild(pill);
+
+            const cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = "btn-cancel-mini";
+            cBtn.textContent = "取消する";
+            cBtn.onclick = async () => {
+              await deleteDoc(doc(db, "practices", p.id, "registrations", myReg.id));
+              showToast(`${formatJapaneseDate(p.date)}の参加を取り消しました`);
+            };
+            rightSlot.appendChild(cBtn);
+          } else {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn-join btn-join-sparks";
+            b.textContent = "〇 参加する";
+            b.onclick = async () => {
+              const name = $("sparksRegName").value.trim();
+              if (!name) return showToast("上のお名前欄を入力してください");
+              localStorage.setItem("jingums_sparks_name", name);
+              await addDoc(collection(db, "practices", p.id, "registrations"), {
+                name,
+                category: "sparks",
+                position: $("sparksRegPos").value,
+                feeType: "free",
+                paid: false,
+                paymentMethod: "unpaid",
+                createdAt: Date.now()
+              });
+              showToast(`${formatJapaneseDate(p.date)}（合同練習）に参加登録しました！`);
+            };
+            rightSlot.appendChild(b);
+          }
+
+          listEl.appendChild(card);
+          return;
         }
 
+        const daysLeft = getDaysUntil(p.date);
+        const isAdvanceWindow = daysLeft > 7;
+        const windowBadgeText = daysLeft <= 7 ? "1週前〜通常枠" : (daysLeft <= 14 ? "2週前〜先行枠" : "2週間前〜受付");
+
+        const confPl = visPl.slice(0, caps.plCap);
+        const waitPl = visPl.slice(caps.plCap);
+        const confGk = visGk.slice(0, caps.gkCap);
+        const waitGk = visGk.slice(caps.gkCap);
+
+        const visRemPl = caps.plOpen ? Math.max(0, caps.plCap - confPl.length) : 0;
+        const visRemGk = caps.gkOpen ? Math.max(0, caps.gkCap - confGk.length) : 0;
+
+        const isGkPos = $("sparksRegPos").value === "gk";
+        const isOpen = isGkPos ? caps.gkOpen : caps.plOpen;
+        const myPosRem = isGkPos ? visRemGk : visRemPl;
+
+        const myVisReg = myNorm
+          ? regs.find((r) => isVisitorCategory(r.category) && normalizeName(r.name) === myNorm)
+          : null;
+
+        let cardCls = "schedule-card is-sparks-other";
+        let waitRank = -1;
+        if (myVisReg) {
+          const w1 = waitPl.findIndex((x) => x.id === myVisReg.id);
+          const w2 = waitGk.findIndex((x) => x.id === myVisReg.id);
+          waitRank = w1 >= 0 ? w1 : w2;
+          cardCls += waitRank >= 0 ? " is-waiting" : " is-booked";
+        } else if (!isOpen) {
+          cardCls += " is-locked";
+        }
+
+        let slotHtml = "";
+        if (!caps.plOpen && !caps.gkOpen) {
+          slotHtml = `<span class="slot-pill lock-pill">🔒 2週間前より受付（あと${Math.max(0, daysLeft - 14)}日）</span>`;
+        } else {
+          const plTxt = visRemPl === 0 ? `🏒 PL 満員(待ち${waitPl.length})` : `🏒 PL 残${visRemPl}`;
+          const gkTxt = visRemGk === 0 ? `🥅 GK 満員(待ち${waitGk.length})` : `🥅 GK 残${visRemGk}`;
+          slotHtml = `
+            <span class="slot-pill ${visRemPl === 0 ? "full-pill" : ""}">${plTxt}</span>
+            <span class="slot-pill ${visRemGk === 0 ? "full-pill" : ""}">${gkTxt}</span>
+          `;
+        }
+
+        const card = document.createElement("div");
+        card.className = cardCls;
+        card.innerHTML = `
+          <div class="schedule-main">
+            <div class="schedule-left">
+              <div class="schedule-date-row">
+                <span class="schedule-date">${formatJapaneseDate(p.date)}</span>
+                <span class="badge bg-blue">ビジター枠（${windowBadgeText}）</span>
+              </div>
+              <div class="schedule-meta">⏰ ${escapeHtml(p.time)} ／ 社会人2,500円・学生1,500円</div>
+              <div class="slot-pills">${slotHtml}</div>
+            </div>
+            <div class="schedule-right"></div>
+          </div>
+        `;
+
         const rightSlot = card.querySelector(".schedule-right");
-        if (myReg) {
+        if (myVisReg) {
           const pill = document.createElement("div");
-          pill.className = "booked-pill";
-          pill.textContent = "✓ 参加予定";
+          pill.className = "booked-pill" + (waitRank >= 0 ? " wait" : "");
+          pill.textContent = waitRank >= 0 ? `待ち #${waitRank + 1}` : "✓ 参加確定";
           rightSlot.appendChild(pill);
 
-          const cBtn = document.createElement("button");
-          cBtn.type = "button";
-          cBtn.className = "btn-cancel-mini";
-          cBtn.textContent = "取消する";
-          cBtn.onclick = async () => {
-            await deleteDoc(doc(db, "practices", p.id, "registrations", myReg.id));
-            showToast(`${formatJapaneseDate(p.date)}の参加を取り消しました`);
-          };
-          rightSlot.appendChild(cBtn);
-        } else if (isLocked) {
+          if (isPastCancelDeadline(p)) {
+            const note = document.createElement("div");
+            note.className = "lock-mini-note";
+            note.textContent = "🔒 3時間前経過";
+            rightSlot.appendChild(note);
+          } else {
+            const cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = "btn-cancel-mini";
+            cBtn.textContent = "取消する";
+            cBtn.onclick = async () => {
+              await deleteDoc(doc(db, "practices", p.id, "registrations", myVisReg.id));
+              showToast(`${formatJapaneseDate(p.date)}のビジター参加を取り消しました`);
+            };
+            rightSlot.appendChild(cBtn);
+          }
+        } else if (!isOpen) {
           const b = document.createElement("button");
           b.type = "button";
           b.className = "btn-join btn-join-locked";
           b.textContent = "🔒 受付前";
-          b.onclick = () => showToast(`開催の2週間前からスパークス枠で登録できます（あと${daysLeft - 14}日）`);
+          b.onclick = () => showToast(`開催の2週間前から申込できます（あと${Math.max(0, daysLeft - 14)}日）`);
           rightSlot.appendChild(b);
         } else {
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "btn-join btn-join-sparks";
-          b.textContent = "〇 参加する";
+          b.className = myPosRem === 0 ? "btn-join btn-join-amber" : "btn-join btn-join-blue";
+          b.textContent = myPosRem === 0 ? "待ち登録" : "〇 参加する";
           b.onclick = async () => {
             const name = $("sparksRegName").value.trim();
             if (!name) return showToast("上のお名前欄を入力してください");
             localStorage.setItem("jingums_sparks_name", name);
+            const cat = isGkPos ? "visitor_gk" : "visitor";
             await addDoc(collection(db, "practices", p.id, "registrations"), {
               name,
-              category: "sparks",
-              position: $("sparksRegPos").value,
-              feeType: "free",
+              deviceId: myDeviceId,
+              category: cat,
+              position: isGkPos ? "gk" : "player",
+              feeType: "adult",
+              isAdvanceSlot: isAdvanceWindow,
               paid: false,
               paymentMethod: "unpaid",
               createdAt: Date.now()
             });
-            showToast(`${formatJapaneseDate(p.date)}（スパークス枠）に参加登録しました！`);
+            showToast(`${formatJapaneseDate(p.date)}（ビジター枠）に参加申込しました！`);
           };
           rightSlot.appendChild(b);
         }
@@ -2659,7 +2722,6 @@
       });
     }
 
-    // イベント登録
     $("btnChooseMsGate").onclick = () => {
       if (localStorage.getItem("jingums_invite_ms") === INVITE_CODE_MS) {
         portalMode = "ms";
@@ -2713,7 +2775,6 @@
     $("btnBackToSparks").onclick = () => {
       cameFromSparks = false;
       highlightDayId = null;
-      window._sparksStayManual = true;
       const firstSp = getUpcomingPractices().find((p) => p.isSparksWeek);
       if (firstSp) {
         selectedMonthKey = firstSp.date.slice(0, 7);
@@ -2770,7 +2831,6 @@
     $("sparksRegName").oninput = () => renderSparksVerticalList();
     $("sparksRegPos").onchange = () => renderSparksVerticalList();
 
-    // 管理者専用テスト機能（一般ビジターはスパークス・入り口へ一切移動不可）
     let logoTapCount = 0;
     let logoTapTimer = null;
     $("headerLogoWrap").onclick = () => {
@@ -2885,13 +2945,8 @@
     };
 
     $("btnCopySparks").onclick = () => {
-      const msg = `【月1回目 スパークス合同練習 出欠登録】\n月1回目の合同練習（イレギュラー日程含む）への参加登録は下記専用URLよりお願いします（練習2週間前より受付・参加費なし）。\n\n▼スパークス専用URL\n${APP_PUBLIC_URL}?mode=sparks\n\n※専用URLからそのままスパークス画面が開きます（認証コードの入力は不要です）。\n※合同練習日以外は自動でビジター画面へ移動してご登録いただけます。`;
-      copyTextSafe(msg).then(() => showToast("スパークス合同枠用の専用URL付き案内文をコピーしました！"));
-    };
-
-    $("btnCopySparks").onclick = () => {
-      const msg = `【月1回目 スパークス合同練習 出欠登録】\n月1回目の合同練習（イレギュラー日程含む）への参加登録は下記URLよりお願いします（練習2週間前より受付・参加費なし）。\n\n▼出欠管理アプリURL\n${APP_PUBLIC_URL}\n\n※最初の画面で「スパークス（合同練習枠）」を選択してご登録ください（認証コードは別途お伝えいたします）。\n※合同練習日以外はビジター画面へ移動してご登録いただけます。`;
-      copyTextSafe(msg).then(() => showToast("スパークス合同枠用の案内文をコピーしました！"));
+      const msg = `【スパークス 練習出欠登録】\n合同練習は先の回もいつでも登録OK、それ以外の練習日はビジター枠（2週間前先行・1週前通常）にてご参加いただけます！\n\n▼スパークス専用URL\n${APP_PUBLIC_URL}?mode=sparks\n\n※専用URLからそのままスパークス画面が開きます（認証コードの入力は不要です）。`;
+      copyTextSafe(msg).then(() => showToast("スパークス用の専用URL付き案内文をコピーしました！"));
     };
 
     function initFirebase() {
