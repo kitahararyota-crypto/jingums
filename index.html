@@ -8,8 +8,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      background: #f3f4f6;
-      color: #1f2937;
+      background: #f1f5f9;
+      color: #0f172a;
       padding-bottom: 84px;
       line-height: 1.5;
     }
@@ -21,7 +21,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
       transition: background 0.2s;
     }
     header.app-header.theme-sparks {
@@ -45,8 +45,8 @@
     }
     .logo-box { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-wrap {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 11px;
       background: #064e3b;
       border: 1.5px solid rgba(255,255,255,0.5);
@@ -69,7 +69,7 @@
       border: none;
       font-size: 11px;
       font-weight: 800;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -77,11 +77,11 @@
     .theme-visitor .btn-header-pill { color: #0369a1; }
     .theme-admin .btn-header-pill { color: #0f172a; }
     .btn-lock {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
       color: #fff;
       font-size: 14px;
       cursor: pointer;
@@ -93,113 +93,335 @@
     main {
       max-width: 540px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 14px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .card {
       background: #fff;
       border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      border: 1px solid #e5e7eb;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+      border: 1px solid #e2e8f0;
     }
     .hidden { display: none !important; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
-    /* 日程タブ */
+    /* 月切替タブ */
+    .month-tabs-wrap {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .month-tabs-wrap::-webkit-scrollbar { display: none; }
+    .month-tab-btn {
+      flex-shrink: 0;
+      min-width: 102px;
+      padding: 8px 12px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .month-tab-btn .m-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748b;
+      margin-top: 1px;
+    }
+    .month-tab-btn.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+    }
+    .month-tab-btn.active .m-sub { color: #e0f2fe; }
+    .month-tab-btn.ms-theme.active {
+      background: #059669;
+      border-color: #059669;
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+    }
+    .month-tab-btn.ms-theme.active .m-sub { color: #d1fae5; }
+    .month-tab-btn.sparks-theme.active {
+      background: #dc2626;
+      border-color: #dc2626;
+      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25);
+    }
+    .month-tab-btn.sparks-theme.active .m-sub { color: #fee2e2; }
+
+    /* 管理者用の横スクロール日程タブ */
     .date-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .date-tab {
       flex-shrink: 0;
-      min-width: 132px;
-      padding: 8px 13px;
+      min-width: 130px;
+      padding: 8px 12px;
       border-radius: 12px;
       font-size: 12px;
       font-weight: 800;
-      border: 1.5px solid #d1d5db;
+      border: 1.5px solid #cbd5e1;
       background: #fff;
-      color: #374151;
+      color: #334155;
       cursor: pointer;
       text-align: left;
     }
     .date-tab .sub { display: block; font-size: 10px; font-weight: 700; opacity: 0.85; margin-top: 1px; }
     .date-tab.active { background: #059669; color: #fff; border-color: #059669; }
-    .date-tab.active.sparks-tab { background: #dc2626; border-color: #dc2626; }
-    .date-tab.active.visitor-tab { background: #0284c7; border-color: #0284c7; }
-    .date-tab.past-tab { background: #f3f4f6; color: #6b7280; border-style: dashed; }
+    .date-tab.past-tab { background: #f1f5f9; color: #64748b; border-style: dashed; }
     .date-tab.past-tab.active { background: #475569; color: #fff; border-color: #475569; border-style: solid; }
 
-    /* バッジ・数値 */
+    /* バッジ */
     .badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
+      line-height: 1.25;
     }
-    .bg-green { background: #d1fae5; color: #065f46; }
+    .bg-green { background: #dcfce7; color: #166534; }
     .bg-amber { background: #fef3c7; color: #92400e; }
     .bg-blue { background: #dbeafe; color: #1e40af; }
+    .bg-sky { background: #e0f2fe; color: #0369a1; }
     .bg-red { background: #fee2e2; color: #b91c1c; }
     .bg-teal { background: #ccfbf1; color: #115e59; }
-    .bg-purple { background: #ede9fe; color: #5b21b6; }
-    .bg-gray { background: #f3f4f6; color: #4b5563; }
-    .big-num { font-size: 32px; font-weight: 900; line-height: 1.05; }
+    .bg-gray { background: #e2e8f0; color: #475569; }
 
-    /* フォーム要素 */
-    label.lbl { display: block; font-size: 11px; font-weight: 800; color: #4b5563; margin-bottom: 4px; }
+    /* 縦型日程リストカード */
+    .schedule-list { display: flex; flex-direction: column; gap: 10px; }
+    .schedule-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .schedule-card.is-booked {
+      border-color: #059669;
+      background: linear-gradient(135deg, #ffffff 72%, #ecfdf5 100%);
+    }
+    .schedule-card.is-waiting {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #ffffff 72%, #fffbeb 100%);
+    }
+    .schedule-card.is-locked { background: #f8fafc; border-color: #e2e8f0; }
+    .schedule-card.is-sparks-day { border-left: 5px solid #dc2626; }
+    .schedule-card.is-sparks-other {
+      border-left: 5px solid #0284c7;
+      background: linear-gradient(135deg, #ffffff 70%, #f0f9ff 100%);
+    }
+    .schedule-card.highlight-pulse {
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35);
+      border-color: #0284c7;
+    }
+
+    .schedule-main {
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .schedule-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .schedule-date-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .schedule-date { font-size: 16px; font-weight: 900; color: #0f172a; white-space: nowrap; line-height: 1.2; }
+    .is-locked .schedule-date { color: #64748b; }
+    .schedule-meta { font-size: 11px; font-weight: 700; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 1px; }
+    .slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      white-space: nowrap;
+    }
+    .slot-pill.ms-pill { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .slot-pill.full-pill { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .slot-pill.lock-pill { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+
+    .schedule-right { flex-shrink: 0; width: 106px; display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+    .btn-join {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+    .btn-join:active { transform: scale(0.97); }
+    .btn-join-blue { background: linear-gradient(180deg, #0ea5e9, #0284c7); }
+    .btn-join-green { background: linear-gradient(180deg, #10b981, #059669); }
+    .btn-join-sparks { background: linear-gradient(180deg, #ef4444, #dc2626); border-bottom: 2px solid #1e3a44; }
+    .btn-join-amber { background: linear-gradient(180deg, #f59e0b, #d97706); }
+    .btn-join-outline {
+      background: #ffffff;
+      color: #0284c7;
+      border: 1.5px solid #0284c7;
+      box-shadow: none;
+      padding: 10px 4px;
+      font-size: 11.5px;
+    }
+    .btn-join-locked {
+      background: #e2e8f0;
+      color: #64748b;
+      box-shadow: none;
+      cursor: default;
+      padding: 11px 6px;
+      font-size: 12px;
+    }
+    .booked-pill {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 6px 4px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      white-space: nowrap;
+    }
+    .booked-pill.wait { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .btn-cancel-mini {
+      width: 100%;
+      background: #ffffff;
+      color: #dc2626;
+      border: 1.5px solid #fecaca;
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lock-mini-note {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 4px 3px;
+      white-space: nowrap;
+    }
+
+    .schedule-footer {
+      border-top: 1px dashed #e2e8f0;
+      background: rgba(248, 250, 252, 0.75);
+      padding: 7px 13px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .schedule-footer-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      padding: 1px 0;
+    }
+    .roster-drawer {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .roster-chip {
+      font-size: 11px;
+      font-weight: 800;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 8px;
+      color: #1e293b;
+    }
+
+    .my-profile-bar {
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .my-profile-bar.ms-bar { border-color: #a7f3d0; }
+    .my-profile-bar.sparks-bar {
+      border-color: #fca5a5;
+      background: linear-gradient(135deg, #ffffff 60%, #fef2f2 100%);
+    }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sec-title { font-size: 13.5px; font-weight: 900; color: #0f172a; }
+    .sec-legend { font-size: 10.5px; font-weight: 800; color: #64748b; white-space: nowrap; }
+
+    label.lbl { display: block; font-size: 11px; font-weight: 800; color: #334155; margin-bottom: 4px; }
     input[type="text"], input[type="password"], input[type="date"], select {
       width: 100%;
-      border: 1.5px solid #d1d5db;
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       font-size: 14px;
       font-weight: 700;
       background: #fff;
-      color: #111827;
+      color: #0f172a;
     }
-    input:focus, select:focus { outline: none; border-color: #059669; }
+    input:focus, select:focus { outline: none; border-color: #0284c7; }
 
-    /* ボタン */
     .btn-primary {
       width: 100%;
       background: #059669;
       color: #fff;
       border: none;
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
-    .btn-primary:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; }
     .btn-blue { background: #0284c7; color: #fff; }
-    .btn-sparks { background: linear-gradient(90deg, #dc2626, #b91c1c); color: #fff; border-bottom: 3px solid #1e3a44; }
+    .btn-sparks { background: linear-gradient(90deg, #dc2626, #b91c1c); color: #fff; border-bottom: 2px solid #1e3a44; }
     .btn-line { background: #06c755; color: #fff; }
-    .btn-dark {
-      width: 100%;
-      background: #1e293b;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
     .btn-outline {
       background: #fff;
       color: #0369a1;
       border: 1.5px solid #0284c7;
-      border-radius: 10px;
-      padding: 6px 12px;
+      border-radius: 9px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-sm-red {
       background: #fff;
@@ -237,65 +459,31 @@
       font-weight: 800;
       cursor: pointer;
     }
-
-    /* 選択ボタン */
     .cat-btn {
       padding: 10px 6px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 800;
-      border: 1.5px solid #d1d5db;
-      background: #f9fafb;
-      color: #4b5563;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
       cursor: pointer;
       text-align: center;
     }
     .cat-btn.active { border-color: #0284c7; background: #e0f2fe; color: #0369a1; }
 
-    /* 入り口ゲートカード */
-    .gate-card {
-      border: 2px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 16px;
-      background: #fff;
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .gate-card.ms-card { border-left: 6px solid #059669; }
-    .gate-card.sparks-card {
-      border: 2px solid #fecaca;
-      border-left: 6px solid #dc2626;
-      background: linear-gradient(135deg, #ffffff 70%, #fef2f2 100%);
-    }
-    .gate-card.visitor-card { border-left: 6px solid #0284c7; }
-
-    /* ルール確認ボックス */
     .rule-confirm-box {
       background: #fffbeb;
       border: 1.5px solid #fcd34d;
       border-radius: 12px;
       padding: 12px;
       font-size: 11.5px;
-      color: #374151;
+      color: #334155;
     }
-    .rule-confirm-box h4 {
-      font-size: 12px;
-      font-weight: 900;
-      color: #92400e;
-      margin-bottom: 6px;
-    }
-    .rule-confirm-box ul {
-      padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .rule-confirm-box h4 { font-size: 12px; font-weight: 900; color: #92400e; margin-bottom: 6px; }
+    .rule-confirm-box ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
     .agree-check-wrap {
-      margin-top: 10px;
+      margin-top: 9px;
       padding-top: 9px;
       border-top: 1px dashed #f59e0b;
       display: flex;
@@ -306,34 +494,29 @@
       color: #78350f;
       cursor: pointer;
     }
-    .agree-check-wrap input {
-      width: 18px;
-      height: 18px;
-      margin-top: 1px;
-      accent-color: #0284c7;
-      flex-shrink: 0;
-    }
+    .agree-check-wrap input { width: 18px; height: 18px; margin-top: 1px; accent-color: #0284c7; flex-shrink: 0; }
 
-    /* スパークス専用カード */
-    .sparks-hero {
-      background: linear-gradient(135deg, #ffffff 0%, #fef2f2 60%, #e0f2fe 100%);
-      border: 2px solid #dc2626;
+    .gate-card {
+      border: 2px solid #e2e8f0;
       border-radius: 16px;
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
+      padding: 15px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
-    .sparks-hero::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, #dc2626 0%, #1e3a44 65%, #38bdf8 100%);
+    .gate-card.ms-card { border-left: 6px solid #059669; }
+    .gate-card.sparks-card {
+      border: 2px solid #fecaca;
+      border-left: 6px solid #dc2626;
+      background: linear-gradient(135deg, #ffffff 70%, #fef2f2 100%);
     }
+    .gate-card.visitor-card { border-left: 6px solid #0284c7; }
     .sj-box {
-      border-radius: 12px;
+      border-radius: 11px;
       background: #fff;
       border: 2px solid #dc2626;
       display: flex;
@@ -343,6 +526,20 @@
       flex-shrink: 0;
     }
     .sj-box img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+
+    .sparks-redirect-banner {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #991b1b;
+      font-weight: 800;
+    }
 
     /* 管理者パネル */
     .admin-nav-card { background: #0f172a; color: #fff; border-radius: 16px; padding: 14px; }
@@ -372,7 +569,7 @@
     }
     .list-item {
       padding: 10px 0;
-      border-bottom: 1px solid #f3f4f6;
+      border-bottom: 1px solid #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -380,10 +577,9 @@
     }
     .list-item:last-child { border-bottom: none; }
 
-    /* 月別収益バー */
-    .month-row { padding: 11px 0; border-bottom: 1px solid #f3f4f6; cursor: pointer; }
+    .month-row { padding: 11px 0; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
     .month-row:last-child { border-bottom: none; }
-    .rev-bar-track { width: 100%; height: 7px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .rev-bar-track { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .rev-bar-fill { height: 100%; background: linear-gradient(90deg, #059669, #38bdf8); border-radius: 999px; transition: width 0.25s ease; }
     .month-detail-box {
       margin-top: 8px;
@@ -398,12 +594,11 @@
       gap: 4px;
     }
 
-    /* モーダル・確認ダイアログ・トースト */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 50;
+      background: rgba(15,23,42,0.55);
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -411,10 +606,10 @@
     }
     .modal-card {
       background: #fff;
-      border-radius: 16px;
+      border-radius: 18px;
       max-width: 440px;
       width: 100%;
-      padding: 20px;
+      padding: 18px;
       max-height: 85vh;
       overflow-y: auto;
     }
@@ -423,7 +618,7 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #111827;
+      background: #0f172a;
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
@@ -453,77 +648,66 @@
         </div>
       </div>
       <div class="header-btns">
-        <button type="button" id="btnSwitchPortal" class="btn-header-pill hidden">区分切替</button>
         <button type="button" id="btnSwitchAdminView" class="btn-header-pill hidden">管理者画面</button>
-        <button type="button" id="btnHelpOpen" class="btn-header-pill">使い方</button>
+        <button type="button" id="btnHelpOpen" class="btn-header-pill">？ 使い方</button>
         <button type="button" id="adminLockBtn" class="btn-lock" title="管理者ページ">🔒</button>
       </div>
     </div>
   </header>
 
-  <!-- 共通：日程選択バー -->
-  <main id="commonDateBar" style="padding-bottom:0;">
-    <section>
-      <div class="row-between" style="margin-bottom:6px;">
-        <span id="dateBarLabel" style="font-size:12px;font-weight:800;color:#4b5563;">練習日を選んでください</span>
-        <span id="syncStatus" style="font-size:11px;font-weight:700;color:#059669;">接続中...</span>
-      </div>
-      <div id="dateTabs" class="date-tabs"></div>
-    </section>
-  </main>
+  <div id="syncStrip" style="max-width:540px;margin:0 auto;padding:8px 16px 0;display:flex;justify-content:space-between;align-items:center;">
+    <span id="syncStripLeft" style="font-size:11px;font-weight:800;color:#64748b;">📅 月を選んで下の「〇 参加する」をタップ</span>
+    <span id="syncStatus" style="font-size:11px;font-weight:800;color:#059669;">接続中...</span>
+  </div>
 
   <!-- 予定なし表示 -->
   <main id="view-empty" class="hidden">
     <section class="card" style="text-align:center;padding:28px 16px;">
-      <p style="font-size:14px;font-weight:900;color:#374151;">現在予定されている練習日程はありません</p>
-      <p style="font-size:12px;color:#6b7280;margin-top:6px;">新しい練習日程が追加されるまでお待ちください。</p>
+      <p style="font-size:14px;font-weight:900;color:#334155;">現在予定されている練習日程はありません</p>
+      <p style="font-size:12px;color:#64748b;margin-top:6px;">新しい練習日程が追加されるまでお待ちください。</p>
     </section>
   </main>
 
   <!-- 画面⓪：入り口ゲート -->
   <main id="view-gate" class="hidden">
     <section class="card" style="text-align:center;padding:18px 16px;">
-      <h2 style="font-size:17px;font-weight:900;color:#111827;">参加区分を選んでください</h2>
-      <p id="gateDesc" style="font-size:12px;color:#6b7280;margin-top:3px;">一度ログインすると次回からは自動で専用画面が開きます。</p>
+      <h2 style="font-size:17px;font-weight:900;color:#0f172a;">あなたの所属を選んでください</h2>
+      <p style="font-size:12px;color:#64748b;margin-top:4px;">一度ログインすると次回からは自動で専用画面が開きます。</p>
     </section>
 
     <div id="btnChooseMsGate" class="gate-card ms-card">
       <div class="row-between">
         <span style="font-size:15px;font-weight:900;color:#065f46;">🏒 神宮MS（本体メンバー）</span>
-        <span class="badge bg-green">招待コード認証</span>
+        <span class="badge bg-green">招待コード</span>
       </div>
-      <p style="font-size:12px;color:#4b5563;">本体メンバーはこちらからログインして出欠登録を行います。</p>
+      <p style="font-size:12px;color:#475569;">本体メンバーはこちらからログインして出欠登録を行います。</p>
     </div>
     <div id="gateAuthMs" class="card hidden" style="background:#ecfdf5;border-color:#a7f3d0;">
       <label class="lbl" style="color:#065f46;">神宮MS 招待コード</label>
       <div style="display:flex;gap:8px;">
         <input type="text" id="gateMsCodeInput" placeholder="招待コードを入力">
-        <button type="button" id="btnVerifyMsGate" class="btn-primary" style="width:auto;padding:0 18px;flex-shrink:0;">ログイン</button>
+        <button type="button" id="btnVerifyMsGate" class="btn-primary" style="width:auto;padding:0 18px;flex-shrink:0;">進む</button>
       </div>
     </div>
 
-    <div id="gateSparksWrapper" class="hidden">
+    <div id="gateSparksWrapper">
       <div id="btnChooseSparksGate" class="gate-card sparks-card">
         <div class="row-between">
           <div style="display:flex;align-items:center;gap:8px;">
-            <div class="sj-box" style="width:36px;height:36px;" id="gateSjMiniLogo"></div>
-            <span style="font-size:15px;font-weight:900;color:#b91c1c;">スパークス（月1回目 合同枠）</span>
+            <div class="sj-box" style="width:34px;height:34px;" id="gateSjMiniLogo"></div>
+            <span style="font-size:15px;font-weight:900;color:#b91c1c;">スパークス（合同練習枠）</span>
           </div>
-          <span class="badge bg-red">合同枠対象</span>
+          <span class="badge bg-red">認証コード</span>
         </div>
-        <p style="font-size:12px;color:#374151;">月1回目の合同練習用エントリーです（2週間前より受付・参加費なし）。</p>
+        <p style="font-size:12px;color:#334155;">月1回目の合同練習日はその場で参加、それ以外の日はビジター登録画面へ移行します。</p>
       </div>
       <div id="gateAuthSparks" class="card hidden" style="margin-top:10px;background:#fef2f2;border-color:#fca5a5;">
         <label class="lbl" style="color:#991b1b;">スパークス 認証コード</label>
         <div style="display:flex;gap:8px;">
           <input type="text" id="gateSparksCodeInput" placeholder="認証コードを入力">
-          <button type="button" id="btnVerifySparksGate" class="btn-primary btn-sparks" style="width:auto;padding:0 18px;flex-shrink:0;">ログイン</button>
+          <button type="button" id="btnVerifySparksGate" class="btn-primary btn-sparks" style="width:auto;padding:0 18px;flex-shrink:0;">進む</button>
         </div>
       </div>
-    </div>
-
-    <div id="gateNonSparksNote" class="hidden" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#1e40af;font-weight:700;">
-      ⓘ この練習日はスパークス合同枠の対象外（月2回目以降など）です。スパークスの方も下の「ビジター / ビジターGK」よりご登録ください。
     </div>
 
     <div id="btnChooseVisitorGate" class="gate-card visitor-card">
@@ -531,19 +715,19 @@
         <span style="font-size:15px;font-weight:900;color:#0369a1;">⛸ ビジター / ビジターGK</span>
         <span class="badge bg-blue">オープンチャット認証</span>
       </div>
-      <p style="font-size:12px;color:#4b5563;">ビジター参加（プレーヤー・ゴーリー）の方はこちらからお進みください。</p>
+      <p style="font-size:12px;color:#475569;">ビジター参加（プレーヤー・ゴーリー）の方はこちらからお進みください。</p>
     </div>
   </main>
 
-  <!-- 画面①A：外部直リンク（未認証時のオープンチャット誘導画面） -->
+  <!-- 画面①A：外部直リンク -->
   <main id="view-visitor-ext" class="hidden">
     <section class="card" style="text-align:center;padding:24px 18px;display:flex;flex-direction:column;gap:14px;align-items:center;">
       <div style="width:60px;height:60px;border-radius:999px;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:28px;">💬</div>
       <div>
         <span class="badge bg-green" style="margin-bottom:6px;">ビジター参加のご案内</span>
-        <h2 style="font-size:17px;font-weight:900;color:#111827;line-height:1.4;">まずはJINGU.MSの<br>LINEオープンチャットにご参加ください</h2>
+        <h2 style="font-size:17px;font-weight:900;color:#0f172a;line-height:1.4;">まずはJINGU.MSの<br>LINEオープンチャットにご参加ください</h2>
       </div>
-      <p style="font-size:12.5px;color:#4b5563;text-align:left;background:#f9fafb;padding:12px;border-radius:12px;border:1px solid #e5e7eb;line-height:1.6;">
+      <p style="font-size:12.5px;color:#475569;text-align:left;background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #e2e8f0;line-height:1.6;">
         ビジター（プレーヤー／GK）の参加申込は、<strong>LINEオープンチャット内の専用URL</strong>からのみ認証・登録できる仕組みとなっております。<br><br>
         ① 下のボタンからオープンチャットへ参加<br>
         ② チャット内のノート／アナウンスにある専用URLをタップして登録画面へお進みください。
@@ -555,66 +739,30 @@
     </section>
   </main>
 
-  <!-- 画面①B：ビジター / ビジターGK 専用画面 -->
+  <!-- 画面①B：ビジター専用画面 -->
   <main id="view-visitor" class="hidden">
-    <section class="card">
+    <div id="sparksRedirectBanner" class="sparks-redirect-banner hidden">
+      <span>⚡ 合同練習日以外のためビジター登録画面へ移動しました</span>
+      <button type="button" id="btnBackToSparks" class="btn-sm-red" style="flex-shrink:0;">スパークスへ</button>
+    </div>
+
+    <section id="visProfileForm" class="card" style="display:flex;flex-direction:column;gap:11px;">
       <div class="row-between">
-        <h2 id="visDateTitle" style="font-size:19px;font-weight:900;">--</h2>
-        <span id="visDaysBadge" class="badge bg-blue">--</span>
-      </div>
-      <div style="margin-top:6px;font-size:13px;font-weight:700;">
-        <p id="visTime" style="color:#0369a1;">22:45〜24:15</p>
-        <p id="visPlace" style="color:#4b5563;font-size:12px;">明治神宮外苑アイススケート場</p>
-      </div>
-    </section>
-
-    <section class="grid-2">
-      <div class="card">
-        <div class="row-between">
-          <span style="font-size:12px;font-weight:900;">プレーヤー</span>
-          <span id="visPlBadge" class="badge bg-green" style="font-size:10px;">確認中</span>
-        </div>
-        <div style="margin-top:8px;">
-          <span style="font-size:11px;font-weight:700;color:#6b7280;">空き枠 </span>
-          <span id="visPlRemain" class="big-num" style="color:#0284c7;">0</span>
-          <span style="font-size:12px;font-weight:800;"> 名</span>
-        </div>
-        <p id="visPlWait" class="hidden" style="margin-top:6px;font-size:11px;font-weight:800;color:#d97706;">現在キャンセル待ち：0名</p>
-      </div>
-
-      <div class="card">
-        <div class="row-between">
-          <span style="font-size:12px;font-weight:900;">ゴーリー（GK）</span>
-          <span id="visGkBadge" class="badge bg-blue" style="font-size:10px;">確認中</span>
-        </div>
-        <div style="margin-top:8px;">
-          <span style="font-size:11px;font-weight:700;color:#6b7280;">空き枠 </span>
-          <span id="visGkRemain" class="big-num" style="color:#0284c7;">0</span>
-          <span style="font-size:12px;font-weight:800;"> 名</span>
-        </div>
-        <p id="visGkWait" class="hidden" style="margin-top:6px;font-size:11px;font-weight:800;color:#d97706;">現在キャンセル待ち：0名</p>
-      </div>
-    </section>
-
-    <section id="visProfileForm" class="card" style="display:flex;flex-direction:column;gap:12px;">
-      <div class="row-between">
-        <div>
-          <h3 id="visFormHeading" style="font-size:15px;font-weight:900;color:#0369a1;">✨ 初回プロフィール登録</h3>
-          <p style="font-size:11px;color:#6b7280;margin-top:2px;">一度登録すると次回以降は入力不要です（必ずご本人様がご登録ください）。</p>
-        </div>
+        <h3 id="visFormHeading" style="font-size:15px;font-weight:900;color:#0369a1;">✨ はじめにお名前を登録（初回のみ）</h3>
         <button type="button" id="btnVisEditCancel" class="btn-sm-red hidden">閉じる</button>
       </div>
+      <p style="font-size:11.5px;color:#64748b;">一度登録すると、次回からは日程の横にある「〇 参加する」を押すだけで申込できます（必ずご本人様がご登録ください）。</p>
 
       <div>
-        <label class="lbl">お名前（オープンチャットと同じお名前で登録してください）</label>
+        <label class="lbl">お名前（オープンチャットと同じお名前）</label>
         <input type="text" id="vpNameInput" placeholder="例：神宮 たろう">
       </div>
 
       <div>
         <label class="lbl">参加ポジション</label>
         <div class="grid-2">
-          <button type="button" id="vpPosPl" class="cat-btn active">🏒 ビジター（PL）</button>
-          <button type="button" id="vpPosGk" class="cat-btn">🥅 ビジターGK</button>
+          <button type="button" id="vpPosPl" class="cat-btn active">🏒 プレーヤー (PL)</button>
+          <button type="button" id="vpPosGk" class="cat-btn">🥅 ゴーリー (GK)</button>
         </div>
       </div>
 
@@ -627,78 +775,64 @@
       </div>
 
       <div class="rule-confirm-box">
-        <h4>⚠ ご登録前の確認事項（キャンセル規定・制限解除について）</h4>
+        <h4>⚠ ご登録前の確認（キャンセル規定・制限解除）</h4>
         <ul>
-          <li><strong>先着順・枠の解放：</strong>練習<strong>2週間前</strong>にPL10名・GK2名を先行解放、<strong>1週間前</strong>に残り枠を解放します。</li>
-          <li><strong>キャンセル期限：</strong>アプリからの取消は練習開始<strong>3時間前まで</strong>可能です。3時間前を過ぎた場合はオープンチャットまたはMS管理者へ直接ご連絡ください。</li>
-          <li><strong>先行予約の制限：</strong><strong>2週間前の先行枠でのキャンセルが累計2回</strong>に達すると、次回以降の練習は先行予約（2週間前枠）が制限されます。</li>
-          <li><strong>制限の解除方法：</strong>制限後、次回以降の練習に<strong>1週間前（7日前）からの通常枠で登録してご参加（集金確認）</strong>いただくと、<strong>その次の練習日から制限が解除され、再び先行予約が可能</strong>になります。</li>
+          <li><strong>枠の解放：</strong>練習<strong>2週間前</strong>にPL10名・GK2名を先行解放、<strong>1週間前</strong>に残り枠を解放（先着順）。</li>
+          <li><strong>取消期限：</strong>練習開始<strong>3時間前まで</strong>アプリから取消可能。それ以降はオープンチャットまたはMS管理者へご連絡ください。</li>
+          <li><strong>先行予約の制限：</strong><strong>2週間前の先行枠でのキャンセルが累計2回</strong>に達すると、次回以降の先行予約が制限されます。</li>
+          <li><strong>制限の解除方法：</strong>制限後に<strong>1週間前からの通常枠で登録してご参加（集金確認）</strong>いただくと、<strong>その次の練習日から制限が解除</strong>されます。</li>
         </ul>
         <label class="agree-check-wrap">
           <input type="checkbox" id="visRuleAgreeCheck">
-          <span>上記のキャンセル規定・先行予約の制限および解除方法を確認し、同意します</span>
+          <span>上記の内容を確認し、同意します</span>
         </label>
       </div>
 
-      <button type="button" id="btnSaveVisProfile" class="btn-primary btn-blue">確認してプロフィールを登録する</button>
+      <button type="button" id="btnSaveVisProfile" class="btn-primary btn-blue">登録して練習日程を見る</button>
     </section>
 
-    <section id="visActionCard" class="card hidden" style="display:flex;flex-direction:column;gap:12px;">
-      <div style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:12px;padding:12px;">
-        <div class="row-between" style="margin-bottom:4px;">
-          <span style="font-size:11px;font-weight:800;color:#0369a1;">あなたの登録情報（次回以降自動入力）</span>
-          <button type="button" id="btnOpenVisEdit" class="btn-outline">✎ 登録情報を変更</button>
+    <section id="visProfileBar" class="my-profile-bar hidden">
+      <div class="row-between">
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span id="vpShowName" style="font-size:15px;font-weight:900;color:#0f172a;">--</span>
+            <span id="visPenaltyChip" class="badge bg-green">先行予約OK</span>
+          </div>
+          <div id="vpShowMeta" style="font-size:12px;font-weight:800;color:#0284c7;margin-top:2px;">--</div>
         </div>
-        <div id="vpShowName" style="font-size:15px;font-weight:900;color:#0f172a;">--</div>
-        <div id="vpShowMeta" style="font-size:12px;font-weight:800;color:#0284c7;margin-top:2px;">--</div>
+        <button type="button" id="btnOpenVisEdit" class="btn-outline">✎ 変更</button>
+      </div>
+      <div id="visMySummaryBar" style="background:#f0f9ff;border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:800;color:#0369a1;"></div>
+    </section>
+
+    <div id="visScheduleWrap" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div id="visMonthTabs" class="month-tabs-wrap"></div>
+
+      <div class="sec-head">
+        <span class="sec-title" id="visMonthHeading">📅 練習日程一覧</span>
+        <span class="sec-legend">〇＝申込OK　🔒＝受付前</span>
       </div>
 
-      <div id="visBookingZone"></div>
+      <div id="visScheduleList" class="schedule-list"></div>
 
-      <details style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#4b5563;">
-        <summary style="font-weight:900;color:#92400e;cursor:pointer;">📋 キャンセル規定・先行予約の制限解除方法を確認する</summary>
-        <ul style="padding-left:16px;margin-top:8px;display:flex;flex-direction:column;gap:4px;">
-          <li><strong>参加費・持ち物：</strong>社会人2,500円 / 学生1,500円（現金・PayPay可）。ユニフォームは白・色物の両方をご持参ください。</li>
-          <li><strong>取消期限：</strong>練習開始<strong>3時間前</strong>までワンタップ取消可能（それ以降はオープンチャットまたはMS管理者へ直接ご連絡ください）。</li>
-          <li><strong>先行予約の制限：</strong><strong>2週間前の先行枠（PL10名・GK2名）でのキャンセルが累計2回</strong>に達すると、次回以降の先行予約が制限されます。</li>
-          <li><strong>制限の解除方法：</strong>制限後に<strong>1週間前（7日前）からの通常枠で登録・参加（集金確認）</strong>いただくと、<strong>その次の練習日から制限が解除され、再び先行予約が可能</strong>になります。</li>
+      <details style="margin-top:4px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:10px 12px;font-size:11.5px;color:#475569;">
+        <summary style="font-weight:900;color:#92400e;cursor:pointer;">📋 参加費・キャンセル規定・制限解除方法を確認する</summary>
+        <ul style="padding-left:16px;margin-top:7px;display:flex;flex-direction:column;gap:4px;">
+          <li><strong>場所・参加費：</strong>明治神宮外苑アイススケート場 ／ 社会人2,500円・学生1,500円（当日現金・PayPay可）。</li>
+          <li><strong>取消期限：</strong>練習開始<strong>3時間前まで</strong>横の「取消する」からキャンセル可能（それ以降はオープンチャットまたはMS管理者へご連絡ください）。</li>
+          <li><strong>先行予約制限と解除：</strong>2週間前の先行枠キャンセルが累計2回で制限。制限後に1週間前からの通常枠で参加（集金確認）いただくと、その次の練習日から解除されます。</li>
         </ul>
       </details>
-    </section>
+    </div>
   </main>
 
   <!-- 画面②：神宮MS（本体）専用画面 -->
   <main id="view-ms" class="hidden">
-    <section class="card">
+    <section class="my-profile-bar ms-bar">
       <div class="row-between">
-        <h2 id="msDateTitle" style="font-size:19px;font-weight:900;">--</h2>
-        <span id="msDaysBadge" class="badge bg-green">神宮MS 本体優先枠</span>
+        <span style="font-size:12.5px;font-weight:900;color:#065f46;">🏒 神宮MS あなたの情報（参加費なし）</span>
+        <span id="msMyCountBadge" class="badge bg-green">参加予定：0日</span>
       </div>
-      <p id="msTime" style="color:#047857;font-size:14px;font-weight:800;margin-top:4px;">22:45〜24:15</p>
-      <p id="msPlace" style="color:#4b5563;font-size:12px;font-weight:700;">明治神宮外苑アイススケート場</p>
-    </section>
-
-    <section class="grid-2">
-      <div class="card">
-        <div class="row-between">
-          <span style="font-size:12px;font-weight:900;">全体プレーヤー</span>
-          <span style="font-size:10px;color:#6b7280;font-weight:700;">定員30名</span>
-        </div>
-        <div style="margin-top:6px;"><span id="msPlRemain" class="big-num" style="color:#059669;">30</span> <span style="font-size:12px;font-weight:800;">枠空き</span></div>
-        <p id="msPlBreakdown" style="font-size:10.5px;color:#4b5563;font-weight:700;margin-top:6px;">--</p>
-      </div>
-      <div class="card">
-        <div class="row-between">
-          <span style="font-size:12px;font-weight:900;">全体ゴーリー(GK)</span>
-          <span style="font-size:10px;color:#6b7280;font-weight:700;">定員3名</span>
-        </div>
-        <div style="margin-top:6px;"><span id="msGkRemain" class="big-num" style="color:#f59e0b;">3</span> <span style="font-size:12px;font-weight:800;">枠空き</span></div>
-        <p id="msGkBreakdown" style="font-size:10.5px;color:#4b5563;font-weight:700;margin-top:6px;">--</p>
-      </div>
-    </section>
-
-    <section class="card" style="display:flex;flex-direction:column;gap:10px;">
-      <h3 style="font-size:14px;font-weight:900;color:#065f46;">🏒 神宮MS 参加登録（メール不要・参加費なし）</h3>
       <div class="grid-2">
         <div>
           <label class="lbl">お名前</label>
@@ -707,83 +841,66 @@
         <div>
           <label class="lbl">ポジション</label>
           <select id="msRegPos">
-            <option value="player">プレーヤー</option>
-            <option value="gk">ゴーリー（GK）</option>
+            <option value="player">プレーヤー (PL)</option>
+            <option value="gk">ゴーリー (GK)</option>
           </select>
         </div>
       </div>
-      <button type="button" id="btnSubmitMs" class="btn-primary">神宮MSとして参加登録する</button>
-
-      <div id="msMemberListWrap" class="hidden" style="margin-top:4px;border-top:1px solid #e5e7eb;padding-top:10px;">
-        <div style="font-size:11px;font-weight:800;color:#6b7280;margin-bottom:6px;">登録済みの神宮MSメンバー</div>
-        <div id="msMemberList"></div>
-      </div>
     </section>
+
+    <div id="msMonthTabs" class="month-tabs-wrap"></div>
+
+    <div class="sec-head">
+      <span class="sec-title" id="msMonthHeading">📅 練習日程一覧（本体優先枠）</span>
+      <span class="sec-legend">全日程いつでも申込OK</span>
+    </div>
+    <div id="msScheduleList" class="schedule-list"></div>
   </main>
 
   <!-- 画面③：スパークス専用画面 -->
   <main id="view-sparks" class="hidden">
-    <div id="sparksActiveArea" style="display:flex;flex-direction:column;gap:14px;">
-      <section class="sparks-hero">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="sj-box" style="width:58px;height:58px;box-shadow:0 3px 8px rgba(220,38,38,0.18);" id="sparksHeroLogo"></div>
-          <div style="flex:1;">
-            <span class="badge bg-red" style="margin-bottom:3px;">月1回目 スパークス合同枠</span>
-            <h2 id="sparksDateTitle" style="font-size:19px;font-weight:900;color:#1e3a44;">--</h2>
-            <p id="sparksTimePlace" style="font-size:12px;font-weight:800;color:#dc2626;">22:45〜24:15 / 明治神宮外苑</p>
-          </div>
+    <section class="my-profile-bar sparks-bar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="sj-box" style="width:44px;height:44px;" id="sparksHeroLogo"></div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:13.5px;font-weight:900;color:#b91c1c;">スパークス あなたの情報</div>
+          <div style="font-size:11px;font-weight:700;color:#1e3a44;">月1回目の合同練習は無料 ／ それ以外はビジター画面へ移行</div>
         </div>
-        <div style="margin-top:10px;background:rgba(255,255,255,0.88);border:1px solid #fecaca;border-radius:10px;padding:8px 10px;font-size:11px;color:#1e3a44;font-weight:700;">
-          ・月1回目の合同練習（イレギュラー日程含む）は<strong>2週間前より登録可能</strong>（参加費なし・メール登録不要）<br>
-          ・同月2回目以降の練習はビジター枠でのご参加となります
-        </div>
-      </section>
-
-      <section class="card" style="border-top:3px solid #1e3a44;display:flex;flex-direction:column;gap:10px;">
-        <div class="row-between">
-          <h3 style="font-size:14px;font-weight:900;color:#b91c1c;">⚡ スパークス 参加登録</h3>
-          <span class="badge bg-teal">参加費なし</span>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label class="lbl">お名前</label>
-            <input type="text" id="sparksRegName" placeholder="例：佐藤">
-          </div>
-          <div>
-            <label class="lbl">ポジション</label>
-            <select id="sparksRegPos">
-              <option value="player">プレーヤー</option>
-              <option value="gk">ゴーリー（GK）</option>
-            </select>
-          </div>
-        </div>
-        <button type="button" id="btnSubmitSparks" class="btn-primary btn-sparks">スパークスとして登録する</button>
-
-        <div id="sparksMemberListWrap" class="hidden" style="margin-top:4px;border-top:1px solid #fee2e2;padding-top:10px;">
-          <div style="font-size:11px;font-weight:800;color:#1e3a44;margin-bottom:6px;">登録済みのスパークスメンバー</div>
-          <div id="sparksMemberList"></div>
-        </div>
-      </section>
-    </div>
-
-    <div id="sparksInactiveArea" class="hidden">
-      <section class="card" style="border:2px solid #fca5a5;text-align:center;padding:22px 16px;display:flex;flex-direction:column;gap:12px;align-items:center;">
-        <div class="sj-box" style="width:54px;height:54px;" id="sparksWarnLogo"></div>
+      </div>
+      <div class="grid-2">
         <div>
-          <span class="badge bg-red">スパークス合同枠 対象外の日程</span>
-          <h3 id="sparksWarnDate" style="font-size:16px;font-weight:900;color:#111827;margin-top:6px;">--</h3>
+          <label class="lbl">お名前</label>
+          <input type="text" id="sparksRegName" placeholder="例：佐藤">
         </div>
-        <p style="font-size:12.5px;color:#4b5563;line-height:1.6;">
-          スパークス専用枠は<strong>月1回目の合同練習（イレギュラー日程含む）のみ</strong>となります。<br>
-          この練習日に参加される場合は、混同防止のため<strong>ビジター画面</strong>よりお申し込みください。
-        </p>
-        <button type="button" id="btnGoVisitorFromSparks" class="btn-primary btn-blue">ビジター登録画面へ移動する →</button>
-      </section>
+        <div>
+          <label class="lbl">ポジション</label>
+          <select id="sparksRegPos">
+            <option value="player">プレーヤー (PL)</option>
+            <option value="gk">ゴーリー (GK)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="sparksMonthTabs" class="month-tabs-wrap"></div>
+
+    <div class="sec-head">
+      <span class="sec-title" id="sparksMonthHeading">📅 練習日程一覧</span>
+      <span class="sec-legend">⚡＝合同枠　🔒＝受付前</span>
     </div>
+    <div id="sparksScheduleList" class="schedule-list"></div>
   </main>
 
   <!-- 画面④：管理者専用ページ -->
   <main id="view-admin" class="hidden">
+    <section class="card" style="padding:12px 14px;">
+      <div class="row-between" style="margin-bottom:6px;">
+        <span style="font-size:12px;font-weight:900;color:#0f172a;">📅 管理対象の練習日（過去日程含む）</span>
+        <span style="font-size:10.5px;color:#64748b;font-weight:700;">横スクロールで切替</span>
+      </div>
+      <div id="adminDateTabs" class="date-tabs"></div>
+    </section>
+
     <div class="admin-nav-card">
       <div class="row-between" style="margin-bottom:10px;">
         <span style="font-size:13px;font-weight:900;color:#34d399;">⚙ 管理者専用コントロールパネル</span>
@@ -796,7 +913,7 @@
       </div>
     </div>
 
-    <div id="admPage-dates" style="display:flex;flex-direction:column;gap:14px;">
+    <div id="admPage-dates" style="display:flex;flex-direction:column;gap:12px;">
       <section class="card">
         <h3 style="font-size:14px;font-weight:900;margin-bottom:4px;">📢 選択中の練習日の枠・スパークス設定</h3>
         <p id="admTargetDateLabel" style="font-size:12px;color:#059669;font-weight:800;margin-bottom:10px;">対象日：--</p>
@@ -804,20 +921,20 @@
         <div class="row-between" style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:10px;margin-bottom:10px;">
           <div>
             <div style="font-size:12px;font-weight:900;color:#b91c1c;">スパークス合同枠（月1回目・イレギュラー対応）</div>
-            <div style="font-size:10px;color:#6b7280;">ONにした日のみ入り口にスパークス枠が出現します</div>
+            <div style="font-size:10px;color:#64748b;">ONにした日のみスパークス枠が出現します</div>
           </div>
           <button type="button" id="btnToggleSparksWeek" class="btn-toggle" style="background:#dc2626;color:#fff;">OFF</button>
         </div>
 
         <div class="grid-2">
-          <div style="border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#f9fafb;">
-            <div style="font-size:11px;font-weight:800;color:#374151;margin-bottom:4px;">ビジターPL（2週前10名→1週前全解放）</div>
-            <div id="manualVisStateText" style="font-size:11px;color:#6b7280;margin-bottom:8px;">状態：--</div>
+          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:10px;background:#f8fafc;">
+            <div style="font-size:11px;font-weight:800;color:#334155;margin-bottom:4px;">ビジターPL（2週前10名→1週前全解放）</div>
+            <div id="manualVisStateText" style="font-size:11px;color:#64748b;margin-bottom:8px;">状態：--</div>
             <button type="button" id="btnToggleManualVisitor" class="btn-toggle" style="width:100%;background:#059669;color:#fff;">手動で全枠解放</button>
           </div>
-          <div style="border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#f9fafb;">
-            <div style="font-size:11px;font-weight:800;color:#374151;margin-bottom:4px;">ビジターGK（2週前2名→1週前3枠目）</div>
-            <div id="manualGkStateText" style="font-size:11px;color:#6b7280;margin-bottom:8px;">状態：--</div>
+          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:10px;background:#f8fafc;">
+            <div style="font-size:11px;font-weight:800;color:#334155;margin-bottom:4px;">ビジターGK（2週前2名→1週前3枠目）</div>
+            <div id="manualGkStateText" style="font-size:11px;color:#64748b;margin-bottom:8px;">状態：--</div>
             <button type="button" id="btnToggleManualGk" class="btn-toggle" style="width:100%;background:#0284c7;color:#fff;">手動で全枠解放</button>
           </div>
         </div>
@@ -837,18 +954,18 @@
           <input type="checkbox" id="newPracticeIsSparks" style="width:17px;height:17px;accent-color:#dc2626;">
           <span>スパークス合同枠あり（月1回目・イレギュラー含む）として登録</span>
         </label>
-        <p id="autoSparksHint" style="font-size:10.5px;color:#6b7280;margin-bottom:10px;">※その月で最初の練習日を選ぶと自動でチェックが入ります（手動変更も可）。</p>
+        <p id="autoSparksHint" style="font-size:10.5px;color:#64748b;margin-bottom:10px;">※その月で最初の練習日を選ぶと自動でチェックが入ります（手動変更も可）。</p>
         <button type="button" id="btnAddDate" class="btn-primary">＋ この日程を追加する</button>
       </section>
 
       <section class="card">
         <h3 style="font-size:14px;font-weight:900;margin-bottom:4px;">登録済み日程一覧（過去分含む）</h3>
-        <p style="font-size:11px;color:#6b7280;margin-bottom:8px;">※終了した過去日程は一般画面では自動的に非表示になります。</p>
+        <p style="font-size:11px;color:#64748b;margin-bottom:8px;">※終了した過去日程は一般画面では自動的に非表示になります。</p>
         <div id="manageDatesList"></div>
       </section>
     </div>
 
-    <div id="admPage-money" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+    <div id="admPage-money" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <section class="card" style="display:flex;flex-direction:column;gap:10px;">
         <h3 style="font-size:14px;font-weight:900;">🔗 オープンチャットURL設定 ＆ 案内文コピー</h3>
         <div>
@@ -901,11 +1018,11 @@
       <section class="card">
         <div class="row-between" style="margin-bottom:4px;">
           <h3 style="font-size:14px;font-weight:900;">✅ ビジター集金チェック</h3>
-          <span style="font-size:10px;color:#6b7280;font-weight:700;">タップで 現金 / PayPay / 振込 切替</span>
+          <span style="font-size:10px;color:#64748b;font-weight:700;">タップで 現金 / PayPay / 振込 切替</span>
         </div>
         <p style="font-size:11px;color:#047857;font-weight:700;margin-bottom:8px;">※先行予約制限中の方を集金済にすると自動で制限解除されます。</p>
         <div id="visitorMoneyList">
-          <p style="font-size:12px;color:#9ca3af;text-align:center;padding:16px 0;">ビジター登録はありません</p>
+          <p style="font-size:12px;color:#94a3b8;text-align:center;padding:16px 0;">ビジター登録はありません</p>
         </div>
       </section>
 
@@ -915,12 +1032,12 @@
           <span class="badge bg-blue" style="font-size:10px;">月をタップで日別内訳</span>
         </div>
         <div id="monthlyRevenueList">
-          <p style="font-size:12px;color:#9ca3af;text-align:center;padding:16px 0;">読み込み中...</p>
+          <p style="font-size:12px;color:#94a3b8;text-align:center;padding:16px 0;">読み込み中...</p>
         </div>
       </section>
     </div>
 
-    <div id="admPage-roster" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+    <div id="admPage-roster" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <section class="dark-panel">
         <div style="font-size:13px;font-weight:900;color:#38bdf8;margin-bottom:10px;">📊 区分別 登録人数状況</div>
         <div class="grid-2" style="gap:8px;">
@@ -945,36 +1062,46 @@
 
       <section class="card">
         <h3 style="font-size:14px;font-weight:900;margin-bottom:4px;">全参加者一覧（繰り上げ連絡・取消）</h3>
-        <p style="font-size:11px;color:#6b7280;margin-bottom:8px;">※キャンセル待ちの方の「📋 繰り上げ連絡」でオープンチャット用メンション文をコピーできます。</p>
+        <p style="font-size:11px;color:#64748b;margin-bottom:8px;">※キャンセル待ちの方の「📋 繰り上げ連絡」でオープンチャット用メンション文をコピーできます。</p>
         <div id="attendeeListAdmin">
-          <p style="font-size:12px;color:#9ca3af;text-align:center;padding:16px 0;">まだ登録はありません</p>
+          <p style="font-size:12px;color:#94a3b8;text-align:center;padding:16px 0;">まだ登録はありません</p>
         </div>
       </section>
 
       <section class="card">
         <h3 style="font-size:14px;font-weight:900;margin-bottom:4px;">⚠ 先行予約制限・キャンセル回数管理</h3>
-        <p style="font-size:11px;color:#6b7280;margin-bottom:8px;">※集金済みにすると自動解除されますが、ここから手動リセットも可能です。</p>
+        <p style="font-size:11px;color:#64748b;margin-bottom:8px;">※集金済みにすると自動解除されますが、ここから手動リセットも可能です。</p>
         <div id="penaltyListAdmin">
-          <p style="font-size:12px;color:#9ca3af;text-align:center;padding:12px 0;">現在ペナルティ記録はありません</p>
+          <p style="font-size:12px;color:#94a3b8;text-align:center;padding:12px 0;">現在ペナルティ記録はありません</p>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- 使い方モーダル -->
+  <!-- 初心者向けかんたん「使い方」モーダル -->
   <div id="helpModal" class="modal-bg hidden">
     <div class="modal-card">
-      <div class="row-between" style="border-bottom:1px solid #e5e7eb;padding-bottom:8px;margin-bottom:10px;">
-        <h3 style="font-size:15px;font-weight:900;color:#065f46;">JINGU.MS 出欠アプリの使い方</h3>
+      <div class="row-between" style="border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;">
+        <h3 style="font-size:15px;font-weight:900;color:#0369a1;">？ かんたん使い方ガイド</h3>
         <button type="button" id="btnHelpCloseX" style="background:none;border:none;font-size:18px;cursor:pointer;">✕</button>
       </div>
-      <div style="font-size:12px;color:#374151;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;line-height:1.6;">
-        <p><strong>【ご登録にあたってのお願い】</strong><br>代理登録ではなく、<strong>必ずご参加されるご本人様が直接ご登録いただきますようお願いいたします。</strong>ビジターの方はオープンチャットと同じお名前をご登録ください。</p>
-        <p><strong>1. ビジター・ビジターGKの受付ルール（先着順）</strong><br>・練習<strong>2週間前（14日前）</strong>より：ビジターPL<strong>10名</strong>・ビジターGK<strong>2名</strong>を先行解放します。<br>・練習<strong>1週間前（7日前）</strong>より：残り空き枠をすべて解放します（本体・スパークスGK不在時はGK3枠目も解放）。<br>※状況により1週間前より早く解放する場合があり、その際はオープンチャットでお知らせいたします。</p>
-        <p><strong>2. キャンセル期限・先行予約の制限と解除方法</strong><br>・練習開始<strong>3時間前まで</strong>アプリ上からワンタップでキャンセル可能です。開始3時間前を過ぎた場合はオープンチャットまたはMS管理者へ直接ご連絡ください。<br>・<strong>2週間前の先行枠でのキャンセルが累計2回</strong>に達すると、次回以降の練習は先行予約（2週間前枠）が制限されます。<br>・制限後に<strong>1週間前（7日前）からの通常枠で登録してご参加（集金確認）</strong>いただくと、<strong>その次の練習日から制限が解除され、再び先行予約が可能</strong>になります。</p>
-        <p><strong>3. スパークス合同枠（月1回目の練習限定）</strong><br>その月1回目の合同練習日（第1週目に限らずイレギュラー日程も含む）のみ「スパークス」枠が表示されます（2週間前より受付・参加費なし）。同月2回目以降の練習はビジター画面よりご登録ください。</p>
+      <div style="font-size:12px;color:#334155;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;line-height:1.6;">
+        <div style="background:#f0f9ff;padding:10px 12px;border-radius:12px;">
+          <strong>① 参加したい日の横のボタンを押すだけ！</strong><br>
+          申込できる日には <strong>「〇 参加する」</strong> ボタンが出ます。まだ受付前の日には <strong>「🔒 受付前」</strong> と表示されます。必ずご本人様がご登録ください。
+        </div>
+        <div style="background:#f0f9ff;padding:10px 12px;border-radius:12px;">
+          <strong>② 参加費（ビジターのみ・当日現地払い）</strong><br>
+          ・<strong>社会人：2,500円</strong> ／ <strong>学生：1,500円</strong>（現金・PayPay可）<br>
+          ・枠の解放：練習<strong>2週間前</strong>にPL10名・GK2名を先行解放、<strong>1週間前</strong>に残り枠を解放します（先着順）。
+        </div>
+        <div style="background:#fffbeb;padding:10px 12px;border-radius:12px;border:1px solid #fde68a;">
+          <strong>③ キャンセル期限と先行予約の制限解除</strong><br>
+          ・練習開始<strong>3時間前まで</strong>横の「取消する」ボタンからキャンセルできます（それ以降はオープンチャットまたはMS管理者へご連絡ください）。<br>
+          ・2週間前の先行枠でのキャンセルが<strong>累計2回</strong>になると次回以降の先行予約が制限されますが、<strong>1週間前からの通常枠で参加（集金確認）</strong>いただくと、その次の練習日から制限が解除されます。
+        </div>
       </div>
-      <button type="button" id="btnHelpClose" class="btn-primary">閉じる</button>
+      <button type="button" id="btnHelpClose" class="btn-primary btn-blue">わかった！閉じる</button>
     </div>
   </div>
 
@@ -984,7 +1111,7 @@
       <h3 style="font-size:14px;font-weight:900;margin-bottom:10px;">管理者ログイン</h3>
       <input type="password" id="adminPassInput" placeholder="管理者パスワードを入力" style="margin-bottom:10px;">
       <div class="grid-2">
-        <button type="button" id="btnAdminCancel" style="padding:9px;border-radius:10px;border:none;background:#f3f4f6;font-size:12px;font-weight:700;cursor:pointer;">キャンセル</button>
+        <button type="button" id="btnAdminCancel" style="padding:9px;border-radius:10px;border:none;background:#f1f5f9;font-size:12px;font-weight:700;cursor:pointer;">キャンセル</button>
         <button type="button" id="btnAdminVerify" class="btn-primary" style="padding:9px;font-size:12px;">ログイン</button>
       </div>
     </div>
@@ -993,10 +1120,10 @@
   <!-- カスタム確認・通知モーダル -->
   <div id="dialogModal" class="modal-bg hidden">
     <div class="modal-card" style="max-width:360px;">
-      <h3 id="dialogTitle" style="font-size:15px;font-weight:900;color:#111827;margin-bottom:8px;">確認</h3>
-      <p id="dialogMessage" style="font-size:12.5px;color:#374151;white-space:pre-line;line-height:1.6;margin-bottom:14px;"></p>
+      <h3 id="dialogTitle" style="font-size:15px;font-weight:900;color:#0f172a;margin-bottom:8px;">確認</h3>
+      <p id="dialogMessage" style="font-size:12.5px;color:#334155;white-space:pre-line;line-height:1.6;margin-bottom:14px;"></p>
       <div id="dialogBtns" class="grid-2">
-        <button type="button" id="btnDialogCancel" style="padding:10px;border-radius:10px;border:none;background:#f3f4f6;font-size:12px;font-weight:800;cursor:pointer;">やめる</button>
+        <button type="button" id="btnDialogCancel" style="padding:10px;border-radius:10px;border:none;background:#f1f5f9;font-size:12px;font-weight:800;cursor:pointer;">やめる</button>
         <button type="button" id="btnDialogOk" class="btn-primary" style="padding:10px;font-size:12px;">実行する</button>
       </div>
     </div>
@@ -1030,7 +1157,6 @@
 
     const $ = (id) => document.getElementById(id);
 
-    // カスタム確認・通知ダイアログ（ブラウザ標準ダイアログ不使用）
     function openConfirmDialog(title, message, okLabel = "OK", isNoticeOnly = false) {
       return new Promise((resolve) => {
         $("dialogTitle").textContent = title;
@@ -1061,7 +1187,7 @@
 
     const MS_LOGO_HTML = `
       <img src="logo.png" alt="JINGU.MS" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-      <svg style="display:none;width:36px;height:36px;" viewBox="0 0 64 64" fill="none">
+      <svg style="display:none;width:34px;height:34px;" viewBox="0 0 64 64" fill="none">
         <path d="M32 4L56 14V32C56 46.5 45.5 56.5 32 60C18.5 56.5 8 46.5 8 32V14L32 4Z" fill="#064e3b" stroke="#facc15" stroke-width="3"/>
         <path d="M18 46L44 18M46 46L20 18" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
         <ellipse cx="32" cy="47" rx="9" ry="3.5" fill="#111827" stroke="#facc15" stroke-width="1.5"/>
@@ -1070,7 +1196,7 @@
       </svg>
     `;
 
-    function getSparksLogoHtml(sizePx = 38) {
+    function getSparksLogoHtml(sizePx = 36) {
       return `
         <img src="sparks_logo.png" alt="SPARKS" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
         <svg style="display:none;width:${sizePx}px;height:${sizePx}px;" viewBox="0 0 100 100" fill="none">
@@ -1102,7 +1228,10 @@
     let isAdmin = localStorage.getItem("jingums_admin") === "true";
     let isAdminView = false;
     let isEditingVisProfile = false;
+    let cameFromSparks = false;
+    let highlightDayId = null;
     let expandedMonthKey = null;
+    let selectedMonthKey = null;
 
     let visitorProfile = null;
     try {
@@ -1120,10 +1249,11 @@
     let practices = [];
     let selectedPracticeId = null;
     let registrations = [];
-    let unsubscribeRegs = null;
+    let regsByPractice = {};
+    let regListeners = {};
     let penalties = [];
     let appSettings = { openChatUrl: "" };
-    let allRegsByPractice = {};
+    let openRosterIds = {};
 
     function showToast(msg) {
       const t = $("toast");
@@ -1156,6 +1286,11 @@
       return `${m}月${d}日（${days[dt.getDay()]}）`;
     }
 
+    function formatMonthLabel(ym) {
+      const [, m] = ym.split("-").map(Number);
+      return `${m}月`;
+    }
+
     function getDaysUntil(dateStr) {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1186,8 +1321,7 @@
       return r.feeType === "student" ? 1500 : 2500;
     }
 
-    function getVisiblePractices() {
-      if (isAdmin && isAdminView) return practices;
+    function getUpcomingPractices() {
       return practices.filter((p) => getDaysUntil(p.date) >= 0);
     }
 
@@ -1234,8 +1368,7 @@
     }
 
     $("gateSjMiniLogo").innerHTML = getSparksLogoHtml(30);
-    $("sparksHeroLogo").innerHTML = getSparksLogoHtml(50);
-    $("sparksWarnLogo").innerHTML = getSparksLogoHtml(46);
+    $("sparksHeroLogo").innerHTML = getSparksLogoHtml(36);
 
     function syncDraftButtons() {
       $("vpPosPl").className = "cat-btn" + (draftVpPos === "visitor" ? " active" : "");
@@ -1244,21 +1377,51 @@
       $("vpFeeStudent").className = "cat-btn" + (draftVpFee === "student" ? " active" : "");
     }
 
+    function syncAllPracticeListeners() {
+      if (!db) return;
+      const validIds = new Set(practices.map((p) => p.id));
+      Object.keys(regListeners).forEach((pid) => {
+        if (!validIds.has(pid)) {
+          regListeners[pid]();
+          delete regListeners[pid];
+          delete regsByPractice[pid];
+        }
+      });
+
+      practices.forEach((p) => {
+        if (!regListeners[p.id]) {
+          regListeners[p.id] = onSnapshot(collection(db, "practices", p.id, "registrations"), (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            regsByPractice[p.id] = list;
+            if (p.id === selectedPracticeId) {
+              registrations = list;
+            }
+            renderAllData();
+          });
+        }
+      });
+    }
+
     function renderScreens() {
       const header = $("appHeader");
-      const btnPortal = $("btnSwitchPortal");
       const btnAdminView = $("btnSwitchAdminView");
       const lockBtn = $("adminLockBtn");
+      const syncStrip = $("syncStrip");
 
       header.className = "app-header";
       ["view-empty", "view-gate", "view-visitor-ext", "view-visitor", "view-ms", "view-sparks", "view-admin"].forEach((id) => {
         $(id).classList.add("hidden");
       });
 
-      const visPractices = getVisiblePractices();
-      if (visPractices.length > 0 && !visPractices.some((p) => p.id === selectedPracticeId)) {
-        selectPractice(visPractices[0].id);
-        return;
+      const upcoming = getUpcomingPractices();
+
+      if (upcoming.length > 0) {
+        const months = [...new Set(upcoming.map((p) => p.date.slice(0, 7)))];
+        if (!selectedMonthKey || !months.includes(selectedMonthKey)) {
+          selectedMonthKey = months[0];
+        }
       }
 
       if (isAdmin && isAdminView) {
@@ -1266,63 +1429,82 @@
         $("headerLogoWrap").innerHTML = MS_LOGO_HTML;
         $("headerTitle").textContent = "JINGU.MS";
         $("headerSub").textContent = "管理者専用ページ";
-        $("dateBarLabel").textContent = "練習日を選択（過去日程含む全日程）";
-        $("commonDateBar").classList.remove("hidden");
+        syncStrip.classList.add("hidden");
         $("view-admin").classList.remove("hidden");
-        btnPortal.classList.add("hidden");
         btnAdminView.classList.remove("hidden");
         btnAdminView.textContent = "← 一般画面";
         lockBtn.textContent = "🔓";
         loadAllPracticesForFinance();
       } else {
-        $("dateBarLabel").textContent = "練習日を選んでください（今後の予定）";
-        if (isAdmin) {
-          btnAdminView.classList.remove("hidden");
-          btnAdminView.textContent = "管理者画面";
-          lockBtn.textContent = "🔓";
-        } else {
-          btnAdminView.classList.add("hidden");
-          lockBtn.textContent = "🔒";
-        }
+        syncStrip.classList.remove("hidden");
 
-        if (visPractices.length === 0 && practices.length > 0) {
+        if (upcoming.length === 0 && practices.length > 0) {
           $("headerLogoWrap").innerHTML = MS_LOGO_HTML;
           $("headerTitle").textContent = "JINGU.MS";
           $("headerSub").textContent = "練習出欠・集金管理";
-          $("commonDateBar").classList.add("hidden");
           $("view-empty").classList.remove("hidden");
-          btnPortal.classList.add("hidden");
+          btnAdminView.classList.toggle("hidden", !isAdmin);
+          lockBtn.classList.toggle("hidden", portalMode === "visitor" && !isAdmin);
           return;
         }
-
-        $("commonDateBar").classList.remove("hidden");
 
         if (!portalMode) {
           $("headerLogoWrap").innerHTML = MS_LOGO_HTML;
           $("headerTitle").textContent = "JINGU.MS";
-          $("headerSub").textContent = "練習出欠・集金管理";
+          $("headerSub").textContent = "練習出欠受付";
+          $("syncStripLeft").textContent = "所属区分を選んでお進みください";
           $("view-gate").classList.remove("hidden");
-          btnPortal.classList.add("hidden");
+          btnAdminView.classList.toggle("hidden", !isAdmin);
+          lockBtn.classList.remove("hidden");
+          lockBtn.textContent = isAdmin ? "🔓" : "🔒";
         } else if (portalMode === "ms") {
           $("headerLogoWrap").innerHTML = MS_LOGO_HTML;
           $("headerTitle").textContent = "JINGU.MS";
-          $("headerSub").textContent = "神宮MS（本体）専用";
+          $("headerSub").textContent = "神宮MS（本体）出欠受付";
+          $("syncStripLeft").textContent = "📅 月を選んで「〇 参加する」をタップ";
           $("view-ms").classList.remove("hidden");
-          btnPortal.classList.remove("hidden");
+          btnAdminView.classList.toggle("hidden", !isAdmin);
+          btnAdminView.textContent = "管理者画面";
+          lockBtn.classList.remove("hidden");
+          lockBtn.textContent = isAdmin ? "🔓" : "🔒";
         } else if (portalMode === "sparks") {
+          const currentMonthList = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
+          const hasAnySparks = upcoming.some((p) => p.isSparksWeek);
+          const hasMonthSparks = currentMonthList.some((p) => p.isSparksWeek);
+
+          if (!hasAnySparks || (currentMonthList.length > 0 && !hasMonthSparks && !window._sparksStayManual)) {
+            cameFromSparks = true;
+            portalMode = "visitor";
+            renderScreens();
+            return;
+          }
+
           header.classList.add("theme-sparks");
-          $("headerLogoWrap").innerHTML = getSparksLogoHtml(36);
+          $("headerLogoWrap").innerHTML = getSparksLogoHtml(34);
           $("headerTitle").textContent = "SPARKS × JINGU.MS";
-          $("headerSub").textContent = "月1回目 スパークス合同枠";
+          $("headerSub").textContent = "スパークス練習受付";
+          $("syncStripLeft").textContent = "⚡ 合同練習日以外はビジター画面へ移行します";
           $("view-sparks").classList.remove("hidden");
-          btnPortal.classList.remove("hidden");
+          btnAdminView.classList.toggle("hidden", !isAdmin);
+          lockBtn.classList.toggle("hidden", !isAdmin);
         } else if (portalMode === "visitor") {
           header.classList.add("theme-visitor");
           $("headerLogoWrap").innerHTML = MS_LOGO_HTML;
           $("headerTitle").textContent = "JINGU.MS";
           $("headerSub").textContent = "ビジター専用受付";
-          btnPortal.classList.remove("hidden");
-          if (!isOpenChatAuthed) {
+          $("syncStripLeft").textContent = "📅 月を選んで「〇 参加する」をタップ";
+
+          if (isAdmin) {
+            btnAdminView.classList.remove("hidden");
+            btnAdminView.textContent = "管理者画面";
+            lockBtn.classList.remove("hidden");
+            lockBtn.textContent = "🔓";
+          } else {
+            btnAdminView.classList.add("hidden");
+            lockBtn.classList.add("hidden");
+          }
+
+          if (!isOpenChatAuthed && !cameFromSparks) {
             $("view-visitor-ext").classList.remove("hidden");
             renderExternalOpenChatView();
           } else {
@@ -1332,7 +1514,6 @@
         }
       }
 
-      renderDateTabs();
       renderAllData();
     }
 
@@ -1355,9 +1536,13 @@
     }
 
     function renderVisitorProfileCard() {
+      $("sparksRedirectBanner").classList.toggle("hidden", !cameFromSparks);
+
       const showForm = !visitorProfile || isEditingVisProfile;
       $("visProfileForm").classList.toggle("hidden", !showForm);
-      $("visActionCard").classList.toggle("hidden", showForm);
+      $("visProfileBar").classList.toggle("hidden", showForm);
+      $("visScheduleWrap").classList.toggle("hidden", showForm);
+
       if (showForm) {
         $("visProfileForm").style.display = "flex";
         $("btnVisEditCancel").classList.toggle("hidden", !isEditingVisProfile);
@@ -1369,303 +1554,253 @@
           draftVpFee = visitorProfile.feeType || "adult";
           $("visRuleAgreeCheck").checked = true;
         } else {
-          $("visFormHeading").textContent = "✨ 初回プロフィール登録";
-          $("btnSaveVisProfile").textContent = "確認してプロフィールを登録する";
+          $("visFormHeading").textContent = "✨ はじめにお名前を登録（初回のみ）";
+          $("btnSaveVisProfile").textContent = "登録して練習日程を見る";
         }
         syncDraftButtons();
       } else {
-        $("visActionCard").style.display = "flex";
+        $("visProfileBar").style.display = "flex";
+        $("visScheduleWrap").style.display = "flex";
         $("vpShowName").textContent = visitorProfile.name;
-        const posText = visitorProfile.category === "visitor_gk" ? "ビジターGK（ゴーリー）" : "ビジター（プレーヤー）";
-        const feeText = visitorProfile.feeType === "student" ? "学生（1,500円）" : "社会人（2,500円）";
+        const posText = visitorProfile.category === "visitor_gk" ? "ゴーリー (GK)" : "プレーヤー (PL)";
+        const feeText = visitorProfile.feeType === "student" ? "学生 1,500円" : "社会人 2,500円";
         $("vpShowMeta").textContent = `${posText} ／ ${feeText}`;
       }
     }
 
-    function renderDateTabs() {
-      const container = $("dateTabs");
-      container.innerHTML = "";
-      const list = getVisiblePractices();
-      const extraCls = (!isAdminView && portalMode === "sparks") ? " sparks-tab" : ((!isAdminView && portalMode === "visitor") ? " visitor-tab" : "");
+    function renderMonthTabs(containerEl, themeClass, roleType) {
+      const upcoming = getUpcomingPractices();
+      const months = [...new Set(upcoming.map((p) => p.date.slice(0, 7)))];
+      containerEl.innerHTML = "";
 
-      list.forEach((p) => {
-        const daysLeft = getDaysUntil(p.date);
-        const isPast = daysLeft < 0;
+      months.forEach((ym) => {
+        const list = upcoming.filter((p) => p.date.startsWith(ym));
+        let subText = `${list.length}日程`;
+
+        if (roleType === "visitor" && visitorProfile) {
+          const myNorm = normalizeName(visitorProfile.name);
+          const myBooked = list.filter((p) => {
+            const regs = regsByPractice[p.id] || [];
+            return regs.some((r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || normalizeName(r.name) === myNorm));
+          }).length;
+          const openDays = list.filter((p) => getDaysUntil(p.date) <= 14 || p.manualVisitorOpen || p.manualGkOpen).length;
+          if (myBooked > 0) subText = `✓${myBooked}日参加予定`;
+          else if (openDays > 0) subText = `〇 ${openDays}日受付中`;
+          else subText = `🔒 受付前`;
+        } else if (roleType === "ms") {
+          const myName = normalizeName($("msRegName").value);
+          const myBooked = myName ? list.filter((p) => (regsByPractice[p.id] || []).some((r) => r.category === "ms" && normalizeName(r.name) === myName)).length : 0;
+          subText = myBooked > 0 ? `✓${myBooked}日参加予定` : `〇 ${list.length}日程`;
+        } else if (roleType === "sparks") {
+          const spDays = list.filter((p) => p.isSparksWeek).length;
+          subText = spDays > 0 ? `⚡ 合同${spDays}日` : `ビジター枠`;
+        }
+
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "date-tab" + (isPast ? " past-tab" : "") + (p.id === selectedPracticeId ? " active" + extraCls : "");
-        const spTag = p.isSparksWeek ? "・SP合同" : "";
-        const subText = isPast ? `終了${spTag}` : (daysLeft === 0 ? `本日${spTag}` : `あと${daysLeft}日${spTag}`);
-        btn.innerHTML = `${formatJapaneseDate(p.date)}<span class="sub">${subText}</span>`;
-        btn.onclick = () => selectPractice(p.id);
-        container.appendChild(btn);
-      });
-    }
-
-    function selectPractice(id) {
-      selectedPracticeId = id;
-      renderDateTabs();
-      if (unsubscribeRegs) unsubscribeRegs();
-      if (!db || !id) return;
-      unsubscribeRegs = onSnapshot(collection(db, "practices", id, "registrations"), (snap) => {
-        registrations = [];
-        snap.forEach((d) => registrations.push({ id: d.id, ...d.data() }));
-        registrations.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        allRegsByPractice[id] = registrations;
-        renderAllData();
-        if (isAdmin && isAdminView) renderFinanceSummaryAndMonthly();
+        btn.className = `month-tab-btn ${themeClass}` + (ym === selectedMonthKey ? " active" : "");
+        btn.innerHTML = `${formatMonthLabel(ym)}<span class="m-sub">${subText}</span>`;
+        btn.onclick = () => {
+          selectedMonthKey = ym;
+          if (roleType === "sparks") {
+            const hasSp = list.some((p) => p.isSparksWeek);
+            if (!hasSp) {
+              cameFromSparks = true;
+              portalMode = "visitor";
+              showToast(`${formatMonthLabel(ym)}は合同練習日がないためビジター画面へ移動しました`);
+              renderScreens();
+              return;
+            }
+          }
+          renderAllData();
+        };
+        containerEl.appendChild(btn);
       });
     }
 
     function renderAllData() {
-      const p = practices.find((x) => x.id === selectedPracticeId);
-      if (!p) return;
-
-      const dateTitle = formatJapaneseDate(p.date);
-      const daysLeft = getDaysUntil(p.date);
-      const daysLabel = daysLeft > 0 ? `開催まであと${daysLeft}日` : (daysLeft === 0 ? "本日開催" : "終了");
-
-      $("gateSparksWrapper").classList.toggle("hidden", !p.isSparksWeek);
-      $("gateNonSparksNote").classList.toggle("hidden", !!p.isSparksWeek);
-      $("gateDesc").textContent = p.isSparksWeek
-        ? `${dateTitle}はスパークス合同練習日です。所属区分を選んでください。`
-        : `${dateTitle}の参加区分を選んでください（スパークスの方もビジターよりご登録ください）。`;
-
-      const msPl = registrations.filter((r) => r.category === "ms" && r.position === "player");
-      const spPl = p.isSparksWeek ? registrations.filter((r) => r.category === "sparks" && r.position === "player") : [];
-      const visPl = registrations.filter((r) => r.category === "visitor");
-
-      const msGk = registrations.filter((r) => r.category === "ms" && r.position === "gk");
-      const spGk = p.isSparksWeek ? registrations.filter((r) => r.category === "sparks" && r.position === "gk") : [];
-      const visGk = registrations.filter((r) => r.category === "visitor_gk");
-
-      const caps = getVisitorCaps(p, msPl.length + spPl.length, msGk.length + spGk.length);
-
-      const confirmedVisPl = visPl.slice(0, caps.plCap);
-      const waitVisPl = visPl.slice(caps.plCap);
-      const confirmedVisGk = visGk.slice(0, caps.gkCap);
-      const waitVisGk = visGk.slice(caps.gkCap);
-
-      $("visDateTitle").textContent = dateTitle;
-      $("visDaysBadge").textContent = daysLabel;
-      $("visTime").textContent = p.time;
-      $("visPlace").textContent = p.place;
-
-      const remVisPl = caps.plOpen ? Math.max(0, caps.plCap - confirmedVisPl.length) : 0;
-      $("visPlRemain").textContent = remVisPl;
-      const plBadge = $("visPlBadge");
-      if (!caps.plOpen) {
-        plBadge.textContent = `あと${daysLeft - 14}日で解放`;
-        plBadge.className = "badge bg-gray";
-      } else if (remVisPl === 0) {
-        plBadge.textContent = "満員（待ち受付）";
-        plBadge.className = "badge bg-amber";
-      } else {
-        plBadge.textContent = "受付中";
-        plBadge.className = "badge bg-green";
-      }
-      if (waitVisPl.length > 0) {
-        $("visPlWait").classList.remove("hidden");
-        $("visPlWait").textContent = `現在キャンセル待ち：${waitVisPl.length}名`;
-      } else {
-        $("visPlWait").classList.add("hidden");
-      }
-
-      const remVisGk = caps.gkOpen ? Math.max(0, caps.gkCap - confirmedVisGk.length) : 0;
-      $("visGkRemain").textContent = remVisGk;
-      const gkBadge = $("visGkBadge");
-      if (!caps.gkOpen) {
-        gkBadge.textContent = `あと${daysLeft - 14}日で解放`;
-        gkBadge.className = "badge bg-gray";
-      } else if (remVisGk === 0) {
-        gkBadge.textContent = "満員（待ち受付）";
-        gkBadge.className = "badge bg-amber";
-      } else {
-        gkBadge.textContent = "受付中";
-        gkBadge.className = "badge bg-blue";
-      }
-      if (waitVisGk.length > 0) {
-        $("visGkWait").classList.remove("hidden");
-        $("visGkWait").textContent = `現在キャンセル待ち：${waitVisGk.length}名`;
-      } else {
-        $("visGkWait").classList.add("hidden");
-      }
-
-      renderVisitorBookingZone(p, caps, confirmedVisPl, waitVisPl, confirmedVisGk, waitVisGk);
-
-      $("msDateTitle").textContent = dateTitle;
-      $("msDaysBadge").textContent = daysLabel;
-      $("msTime").textContent = p.time;
-      $("msPlace").textContent = p.place;
-      const totalPl = msPl.length + spPl.length + confirmedVisPl.length;
-      const totalGk = msGk.length + spGk.length + confirmedVisGk.length;
-      $("msPlRemain").textContent = Math.max(0, MAX_TOTAL_PLAYERS - totalPl);
-      $("msGkRemain").textContent = Math.max(0, MAX_TOTAL_GKS - totalGk);
-      $("msPlBreakdown").textContent = p.isSparksWeek
-        ? `MS:${msPl.length} / SP:${spPl.length} / ﾋﾞｼﾞﾀｰ:${confirmedVisPl.length}`
-        : `MS:${msPl.length} / ﾋﾞｼﾞﾀｰ:${confirmedVisPl.length}`;
-      $("msGkBreakdown").textContent = p.isSparksWeek
-        ? `MS:${msGk.length} / SP:${spGk.length} / ﾋﾞｼﾞﾀｰ:${confirmedVisGk.length}`
-        : `MS:${msGk.length} / ﾋﾞｼﾞﾀｰ:${confirmedVisGk.length}`;
-      renderTeamMemberList($("msMemberListWrap"), $("msMemberList"), [...msPl, ...msGk], "bg-green", p);
-
-      $("sparksActiveArea").classList.toggle("hidden", !p.isSparksWeek);
-      $("sparksInactiveArea").classList.toggle("hidden", !!p.isSparksWeek);
-      $("sparksDateTitle").textContent = dateTitle;
-      $("sparksTimePlace").textContent = `${p.time} / ${p.place}`;
-      $("sparksWarnDate").textContent = `${dateTitle} の練習`;
-
-      const spBtn = $("btnSubmitSparks");
-      if (daysLeft > 14 && !p.manualVisitorOpen) {
-        spBtn.disabled = true;
-        spBtn.textContent = `受付開始前（練習2週間前より開放・あと${daysLeft - 14}日）`;
-      } else {
-        spBtn.disabled = false;
-        spBtn.textContent = "スパークスとして登録する";
-      }
-      renderTeamMemberList($("sparksMemberListWrap"), $("sparksMemberList"), [...spPl, ...spGk], "bg-red", p);
-
-      $("admTargetDateLabel").textContent = `対象練習日：${dateTitle}（${p.time}）`;
-      const spToggle = $("btnToggleSparksWeek");
-      spToggle.textContent = p.isSparksWeek ? "現在 ON（合同枠あり）" : "現在 OFF（ビジター扱い）";
-      spToggle.style.background = p.isSparksWeek ? "#dc2626" : "#6b7280";
-
-      updateManualControlUI(p, daysLeft);
-
-      $("admStatMs").innerHTML = `${msPl.length + msGk.length}名 <span style="font-size:11px;color:#cbd5e1;">(PL:${msPl.length}/GK:${msGk.length})</span>`;
-      $("admStatSparks").innerHTML = p.isSparksWeek
-        ? `${spPl.length + spGk.length}名 <span style="font-size:11px;color:#fecaca;">(PL:${spPl.length}/GK:${spGk.length})</span>`
-        : `対象外 <span style="font-size:11px;color:#9ca3af;">(OFF)</span>`;
-      $("admStatVisPl").innerHTML = `${confirmedVisPl.length} / ${caps.plCap}名 <span style="font-size:11px;color:#fde68a;">(待ち:${waitVisPl.length})</span>`;
-      $("admStatVisGk").innerHTML = `${confirmedVisGk.length} / ${caps.gkCap}名 <span style="font-size:11px;color:#bfdbfe;">(待ち:${waitVisGk.length})</span>`;
-
-      const statusMap = new Map();
-      msPl.forEach((r) => statusMap.set(r.id, { label: "MS確定(PL)", cls: "bg-green", isWait: false }));
-      msGk.forEach((r) => statusMap.set(r.id, { label: "MS確定(GK)", cls: "bg-green", isWait: false }));
-      spPl.forEach((r) => statusMap.set(r.id, { label: "SP確定(PL)", cls: "bg-red", isWait: false }));
-      spGk.forEach((r) => statusMap.set(r.id, { label: "SP確定(GK)", cls: "bg-red", isWait: false }));
-      confirmedVisPl.forEach((r) => statusMap.set(r.id, { label: "ビジター確定", cls: "bg-green", isWait: false }));
-      waitVisPl.forEach((r, i) => statusMap.set(r.id, { label: `キャンセル待ち #${i + 1}`, cls: "bg-amber", isWait: true }));
-      confirmedVisGk.forEach((r) => statusMap.set(r.id, { label: "ビジターGK確定", cls: "bg-blue", isWait: false }));
-      waitVisGk.forEach((r, i) => statusMap.set(r.id, { label: `GK待ち #${i + 1}`, cls: "bg-amber", isWait: true }));
-
-      const displayOrder = [...msGk, ...spGk, ...confirmedVisGk, ...msPl, ...spPl, ...confirmedVisPl, ...waitVisGk, ...waitVisPl];
-      renderAdminRoster($("attendeeListAdmin"), displayOrder, statusMap, p, true);
-
-      const allVisitors = displayOrder.filter((r) => isVisitorCategory(r.category));
-      renderAdminRoster($("visitorMoneyList"), allVisitors, statusMap, p, false);
-
-      renderPenaltyAdminList();
-      if (isAdmin && isAdminView) renderFinanceSummaryAndMonthly();
+      renderVisitorVerticalList();
+      renderMsVerticalList();
+      renderSparksVerticalList();
+      renderAdminPanelData();
     }
 
-    function renderVisitorBookingZone(p, caps, confPl, waitPl, confGk, waitGk) {
-      const zone = $("visBookingZone");
-      if (!visitorProfile) { zone.innerHTML = ""; return; }
+    function renderVisitorVerticalList() {
+      if (!visitorProfile) return;
+      const upcoming = getUpcomingPractices();
+      renderMonthTabs($("visMonthTabs"), "", "visitor");
 
       const myNorm = normalizeName(visitorProfile.name);
-      const myReg = registrations.find(
-        (r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || normalizeName(r.name) === myNorm)
-      );
-
-      if (myReg) {
-        let statusLabel = "参加確定";
-        let badgeCls = "bg-green";
-        const wPlIdx = waitPl.findIndex((x) => x.id === myReg.id);
-        const wGkIdx = waitGk.findIndex((x) => x.id === myReg.id);
-        if (wPlIdx >= 0) { statusLabel = `キャンセル待ち（${wPlIdx + 1}番目）`; badgeCls = "bg-amber"; }
-        else if (wGkIdx >= 0) { statusLabel = `GKキャンセル待ち（${wGkIdx + 1}番目）`; badgeCls = "bg-amber"; }
-
-        const locked = isPastCancelDeadline(p);
-        zone.innerHTML = `
-          <div style="background:#ecfdf5;border:1.5px solid #059669;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">
-            <div class="row-between">
-              <span style="font-size:13px;font-weight:900;color:#065f46;">✓ この練習日に申込済みです</span>
-              <span class="badge ${badgeCls}">${statusLabel}</span>
-            </div>
-            <p style="font-size:11px;color:#374151;">当日現地にて参加費（${myReg.feeType === "student" ? "1,500円" : "2,500円"}）をお支払いください。</p>
-            <div id="visCancelBtnSlot"></div>
-          </div>
-        `;
-        const slot = zone.querySelector("#visCancelBtnSlot");
-        if (locked) {
-          slot.innerHTML = `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:9px;font-size:11px;color:#b91c1c;font-weight:800;">🔒 練習開始3時間前を過ぎたためアプリから取消できません。オープンチャットまたはMS管理者へ直接ご連絡ください。</div>`;
-        } else {
-          const cBtn = document.createElement("button");
-          cBtn.type = "button";
-          cBtn.className = "btn-sm-red";
-          cBtn.style.cssText = "width:100%;padding:10px;font-size:12px;";
-          cBtn.textContent = "この日程の参加をキャンセルする";
-          cBtn.onclick = () => handleVisitorCancel(p, myReg);
-          slot.appendChild(cBtn);
-        }
-        return;
-      }
-
-      const isGk = visitorProfile.category === "visitor_gk";
-      const isOpen = isGk ? caps.gkOpen : caps.plOpen;
-      const rem = isGk ? Math.max(0, caps.gkCap - confGk.length) : Math.max(0, caps.plCap - confPl.length);
-      const daysLeft = getDaysUntil(p.date);
-      const isAdvanceWindow = daysLeft > 7;
-
       const pen = findPenaltyRecord(visitorProfile.name, myDeviceId);
       const isRestricted = !!(pen && pen.restricted);
 
-      if (isRestricted && isAdvanceWindow) {
-        zone.innerHTML = `
-          <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">
-            <div style="font-size:13px;font-weight:900;color:#b91c1c;">⚠ 先行予約（2週間前枠）制限中</div>
-            <p style="font-size:12px;color:#374151;line-height:1.55;">
-              2週間前の先行枠でのキャンセルが<strong>累計2回</strong>に達したため、現在は先行予約が制限されています。<br>
-              <strong>練習日の1週間前（7日前）</strong>より通常枠にてお申し込みいただけます。
-            </p>
-            <div style="background:#fff;border-radius:8px;padding:8px 10px;font-size:11px;color:#0369a1;font-weight:800;">
-              💡 制限の解除方法：1週間前（7日前）からの通常枠で登録してご参加（集金確認）いただくと、その次の練習日から制限が解除され、再び先行予約が可能になります。
-            </div>
-            <button type="button" class="btn-primary" disabled>1週間前（7日前）から申込可能（あと${daysLeft - 7}日）</button>
-          </div>
-        `;
-        return;
-      }
-
-      zone.innerHTML = "";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-primary btn-blue";
-
-      if (!isOpen) {
-        btn.disabled = true;
-        btn.textContent = `受付開始前（練習2週間前より開放・あと${daysLeft - 14}日）`;
-      } else if (rem === 0) {
-        btn.style.background = "#d97706";
-        btn.textContent = "キャンセル待ちを申し込む（ワンタップ登録）";
-      } else if (isRestricted && !isAdvanceWindow) {
-        btn.textContent = "1週間前・通常枠で参加申込する（参加で先行予約の制限解除）";
+      const pChip = $("visPenaltyChip");
+      if (isRestricted) {
+        pChip.className = "badge bg-red";
+        pChip.textContent = "先行制限中（1週前〜）";
       } else {
-        btn.textContent = "この練習日に参加申込する（ワンタップ登録）";
+        pChip.className = "badge bg-green";
+        pChip.textContent = "先行予約OK";
       }
 
-      btn.onclick = async () => {
-        if (!db || !selectedPracticeId) return;
-        const dup = registrations.some(
-          (r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || normalizeName(r.name) === myNorm)
-        );
-        if (dup) return showToast("すでにこの練習日に登録済みです。");
+      const myBookedDates = [];
+      upcoming.forEach((p) => {
+        const regs = regsByPractice[p.id] || [];
+        const myReg = regs.find((r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || normalizeName(r.name) === myNorm));
+        if (myReg) {
+          myBookedDates.push(formatJapaneseDate(p.date).replace(/（.）/, ""));
+        }
+      });
+      if (myBookedDates.length === 0) {
+        $("visMySummaryBar").innerHTML = `📋 あなたの参加予定：<strong>まだありません</strong>（下の「〇 参加する」から申込）`;
+      } else {
+        $("visMySummaryBar").innerHTML = `📋 あなたの参加予定：<strong>${myBookedDates.length}日</strong>（${myBookedDates.join("・")}）`;
+      }
 
-        await addDoc(collection(db, "practices", selectedPracticeId, "registrations"), {
-          name: visitorProfile.name,
-          deviceId: myDeviceId,
-          category: visitorProfile.category,
-          position: isGk ? "gk" : "player",
-          feeType: visitorProfile.feeType,
-          isAdvanceSlot: isAdvanceWindow,
-          paid: false,
-          paymentMethod: "unpaid",
-          createdAt: Date.now()
-        });
-        showToast(`${formatJapaneseDate(p.date)}の参加申込が完了しました！`);
-      };
-      zone.appendChild(btn);
+      const monthPractices = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
+      $("visMonthHeading").textContent = `📅 ${formatMonthLabel(selectedMonthKey)}の練習日程`;
+
+      const listEl = $("visScheduleList");
+      listEl.innerHTML = "";
+
+      monthPractices.forEach((p) => {
+        const regs = regsByPractice[p.id] || [];
+        const msPl = regs.filter((r) => r.category === "ms" && r.position === "player");
+        const spPl = p.isSparksWeek ? regs.filter((r) => r.category === "sparks" && r.position === "player") : [];
+        const visPl = regs.filter((r) => r.category === "visitor");
+
+        const msGk = regs.filter((r) => r.category === "ms" && r.position === "gk");
+        const spGk = p.isSparksWeek ? regs.filter((r) => r.category === "sparks" && r.position === "gk") : [];
+        const visGk = regs.filter((r) => r.category === "visitor_gk");
+
+        const caps = getVisitorCaps(p, msPl.length + spPl.length, msGk.length + spGk.length);
+        const confPl = visPl.slice(0, caps.plCap);
+        const waitPl = visPl.slice(caps.plCap);
+        const confGk = visGk.slice(0, caps.gkCap);
+        const waitGk = visGk.slice(caps.gkCap);
+
+        const remPl = caps.plOpen ? Math.max(0, caps.plCap - confPl.length) : 0;
+        const remGk = caps.gkOpen ? Math.max(0, caps.gkCap - confGk.length) : 0;
+
+        const myReg = regs.find((r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || normalizeName(r.name) === myNorm));
+        const isGk = visitorProfile.category === "visitor_gk";
+        const isOpen = isGk ? caps.gkOpen : caps.plOpen;
+        const myPosRem = isGk ? remGk : remPl;
+        const daysLeft = getDaysUntil(p.date);
+        const isAdvanceWindow = daysLeft > 7;
+        const isPenaltyBlocked = !myReg && isOpen && isRestricted && isAdvanceWindow;
+
+        let cardCls = "schedule-card";
+        let waitRank = -1;
+        if (myReg) {
+          const w1 = waitPl.findIndex((x) => x.id === myReg.id);
+          const w2 = waitGk.findIndex((x) => x.id === myReg.id);
+          waitRank = w1 >= 0 ? w1 : w2;
+          cardCls += waitRank >= 0 ? " is-waiting" : " is-booked";
+        } else if (!isOpen || isPenaltyBlocked) {
+          cardCls += " is-locked";
+        }
+        if (highlightDayId === p.id) cardCls += " highlight-pulse";
+
+        let slotHtml = "";
+        if (!caps.plOpen && !caps.gkOpen) {
+          slotHtml = `<span class="slot-pill lock-pill">🔒 2週間前より受付（あと${daysLeft - 14}日）</span>`;
+        } else {
+          const plTxt = remPl === 0 ? `🏒 PL 満員(待ち${waitPl.length})` : `🏒 PL 残${remPl}`;
+          const gkTxt = remGk === 0 ? `🥅 GK 満員(待ち${waitGk.length})` : `🥅 GK 残${remGk}`;
+          slotHtml = `
+            <span class="slot-pill ${remPl === 0 ? "full-pill" : ""}">${plTxt}</span>
+            <span class="slot-pill ${remGk === 0 ? "full-pill" : ""}">${gkTxt}</span>
+          `;
+        }
+
+        const card = document.createElement("div");
+        card.className = cardCls;
+        card.innerHTML = `
+          <div class="schedule-main">
+            <div class="schedule-left">
+              <div class="schedule-date-row">
+                <span class="schedule-date">${formatJapaneseDate(p.date)}</span>
+                ${!myReg && isOpen && !isPenaltyBlocked ? `<span class="badge bg-sky">〇 受付中</span>` : ""}
+              </div>
+              <div class="schedule-meta">⏰ ${escapeHtml(p.time)} ／ 📍 明治神宮外苑</div>
+              <div class="slot-pills">${slotHtml}</div>
+            </div>
+            <div class="schedule-right"></div>
+          </div>
+          ${isPenaltyBlocked ? `<div class="schedule-footer" style="color:#b91c1c;background:#fef2f2;">⚠ 先行制限中：1週間前（7日前）からの通常枠で参加すると制限解除されます</div>` : ""}
+          ${!myReg && isOpen && isRestricted && !isAdvanceWindow ? `<div class="schedule-footer" style="color:#0369a1;background:#f0f9ff;">💡 この通常枠で参加（集金確認）すると、次回から先行予約の制限が解除されます</div>` : ""}
+        `;
+
+        const rightSlot = card.querySelector(".schedule-right");
+        if (myReg) {
+          const pill = document.createElement("div");
+          pill.className = "booked-pill" + (waitRank >= 0 ? " wait" : "");
+          pill.textContent = waitRank >= 0 ? `待ち #${waitRank + 1}` : "✓ 参加確定";
+          rightSlot.appendChild(pill);
+
+          if (isPastCancelDeadline(p)) {
+            const note = document.createElement("div");
+            note.className = "lock-mini-note";
+            note.textContent = "🔒 3時間前経過";
+            rightSlot.appendChild(note);
+          } else {
+            const cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = "btn-cancel-mini";
+            cBtn.textContent = "取消する";
+            cBtn.onclick = () => handleVisitorCancel(p, myReg);
+            rightSlot.appendChild(cBtn);
+          }
+        } else if (!isOpen) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn-join btn-join-locked";
+          b.textContent = "🔒 受付前";
+          b.onclick = () => showToast(`開催の2週間前から申込できます（あと${daysLeft - 14}日）`);
+          rightSlot.appendChild(b);
+        } else if (isPenaltyBlocked) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn-join btn-join-locked";
+          b.textContent = "🔒 1週前〜";
+          b.onclick = () => showToast(`先行予約制限中のため、練習1週間前（あと${daysLeft - 7}日）から申込できます`);
+          rightSlot.appendChild(b);
+        } else {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = myPosRem === 0 ? "btn-join btn-join-amber" : "btn-join btn-join-blue";
+          b.textContent = myPosRem === 0 ? "待ち登録" : "〇 参加する";
+          b.onclick = () => handleVisitorJoin(p, isAdvanceWindow);
+          rightSlot.appendChild(b);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    async function handleVisitorJoin(p, isAdvanceWindow) {
+      if (!db || !visitorProfile) return;
+      const regs = regsByPractice[p.id] || [];
+      const myNorm = normalizeName(visitorProfile.name);
+      const dup = regs.some(
+        (r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || normalizeName(r.name) === myNorm)
+      );
+      if (dup) return showToast("すでにこの練習日に登録済みです。");
+
+      const isGk = visitorProfile.category === "visitor_gk";
+      await addDoc(collection(db, "practices", p.id, "registrations"), {
+        name: visitorProfile.name,
+        deviceId: myDeviceId,
+        category: visitorProfile.category,
+        position: isGk ? "gk" : "player",
+        feeType: visitorProfile.feeType,
+        isAdvanceSlot: isAdvanceWindow,
+        paid: false,
+        paymentMethod: "unpaid",
+        createdAt: Date.now()
+      });
+      showToast(`${formatJapaneseDate(p.date)}の参加申込が完了しました！`);
     }
 
     async function handleVisitorCancel(p, myReg) {
@@ -1716,34 +1851,310 @@
       }
     }
 
-    function renderTeamMemberList(wrapEl, listEl, members, badgeCls, p) {
-      if (members.length === 0) {
-        wrapEl.classList.add("hidden");
-        return;
-      }
-      wrapEl.classList.remove("hidden");
+    function renderMsVerticalList() {
+      const upcoming = getUpcomingPractices();
+      renderMonthTabs($("msMonthTabs"), "ms-theme", "ms");
+
+      const myName = $("msRegName").value.trim();
+      const myNorm = normalizeName(myName);
+
+      const myCount = myNorm
+        ? upcoming.filter((p) => (regsByPractice[p.id] || []).some((r) => r.category === "ms" && normalizeName(r.name) === myNorm)).length
+        : 0;
+      $("msMyCountBadge").textContent = `参加予定：${myCount}日`;
+
+      const monthPractices = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
+      $("msMonthHeading").textContent = `📅 ${formatMonthLabel(selectedMonthKey)}の練習日程（本体優先枠）`;
+
+      const listEl = $("msScheduleList");
       listEl.innerHTML = "";
-      members.forEach((r) => {
-        const row = document.createElement("div");
-        row.className = "list-item";
-        row.innerHTML = `<span style="font-size:13px;font-weight:800;"><span class="badge ${badgeCls}" style="font-size:10px;margin-right:6px;">${r.position === "gk" ? "GK" : "PL"}</span>${escapeHtml(r.name)}</span>`;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-sm-red";
-        btn.textContent = "取消";
-        btn.onclick = async () => {
-          const ok = await openConfirmDialog("登録の取り消し", `${r.name}さんの登録を取り消しますか？`, "取り消す");
-          if (ok) {
-            await deleteDoc(doc(db, "practices", p.id, "registrations", r.id));
-            showToast("登録を取り消しました");
-          }
+
+      monthPractices.forEach((p) => {
+        const regs = regsByPractice[p.id] || [];
+        const msMembers = regs.filter((r) => r.category === "ms");
+        const msPl = msMembers.filter((r) => r.position === "player");
+        const msGk = msMembers.filter((r) => r.position === "gk");
+        const spPl = p.isSparksWeek ? regs.filter((r) => r.category === "sparks" && r.position === "player") : [];
+        const spGk = p.isSparksWeek ? regs.filter((r) => r.category === "sparks" && r.position === "gk") : [];
+        const visPl = regs.filter((r) => r.category === "visitor");
+        const visGk = regs.filter((r) => r.category === "visitor_gk");
+        const caps = getVisitorCaps(p, msPl.length + spPl.length, msGk.length + spGk.length);
+
+        const totalPl = msPl.length + spPl.length + Math.min(visPl.length, caps.plCap);
+        const totalGk = msGk.length + spGk.length + Math.min(visGk.length, caps.gkCap);
+        const remPl = Math.max(0, MAX_TOTAL_PLAYERS - totalPl);
+        const remGk = Math.max(0, MAX_TOTAL_GKS - totalGk);
+
+        const myReg = myNorm ? msMembers.find((r) => normalizeName(r.name) === myNorm) : null;
+        const drawerKey = "ms_" + p.id;
+        const isOpen = !!openRosterIds[drawerKey];
+
+        const card = document.createElement("div");
+        card.className = "schedule-card" + (myReg ? " is-booked" : "");
+        card.innerHTML = `
+          <div class="schedule-main">
+            <div class="schedule-left">
+              <div class="schedule-date-row">
+                <span class="schedule-date">${formatJapaneseDate(p.date)}</span>
+                ${p.isSparksWeek ? `<span class="badge bg-red">SP合同</span>` : `<span class="badge bg-green">通常練習</span>`}
+              </div>
+              <div class="schedule-meta">⏰ ${escapeHtml(p.time)} ／ 📍 明治神宮外苑</div>
+              <div class="slot-pills">
+                <span class="slot-pill ms-pill">🏒 全体PL 残${remPl}/30</span>
+                <span class="slot-pill ms-pill">🥅 GK 残${remGk}/3</span>
+              </div>
+            </div>
+            <div class="schedule-right"></div>
+          </div>
+          <div class="schedule-footer">
+            <button type="button" class="schedule-footer-btn">
+              <span>👥 神宮MS 登録メンバー（${msMembers.length}名）</span>
+              <span>${isOpen ? "▲ 閉じる" : "▼ 見る"}</span>
+            </button>
+            ${isOpen ? `<div class="roster-drawer">${
+              msMembers.length
+                ? msMembers.map((m) => `<span class="roster-chip">${m.position === "gk" ? "GK" : "PL"} ${escapeHtml(m.name)}</span>`).join("")
+                : `<span style="font-size:11px;color:#94a3b8;">まだ登録者はいません</span>`
+            }</div>` : ""}
+          </div>
+        `;
+
+        card.querySelector(".schedule-footer-btn").onclick = () => {
+          openRosterIds[drawerKey] = !openRosterIds[drawerKey];
+          renderMsVerticalList();
         };
-        row.appendChild(btn);
-        listEl.appendChild(row);
+
+        const rightSlot = card.querySelector(".schedule-right");
+        if (myReg) {
+          const pill = document.createElement("div");
+          pill.className = "booked-pill";
+          pill.textContent = "✓ 参加予定";
+          rightSlot.appendChild(pill);
+
+          const cBtn = document.createElement("button");
+          cBtn.type = "button";
+          cBtn.className = "btn-cancel-mini";
+          cBtn.textContent = "取消する";
+          cBtn.onclick = async () => {
+            await deleteDoc(doc(db, "practices", p.id, "registrations", myReg.id));
+            showToast(`${formatJapaneseDate(p.date)}の参加を取り消しました`);
+          };
+          rightSlot.appendChild(cBtn);
+        } else {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn-join btn-join-green";
+          b.textContent = "〇 参加する";
+          b.onclick = async () => {
+            const name = $("msRegName").value.trim();
+            if (!name) return showToast("上のお名前欄を入力してください");
+            localStorage.setItem("jingums_ms_name", name);
+            await addDoc(collection(db, "practices", p.id, "registrations"), {
+              name,
+              category: "ms",
+              position: $("msRegPos").value,
+              feeType: "free",
+              paid: false,
+              paymentMethod: "unpaid",
+              createdAt: Date.now()
+            });
+            showToast(`${formatJapaneseDate(p.date)}に参加登録しました！`);
+          };
+          rightSlot.appendChild(b);
+        }
+
+        listEl.appendChild(card);
       });
     }
 
-    function updateManualControlUI(p, daysLeft) {
+    function renderSparksVerticalList() {
+      const upcoming = getUpcomingPractices();
+      renderMonthTabs($("sparksMonthTabs"), "sparks-theme", "sparks");
+
+      const myName = $("sparksRegName").value.trim();
+      const myNorm = normalizeName(myName);
+
+      const monthPractices = upcoming.filter((p) => p.date.startsWith(selectedMonthKey));
+      $("sparksMonthHeading").textContent = `📅 ${formatMonthLabel(selectedMonthKey)}の練習日程`;
+
+      const listEl = $("sparksScheduleList");
+      listEl.innerHTML = "";
+
+      monthPractices.forEach((p) => {
+        if (!p.isSparksWeek) {
+          const card = document.createElement("div");
+          card.className = "schedule-card is-sparks-other";
+          card.innerHTML = `
+            <div class="schedule-main">
+              <div class="schedule-left">
+                <div class="schedule-date-row">
+                  <span class="schedule-date">${formatJapaneseDate(p.date)}</span>
+                  <span class="badge bg-blue">ビジター枠</span>
+                </div>
+                <div class="schedule-meta">⏰ ${escapeHtml(p.time)} ／ 合同練習日以外</div>
+                <div class="slot-pills">
+                  <span class="slot-pill">⛸ ビジター登録画面から参加OK</span>
+                </div>
+              </div>
+              <div class="schedule-right">
+                <button type="button" class="btn-join btn-join-outline">ビジターへ →</button>
+              </div>
+            </div>
+          `;
+          card.querySelector(".btn-join").onclick = () => {
+            cameFromSparks = true;
+            highlightDayId = p.id;
+            portalMode = "visitor";
+            showToast("合同練習日以外のためビジター登録画面へ移動しました");
+            renderScreens();
+          };
+          listEl.appendChild(card);
+          return;
+        }
+
+        const daysLeft = getDaysUntil(p.date);
+        const isLocked = daysLeft > 14 && !p.manualVisitorOpen;
+        const regs = regsByPractice[p.id] || [];
+        const spMembers = regs.filter((r) => r.category === "sparks");
+        const myReg = myNorm ? spMembers.find((r) => normalizeName(r.name) === myNorm) : null;
+
+        const drawerKey = "sp_" + p.id;
+        const isOpen = !!openRosterIds[drawerKey];
+
+        const card = document.createElement("div");
+        card.className = "schedule-card is-sparks-day" + (myReg ? " is-booked" : "") + (isLocked ? " is-locked" : "");
+        card.innerHTML = `
+          <div class="schedule-main">
+            <div class="schedule-left">
+              <div class="schedule-date-row">
+                <span class="schedule-date">${formatJapaneseDate(p.date)}</span>
+                <span class="badge bg-red">⚡ 合同枠・無料</span>
+              </div>
+              <div class="schedule-meta">⏰ ${escapeHtml(p.time)} ／ 📍 明治神宮外苑</div>
+              <div class="slot-pills">
+                ${isLocked
+                  ? `<span class="slot-pill lock-pill">🔒 2週間前より受付（あと${daysLeft - 14}日）</span>`
+                  : `<span class="slot-pill" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;">〇 受付中</span>`
+                }
+              </div>
+            </div>
+            <div class="schedule-right"></div>
+          </div>
+          ${!isLocked ? `
+            <div class="schedule-footer">
+              <button type="button" class="schedule-footer-btn">
+                <span>👥 スパークス登録メンバー（${spMembers.length}名）</span>
+                <span>${isOpen ? "▲ 閉じる" : "▼ 見る"}</span>
+              </button>
+              ${isOpen ? `<div class="roster-drawer">${
+                spMembers.length
+                  ? spMembers.map((m) => `<span class="roster-chip">${m.position === "gk" ? "GK" : "PL"} ${escapeHtml(m.name)}</span>`).join("")
+                  : `<span style="font-size:11px;color:#94a3b8;">まだ登録者はいません</span>`
+              }</div>` : ""}
+            </div>
+          ` : ""}
+        `;
+
+        if (!isLocked) {
+          card.querySelector(".schedule-footer-btn").onclick = () => {
+            openRosterIds[drawerKey] = !openRosterIds[drawerKey];
+            renderSparksVerticalList();
+          };
+        }
+
+        const rightSlot = card.querySelector(".schedule-right");
+        if (myReg) {
+          const pill = document.createElement("div");
+          pill.className = "booked-pill";
+          pill.textContent = "✓ 参加予定";
+          rightSlot.appendChild(pill);
+
+          const cBtn = document.createElement("button");
+          cBtn.type = "button";
+          cBtn.className = "btn-cancel-mini";
+          cBtn.textContent = "取消する";
+          cBtn.onclick = async () => {
+            await deleteDoc(doc(db, "practices", p.id, "registrations", myReg.id));
+            showToast(`${formatJapaneseDate(p.date)}の参加を取り消しました`);
+          };
+          rightSlot.appendChild(cBtn);
+        } else if (isLocked) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn-join btn-join-locked";
+          b.textContent = "🔒 受付前";
+          b.onclick = () => showToast(`開催の2週間前からスパークス枠で登録できます（あと${daysLeft - 14}日）`);
+          rightSlot.appendChild(b);
+        } else {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn-join btn-join-sparks";
+          b.textContent = "〇 参加する";
+          b.onclick = async () => {
+            const name = $("sparksRegName").value.trim();
+            if (!name) return showToast("上のお名前欄を入力してください");
+            localStorage.setItem("jingums_sparks_name", name);
+            await addDoc(collection(db, "practices", p.id, "registrations"), {
+              name,
+              category: "sparks",
+              position: $("sparksRegPos").value,
+              feeType: "free",
+              paid: false,
+              paymentMethod: "unpaid",
+              createdAt: Date.now()
+            });
+            showToast(`${formatJapaneseDate(p.date)}（スパークス枠）に参加登録しました！`);
+          };
+          rightSlot.appendChild(b);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderAdminDateTabs() {
+      const container = $("adminDateTabs");
+      container.innerHTML = "";
+      practices.forEach((p) => {
+        const daysLeft = getDaysUntil(p.date);
+        const isPast = daysLeft < 0;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "date-tab" + (isPast ? " past-tab" : "") + (p.id === selectedPracticeId ? " active" : "");
+        const spTag = p.isSparksWeek ? "・SP合同" : "";
+        const subText = isPast ? `終了${spTag}` : (daysLeft === 0 ? `本日${spTag}` : `あと${daysLeft}日${spTag}`);
+        btn.innerHTML = `${formatJapaneseDate(p.date)}<span class="sub">${subText}</span>`;
+        btn.onclick = () => {
+          selectedPracticeId = p.id;
+          registrations = regsByPractice[p.id] || [];
+          renderAdminPanelData();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderAdminPanelData() {
+      if (!isAdmin) return;
+      renderAdminDateTabs();
+      renderManageDates();
+
+      if (!selectedPracticeId && practices.length > 0) {
+        const upcoming = getUpcomingPractices();
+        selectedPracticeId = upcoming.length > 0 ? upcoming[0].id : practices[practices.length - 1].id;
+      }
+
+      const p = practices.find((x) => x.id === selectedPracticeId);
+      if (!p) return;
+
+      const curRegs = regsByPractice[p.id] || [];
+      const dateTitle = formatJapaneseDate(p.date);
+      const daysLeft = getDaysUntil(p.date);
+
+      $("admTargetDateLabel").textContent = `対象練習日：${dateTitle}（${p.time}）`;
+      const spToggle = $("btnToggleSparksWeek");
+      spToggle.textContent = p.isSparksWeek ? "現在 ON（合同枠あり）" : "現在 OFF（ビジター扱い）";
+      spToggle.style.background = p.isSparksWeek ? "#dc2626" : "#6b7280";
+
       const btnVis = $("btnToggleManualVisitor");
       const txtVis = $("manualVisStateText");
       if (p.manualVisitorOpen) {
@@ -1753,7 +2164,7 @@
         btnVis.style.background = "#dc2626";
       } else {
         txtVis.textContent = daysLeft <= 7 ? "状態：全枠開放中（1週前〜）" : (daysLeft <= 14 ? "状態：先行10名開放中" : `状態：受付前（あと${daysLeft - 14}日）`);
-        txtVis.style.color = "#6b7280";
+        txtVis.style.color = "#64748b";
         btnVis.textContent = "手動で全枠解放";
         btnVis.style.background = "#059669";
       }
@@ -1767,15 +2178,54 @@
         btnGk.style.background = "#dc2626";
       } else {
         txtGk.textContent = daysLeft <= 7 ? "状態：全枠開放中（1週前〜）" : (daysLeft <= 14 ? "状態：先行2名開放中" : `状態：受付前（あと${daysLeft - 14}日）`);
-        txtGk.style.color = "#6b7280";
+        txtGk.style.color = "#64748b";
         btnGk.textContent = "手動で全枠解放";
         btnGk.style.background = "#0284c7";
       }
+
+      const msPl = curRegs.filter((r) => r.category === "ms" && r.position === "player");
+      const msGk = curRegs.filter((r) => r.category === "ms" && r.position === "gk");
+      const spPl = p.isSparksWeek ? curRegs.filter((r) => r.category === "sparks" && r.position === "player") : [];
+      const spGk = p.isSparksWeek ? curRegs.filter((r) => r.category === "sparks" && r.position === "gk") : [];
+      const visPl = curRegs.filter((r) => r.category === "visitor");
+      const visGk = curRegs.filter((r) => r.category === "visitor_gk");
+
+      const caps = getVisitorCaps(p, msPl.length + spPl.length, msGk.length + spGk.length);
+      const confirmedVisPl = visPl.slice(0, caps.plCap);
+      const waitVisPl = visPl.slice(caps.plCap);
+      const confirmedVisGk = visGk.slice(0, caps.gkCap);
+      const waitVisGk = visGk.slice(caps.gkCap);
+
+      $("admStatMs").innerHTML = `${msPl.length + msGk.length}名 <span style="font-size:11px;color:#cbd5e1;">(PL:${msPl.length}/GK:${msGk.length})</span>`;
+      $("admStatSparks").innerHTML = p.isSparksWeek
+        ? `${spPl.length + spGk.length}名 <span style="font-size:11px;color:#fecaca;">(PL:${spPl.length}/GK:${spGk.length})</span>`
+        : `対象外 <span style="font-size:11px;color:#94a3b8;">(OFF)</span>`;
+      $("admStatVisPl").innerHTML = `${confirmedVisPl.length} / ${caps.plCap}名 <span style="font-size:11px;color:#fde68a;">(待ち:${waitVisPl.length})</span>`;
+      $("admStatVisGk").innerHTML = `${confirmedVisGk.length} / ${caps.gkCap}名 <span style="font-size:11px;color:#bfdbfe;">(待ち:${waitVisGk.length})</span>`;
+
+      const statusMap = new Map();
+      msPl.forEach((r) => statusMap.set(r.id, { label: "MS確定(PL)", cls: "bg-green", isWait: false }));
+      msGk.forEach((r) => statusMap.set(r.id, { label: "MS確定(GK)", cls: "bg-green", isWait: false }));
+      spPl.forEach((r) => statusMap.set(r.id, { label: "SP確定(PL)", cls: "bg-red", isWait: false }));
+      spGk.forEach((r) => statusMap.set(r.id, { label: "SP確定(GK)", cls: "bg-red", isWait: false }));
+      confirmedVisPl.forEach((r) => statusMap.set(r.id, { label: "ビジター確定", cls: "bg-green", isWait: false }));
+      waitVisPl.forEach((r, i) => statusMap.set(r.id, { label: `キャンセル待ち #${i + 1}`, cls: "bg-amber", isWait: true }));
+      confirmedVisGk.forEach((r) => statusMap.set(r.id, { label: "ビジターGK確定", cls: "bg-blue", isWait: false }));
+      waitVisGk.forEach((r, i) => statusMap.set(r.id, { label: `GK待ち #${i + 1}`, cls: "bg-amber", isWait: true }));
+
+      const displayOrder = [...msGk, ...spGk, ...confirmedVisGk, ...msPl, ...spPl, ...confirmedVisPl, ...waitVisGk, ...waitVisPl];
+      renderAdminRoster($("attendeeListAdmin"), displayOrder, statusMap, p, true);
+
+      const allVisitors = displayOrder.filter((r) => isVisitorCategory(r.category));
+      renderAdminRoster($("visitorMoneyList"), allVisitors, statusMap, p, false);
+
+      renderPenaltyAdminList();
+      if (isAdminView) renderFinanceSummaryAndMonthly();
     }
 
     function renderAdminRoster(container, items, statusMap, p, showWaitCopy) {
       if (items.length === 0) {
-        container.innerHTML = `<p style="font-size:12px;color:#9ca3af;text-align:center;padding:16px 0;">登録はありません</p>`;
+        container.innerHTML = `<p style="font-size:12px;color:#94a3b8;text-align:center;padding:16px 0;">登録はありません</p>`;
         return;
       }
       container.innerHTML = "";
@@ -1799,7 +2249,7 @@
               <span class="badge ${st.cls}" style="font-size:10px;">${st.label}</span>
               ${penTag}
             </div>
-            <p style="font-size:11px;color:#6b7280;margin-top:2px;">${catLabel}</p>
+            <p style="font-size:11px;color:#64748b;margin-top:2px;">${catLabel}</p>
           </div>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;" class="act-area"></div>
         `;
@@ -1887,18 +2337,18 @@
         const snap = await getDocs(collection(db, "practices", p.id, "registrations"));
         const list = [];
         snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-        allRegsByPractice[p.id] = list;
+        regsByPractice[p.id] = list;
       }));
       renderFinanceSummaryAndMonthly();
     }
 
     function renderFinanceSummaryAndMonthly() {
       const currentP = practices.find((x) => x.id === selectedPracticeId);
-      const selectedMonthKey = currentP ? currentP.date.slice(0, 7) : "";
+      const selMonthKey = currentP ? currentP.date.slice(0, 7) : "";
 
       let dayPaid = 0, dayUnpaid = 0, paidCount = 0, unpaidCount = 0;
       let dayCash = 0, dayPayPay = 0, dayTransfer = 0;
-      const curRegs = currentP ? (allRegsByPractice[currentP.id] || registrations) : [];
+      const curRegs = currentP ? (regsByPractice[currentP.id] || []) : [];
       const curVisitors = curRegs.filter((r) => isVisitorCategory(r.category));
 
       curVisitors.forEach((r) => {
@@ -1938,7 +2388,7 @@
 
       practices.forEach((p) => {
         const mKey = p.date.slice(0, 7);
-        const regs = allRegsByPractice[p.id] || [];
+        const regs = regsByPractice[p.id] || [];
         const vis = regs.filter((r) => isVisitorCategory(r.category));
         let sAmount = 0, sAdult = 0, sStudent = 0, sCash = 0, sPayPay = 0, sTransfer = 0;
         vis.forEach((r) => {
@@ -1989,7 +2439,7 @@
       $("grandTotalAmount").textContent = `${grandTotal.toLocaleString()}円`;
       $("grandTotalSub").textContent = `全${monthsArr.length}ヶ月・延べ集金 ${grandPeople}名分`;
 
-      const selMonthObj = monthMap.get(selectedMonthKey);
+      const selMonthObj = monthMap.get(selMonthKey);
       if (selMonthObj) {
         $("monthLabelText").textContent = `${selMonthObj.label}の収益`;
         $("monthPaidAmount").textContent = `${selMonthObj.totalAmount.toLocaleString()}円`;
@@ -2000,11 +2450,11 @@
 
       const listEl = $("monthlyRevenueList");
       if (monthsArr.length === 0) {
-        listEl.innerHTML = `<p style="font-size:12px;color:#9ca3af;text-align:center;padding:14px 0;">まだデータがありません</p>`;
+        listEl.innerHTML = `<p style="font-size:12px;color:#94a3b8;text-align:center;padding:14px 0;">まだデータがありません</p>`;
         return;
       }
 
-      if (!expandedMonthKey && monthsArr.length > 0) expandedMonthKey = selectedMonthKey || monthsArr[0].key;
+      if (!expandedMonthKey && monthsArr.length > 0) expandedMonthKey = selMonthKey || monthsArr[0].key;
 
       listEl.innerHTML = "";
       monthsArr.forEach((m) => {
@@ -2017,7 +2467,7 @@
           renderFinanceSummaryAndMonthly();
         };
 
-        const curTag = m.key === selectedMonthKey ? `<span class="badge bg-green" style="font-size:9.5px;margin-left:5px;">選択月</span>` : "";
+        const curTag = m.key === selMonthKey ? `<span class="badge bg-green" style="font-size:9.5px;margin-left:5px;">選択月</span>` : "";
         let detailHtml = "";
         if (isOpen) {
           const sessRows = m.sessions.map((s) => `
@@ -2038,11 +2488,11 @@
         row.innerHTML = `
           <div class="row-between">
             <div style="display:flex;align-items:center;">
-              <span style="font-size:13px;font-weight:900;color:#111827;">${m.label}</span>${curTag}
+              <span style="font-size:13px;font-weight:900;color:#0f172a;">${m.label}</span>${curTag}
             </div>
             <div>
               <span style="font-size:15px;font-weight:900;color:#047857;">${m.totalAmount.toLocaleString()}円</span>
-              <span style="font-size:10px;color:#6b7280;margin-left:4px;">(${m.totalPeople}名) ${isOpen ? "▲" : "▼"}</span>
+              <span style="font-size:10px;color:#64748b;margin-left:4px;">(${m.totalPeople}名) ${isOpen ? "▲" : "▼"}</span>
             </div>
           </div>
           <div class="rev-bar-track"><div class="rev-bar-fill" style="width:${pct}%;"></div></div>
@@ -2056,7 +2506,7 @@
       const el = $("penaltyListAdmin");
       const active = penalties.filter((pen) => pen.restricted || (pen.advanceCancelCount || 0) > 0);
       if (active.length === 0) {
-        el.innerHTML = `<p style="font-size:12px;color:#9ca3af;text-align:center;padding:12px 0;">現在先行枠キャンセル記録のある方はいません</p>`;
+        el.innerHTML = `<p style="font-size:12px;color:#94a3b8;text-align:center;padding:12px 0;">現在先行枠キャンセル記録のある方はいません</p>`;
         return;
       }
       el.innerHTML = "";
@@ -2070,7 +2520,7 @@
         row.innerHTML = `
           <div>
             <div style="font-size:13px;font-weight:900;">${escapeHtml(pen.name)} ${badge}</div>
-            <div style="font-size:10.5px;color:#6b7280;">累計先行枠キャンセル：${pen.advanceCancelCount || 0}回</div>
+            <div style="font-size:10.5px;color:#64748b;">累計先行枠キャンセル：${pen.advanceCancelCount || 0}回</div>
           </div>
         `;
         const resetBtn = document.createElement("button");
@@ -2174,14 +2624,12 @@
       localStorage.setItem("jingums_portal_mode", "visitor");
       renderScreens();
     };
-    $("btnGoVisitorFromSparks").onclick = () => {
-      portalMode = "visitor";
-      localStorage.setItem("jingums_portal_mode", "visitor");
-      renderScreens();
-    };
-    $("btnSwitchPortal").onclick = () => {
-      portalMode = null;
-      localStorage.removeItem("jingums_portal_mode");
+
+    $("btnBackToSparks").onclick = () => {
+      cameFromSparks = false;
+      highlightDayId = null;
+      window._sparksStayManual = true;
+      portalMode = "sparks";
       renderScreens();
     };
 
@@ -2196,66 +2644,38 @@
     $("btnSaveVisProfile").onclick = async () => {
       const name = $("vpNameInput").value.trim();
       if (!name) return showToast("お名前を入力してください。");
-      if (!$("visRuleAgreeCheck").checked) return showToast("キャンセル規定・制限解除方法の確認にチェックを入れてください。");
+      if (!$("visRuleAgreeCheck").checked) return showToast("確認事項にチェックを入れてください。");
 
       const oldNorm = visitorProfile ? normalizeName(visitorProfile.name) : "";
       visitorProfile = { name, category: draftVpPos, feeType: draftVpFee };
       localStorage.setItem("jingums_visitor_profile_v2", JSON.stringify(visitorProfile));
       isEditingVisProfile = false;
 
-      if (db && selectedPracticeId) {
-        const myExisting = registrations.find(
-          (r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || (oldNorm && normalizeName(r.name) === oldNorm))
-        );
-        if (myExisting) {
-          await updateDoc(doc(db, "practices", selectedPracticeId, "registrations", myExisting.id), {
-            name,
-            category: draftVpPos,
-            position: draftVpPos === "visitor_gk" ? "gk" : "player",
-            feeType: draftVpFee
-          });
+      if (db) {
+        for (const p of practices) {
+          const regs = regsByPractice[p.id] || [];
+          const myExisting = regs.find(
+            (r) => isVisitorCategory(r.category) && (r.deviceId === myDeviceId || (oldNorm && normalizeName(r.name) === oldNorm))
+          );
+          if (myExisting) {
+            await updateDoc(doc(db, "practices", p.id, "registrations", myExisting.id), {
+              name,
+              category: draftVpPos,
+              position: draftVpPos === "visitor_gk" ? "gk" : "player",
+              feeType: draftVpFee
+            });
+          }
         }
       }
       renderVisitorProfileCard();
       renderAllData();
-      showToast("プロフィールを保存しました！");
+      showToast("登録情報を保存しました！");
     };
 
-    $("btnSubmitMs").onclick = async () => {
-      if (!db || !selectedPracticeId) return;
-      const name = $("msRegName").value.trim();
-      if (!name) return showToast("お名前を入力してください。");
-      localStorage.setItem("jingums_ms_name", name);
-      await addDoc(collection(db, "practices", selectedPracticeId, "registrations"), {
-        name,
-        category: "ms",
-        position: $("msRegPos").value,
-        feeType: "free",
-        paid: false,
-        paymentMethod: "unpaid",
-        createdAt: Date.now()
-      });
-      showToast(`${name}さんの登録が完了しました！`);
-    };
-
-    $("btnSubmitSparks").onclick = async () => {
-      if (!db || !selectedPracticeId) return;
-      const p = practices.find((x) => x.id === selectedPracticeId);
-      if (!p || !p.isSparksWeek) return showToast("この日程はスパークス枠の対象外です。");
-      const name = $("sparksRegName").value.trim();
-      if (!name) return showToast("お名前を入力してください。");
-      localStorage.setItem("jingums_sparks_name", name);
-      await addDoc(collection(db, "practices", selectedPracticeId, "registrations"), {
-        name,
-        category: "sparks",
-        position: $("sparksRegPos").value,
-        feeType: "free",
-        paid: false,
-        paymentMethod: "unpaid",
-        createdAt: Date.now()
-      });
-      showToast(`${name}さんをスパークス枠で登録しました！`);
-    };
+    $("msRegName").oninput = () => renderMsVerticalList();
+    $("msRegPos").onchange = () => renderMsVerticalList();
+    $("sparksRegName").oninput = () => renderSparksVerticalList();
+    $("sparksRegPos").onchange = () => renderSparksVerticalList();
 
     $("btnHelpOpen").onclick = () => $("helpModal").classList.remove("hidden");
     $("btnHelpClose").onclick = () => $("helpModal").classList.add("hidden");
@@ -2354,7 +2774,7 @@
     };
 
     $("btnCopySparks").onclick = () => {
-      const msg = `【月1回目 スパークス合同練習 出欠登録】\n月1回目の合同練習（イレギュラー日程含む）への参加登録は下記URLよりお願いします（練習2週間前より受付・参加費なし）。\n\n▼出欠管理アプリURL\n${APP_PUBLIC_URL}\n\n※最初の画面で「スパークス（月1回目 合同枠）」を選択してご登録ください（認証コードは別途お伝えいたします）。\n※同月2回目以降の練習はビジター枠よりご参加ください。`;
+      const msg = `【月1回目 スパークス合同練習 出欠登録】\n月1回目の合同練習（イレギュラー日程含む）への参加登録は下記URLよりお願いします（練習2週間前より受付・参加費なし）。\n\n▼出欠管理アプリURL\n${APP_PUBLIC_URL}\n\n※最初の画面で「スパークス（合同練習枠）」を選択してご登録ください（認証コードは別途お伝えいたします）。\n※合同練習日以外はビジター画面へ移動してご登録いただけます。`;
       navigator.clipboard.writeText(msg).then(() => showToast("スパークス合同枠用の案内文をコピーしました！"));
     };
 
@@ -2368,7 +2788,7 @@
           if (snap.exists()) {
             appSettings = { ...appSettings, ...snap.data() };
             $("openChatUrlInput").value = appSettings.openChatUrl || "";
-            if (portalMode === "visitor" && !isOpenChatAuthed) renderExternalOpenChatView();
+            if (portalMode === "visitor" && !isOpenChatAuthed && !cameFromSparks) renderExternalOpenChatView();
           }
         });
 
@@ -2393,11 +2813,11 @@
           st.textContent = "● リアルタイム同期中";
           st.style.color = "#059669";
 
-          renderManageDates();
-          const visList = getVisiblePractices();
-          if (!selectedPracticeId || !visList.some((x) => x.id === selectedPracticeId)) {
-            if (visList.length > 0) selectPractice(visList[0].id);
-            else if (practices.length > 0 && isAdmin && isAdminView) selectPractice(practices[practices.length - 1].id);
+          syncAllPracticeListeners();
+
+          if (!selectedPracticeId || !practices.some((x) => x.id === selectedPracticeId)) {
+            const up = getUpcomingPractices();
+            selectedPracticeId = up.length > 0 ? up[0].id : practices[practices.length - 1].id;
           }
           renderScreens();
         }, (err) => {
